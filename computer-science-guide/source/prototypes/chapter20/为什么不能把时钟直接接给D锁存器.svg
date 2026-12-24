@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">为什么不能把时钟直接接给锁存器？</title>
+  <desc id="desc">同一组 CLK 与 D 输入下，把时钟直接接使能端的 D 锁存器在高电平期间持续透明，输出跟随 D 的每次变化；上升沿 D 触发器只在三个上升沿采样，输出不受边沿之间的输入抖动影响。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+      .title{font-size:56px;font-weight:750}
+      .subtitle{font-size:27px}
+      .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow-time" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+  </defs>
+
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="72" class="cn navy title">为什么不能把时钟直接接给锁存器？</text>
+  <text x="54" y="118" class="cn navy subtitle">同一组 CLK 和 D：锁存器在 CLK = 1 的整段时间里都跟着 D 走，触发器只在上升沿收一次。</text>
+
+  <!-- 三个 CLK = 1 的透明窗口底色 -->
+  <g fill="#FEF2E5" opacity="0.8">
+    <rect x="440" y="154" width="220" height="548" rx="8"/>
+    <rect x="880" y="154" width="220" height="548" rx="8"/>
+    <rect x="1320" y="154" width="220" height="548" rx="8"/>
+  </g>
+  <g class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="550" y="180">锁存器透明窗口（CLK = 1）</text>
+    <text x="990" y="180">锁存器透明窗口</text>
+    <text x="1430" y="180">锁存器透明窗口</text>
+  </g>
+
+  <!-- 行分隔参考线与 0/1 刻度 -->
+  <g stroke="#D9E2F0" stroke-width="1.6" stroke-dasharray="5 7">
+    <line x1="230" y1="265" x2="1615" y2="265"/>
+    <line x1="230" y1="385" x2="1615" y2="385"/>
+    <line x1="230" y1="525" x2="1615" y2="525"/>
+    <line x1="230" y1="665" x2="1615" y2="665"/>
+  </g>
+  <!-- 左侧信号标签 -->
+  <text x="54" y="244" class="mono navy" font-size="30" font-weight="750">CLK</text>
+  <text x="54" y="370" class="mono navy" font-size="30" font-weight="750">D</text>
+  <text x="54" y="490" class="cn" fill="#5B32B8" font-size="25" font-weight="700">锁存器 Q</text>
+  <text x="54" y="518" class="cn" fill="#744AD2" font-size="19">电平敏感</text>
+  <text x="54" y="630" class="cn navy" font-size="25" font-weight="700">触发器 Q</text>
+  <text x="54" y="658" class="cn" fill="#087F3F" font-size="19" font-weight="700">边沿敏感</text>
+
+  <!-- 四路波形 -->
+  <path d="M230 265H440V205H660V265H880V205H1100V265H1320V205H1540V265H1610" class="wire" stroke="#1568E0" stroke-width="5"/>
+  <path d="M230 385H350V325H540V385H600V325H760V385H960V325H1040V385H1240V325H1430V385H1610" class="wire" stroke="#F85C0C" stroke-width="5"/>
+  <path d="M230 525H440V465H540V525H600V465H880V525H960V465H1040V525H1320V465H1430V525H1610" class="wire" stroke="#744AD2" stroke-width="5"/>
+  <path d="M230 665H462V605H902V665H1342V605H1610" class="wire" stroke="#087F3F" stroke-width="5"/>
+
+  <!-- 三处锁存器偏离触发器结果的位置 -->
+  <rect x="532" y="455" width="76" height="80" rx="12" fill="none" stroke="#E46420" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <text x="570" y="438" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">跟着 D 抖出缺口</text>
+
+  <rect x="952" y="455" width="96" height="80" rx="12" fill="none" stroke="#E46420" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <text x="1000" y="438" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">多出一个脉冲</text>
+
+  <path d="M1430 538V556" class="wire" stroke="#E46420" stroke-width="2.2"/>
+  <text x="1485" y="580" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">门还开着，又跟 D 掉回 0</text>
+
+  <!-- 低电平期间两者都保持的提示 -->
+  <text x="770" y="570" class="cn muted" font-size="18" text-anchor="middle">CLK = 0：两者都保持</text>
+
+  <!-- 上升沿采样标记（附本次采到的 D 值） -->
+  <g class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">
+    <path d="M432 684L440 672L448 684Z" fill="#1568E0"/>
+    <text x="440" y="716">上升沿 1（D = 1）</text>
+    <path d="M872 684L880 672L888 684Z" fill="#1568E0"/>
+    <text x="880" y="716">上升沿 2（D = 0）</text>
+    <path d="M1312 684L1320 672L1328 684Z" fill="#1568E0"/>
+    <text x="1320" y="716">上升沿 3（D = 1）</text>
+  </g>
+
+  <!-- 时间轴 -->
+  <path d="M230 752H1615" class="wire" stroke="#0B2855" stroke-width="2.5" marker-end="url(#arrow-time)"/>
+  <text x="230" y="786" class="cn navy" font-size="20">时间</text>
+
+  <!-- 底部关键点条 -->
+  <rect x="48" y="814" width="1576" height="96" rx="18" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2.2" stroke-dasharray="10 8"/>
+  <g transform="translate(83 828)" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 4C13 4 4 15 4 28C4 38 10 44 16 50C20 54 20 58 20 61H36C36 58 36 54 40 50C46 44 52 38 52 28C52 15 43 4 28 4Z"/>
+    <path d="M20 66H36M22 72H34M25 78H31"/>
+    <path d="M28-2V-10M5 6L-1 0M51 6L57 0M-1 28H-10M57 28H66"/>
+    <path d="M23 47V34L28 39L33 34V47"/>
+  </g>
+  <line x1="167" y1="830" x2="167" y2="888" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="198" y="873" class="cn" fill="#1568E0" font-size="28" font-weight="700">关键点：</text>
+  <text x="330" y="873" class="cn navy" font-size="25">把 CLK 接给锁存器，高电平半拍的每次波动都会漏进 Q；触发器只认上升沿，边沿之间的变化进不来。</text>
+</svg>

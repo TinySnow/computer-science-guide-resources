@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">主从触发器怎样按边沿采样</title>
+  <desc id="desc">动态展示 CLK、D、主级中间值 M 与触发器输出 Q 的对应关系，Q 只在上升沿后更新。</desc>
+  <defs>
+    <style>.cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}.navy{fill:#0B2855}.muted{fill:#65748D}.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="66" class="cn navy" font-size="50" font-weight="750">跟着时钟看主从触发器：M 与 Q 怎样配合</text>
+  <text x="54" y="108" class="cn navy" font-size="25">主级在 CLK = 0 时跟随 D，从级在 CLK = 1 时跟随 M——两级反相开关，让 Q 只在上升沿更新。</text>
+
+  <!-- 顶部状态说明与两级门状态牌 -->
+  <circle id="step-badge" cx="80" cy="164" r="26" fill="#1568E0"/>
+  <text id="step-number" x="80" y="173" class="cn" fill="#FFFFFF" font-size="23" font-weight="750" text-anchor="middle">1</text>
+  <text id="step-title" x="122" y="172" class="cn navy" font-size="28" font-weight="750">低电平期间：主级跟随 D，从级关门</text>
+  <text id="step-note" x="122" y="208" class="cn muted" font-size="21">D 刚变为 1，M 悄悄跟到 1；Q 仍保留旧值 0</text>
+
+  <rect id="master-pill" x="1060" y="134" width="270" height="76" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1195" y="160" class="cn muted" font-size="17" text-anchor="middle">主锁存器（使能 ~CLK）</text>
+  <text id="master-state" x="1195" y="192" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">门开：跟随 D</text>
+
+  <rect id="slave-pill" x="1348" y="134" width="270" height="76" rx="16" fill="#F5F8FE" stroke="#C4D4E9" stroke-width="2.2"/>
+  <text x="1483" y="160" class="cn muted" font-size="17" text-anchor="middle">从锁存器（使能 CLK）</text>
+  <text id="slave-state" x="1483" y="192" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">门关：保持 Q</text>
+
+  <!-- 透明窗口与网格 -->
+  <line x1="430" y1="250" x2="430" y2="650" stroke="#C4D4E9" stroke-width="2" stroke-dasharray="6 6"/><line x1="870" y1="250" x2="870" y2="650" stroke="#C4D4E9" stroke-width="2" stroke-dasharray="6 6"/><line x1="1310" y1="250" x2="1310" y2="650" stroke="#C4D4E9" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="650" y1="250" x2="650" y2="650" stroke="#E6EDF7" stroke-width="1.5"/><line x1="1090" y1="250" x2="1090" y2="650" stroke="#E6EDF7" stroke-width="1.5"/><line x1="1530" y1="250" x2="1530" y2="650" stroke="#E6EDF7" stroke-width="1.5"/>
+  <g stroke="#E5ECF5" stroke-width="1.5">
+    <line x1="250" y1="280" x2="1590" y2="280"/><line x1="250" y1="330" x2="1590" y2="330"/>
+    <line x1="250" y1="370" x2="1590" y2="370"/><line x1="250" y1="420" x2="1590" y2="420"/>
+    <line x1="250" y1="470" x2="1590" y2="470"/><line x1="250" y1="520" x2="1590" y2="520"/>
+    <line x1="250" y1="570" x2="1590" y2="570"/><line x1="250" y1="620" x2="1590" y2="620"/>
+  </g>
+
+  <!-- 采样窗口、事件提示框与光标 -->
+  <g id="active-window" transform="translate(430 0)" opacity="0">
+    <rect x="-28" y="276" width="56" height="378" rx="8" fill="#FEF2E5" fill-opacity="0.65" stroke="#F85C0C" stroke-width="2" stroke-dasharray="7 6"/>
+  </g>
+  <g id="event-window" transform="translate(650 0)" opacity="0">
+    <rect id="event-window-rect" x="-17" y="276" width="34" height="378" rx="8" fill="#EFF7FE" fill-opacity="0.8" stroke="#5295DF" stroke-width="2" stroke-dasharray="6 5"/>
+  </g>
+
+  <!-- 左侧标签 -->
+  <text x="56" y="311" class="mono navy" font-size="28" font-weight="750">CLK</text>
+  <text x="56" y="335" class="cn muted" font-size="17">时钟</text>
+  <text x="56" y="401" class="mono navy" font-size="28" font-weight="750">D</text>
+  <text x="56" y="425" class="cn muted" font-size="17">外部输入</text>
+  <text x="56" y="501" class="mono" fill="#5B32B8" font-size="28" font-weight="750">M</text>
+  <text x="56" y="525" class="cn muted" font-size="18">主级中间值</text>
+  <text x="56" y="601" class="mono" fill="#087F3F" font-size="28" font-weight="750">Q</text>
+  <text x="56" y="625" class="cn muted" font-size="17">对外输出</text>
+
+  <!-- 四条固定波形 -->
+  <path d="M250 330H430V280H650V330H870V280H1090V330H1310V280H1530V330H1590" class="wire" stroke="#1568E0" stroke-width="5"/>
+  <path d="M250 420H300V370H540V420H770V370H950V420H1020V370H1160V420H1420V370H1590" class="wire" stroke="#F85C0C" stroke-width="5"/>
+  <path d="M250 520H312V470H650V520H782V470H1172V520H1530V470H1590" class="wire" stroke="#744AD2" stroke-width="5"/>
+  <path d="M250 620H454V570H1334V620H1590" class="wire" stroke="#087F3F" stroke-width="5"/>
+
+  <!-- 上升沿与下降沿标签 -->
+  <g class="cn" font-size="17" font-weight="700" text-anchor="middle">
+    <text x="430" y="266" fill="#155ECF">上升沿 1</text>
+    <text x="870" y="266" fill="#155ECF">上升沿 2</text>
+    <text x="1310" y="266" fill="#155ECF">上升沿 3</text>
+    <text x="650" y="266" fill="#65748D">下降沿</text>
+    <text x="1090" y="266" fill="#65748D">下降沿</text>
+    <text x="1530" y="266" fill="#65748D">下降沿</text>
+  </g>
+
+  <line id="cursor-line" x1="360" y1="290" x2="360" y2="654" stroke="#0B2855" stroke-width="3.5" stroke-dasharray="9 7"/>
+  <path id="cursor-head" d="M348 274H372L360 290Z" fill="#0B2855"/>
+  <circle id="d-focus" cx="360" cy="370" r="13" fill="#FFFFFF" stroke="#F85C0C" stroke-width="5"/>
+  <circle id="m-focus" cx="360" cy="470" r="16" fill="#FFFFFF" stroke="#744AD2" stroke-width="5"/>
+  <circle id="q-focus" cx="360" cy="620" r="13" fill="#FFFFFF" stroke="#087F3F" stroke-width="5"/>
+
+  <line x1="156" y1="698" x2="1521" y2="698" stroke="#D9E2F0" stroke-width="2.5"/><circle id="tl-circle-0" cx="156" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-0" x="156" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">1</text><text id="tl-label-0" x="156" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">主级跟 D</text><circle id="tl-circle-1" cx="351" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-1" x="351" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">2</text><text id="tl-label-1" x="351" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">主级冻结</text><circle id="tl-circle-2" cx="546" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-2" x="546" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">3</text><text id="tl-label-2" x="546" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">Q 更新</text><circle id="tl-circle-3" cx="741" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-3" x="741" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">4</text><text id="tl-label-3" x="741" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">高电平保持</text><circle id="tl-circle-4" cx="936" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-4" x="936" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">5</text><text id="tl-label-4" x="936" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">下降沿交接</text><circle id="tl-circle-5" cx="1131" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-5" x="1131" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">6</text><text id="tl-label-5" x="1131" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">D 变 Q 稳</text><circle id="tl-circle-6" cx="1326" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-6" x="1326" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">7</text><text id="tl-label-6" x="1326" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">采到 0</text><circle id="tl-circle-7" cx="1521" cy="698" r="22" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/><text id="tl-num-7" x="1521" y="706" class="cn" fill="#65748D" font-size="21" font-weight="700" text-anchor="middle">8</text><text id="tl-label-7" x="1521" y="738" class="cn" fill="#65748D" font-size="18" text-anchor="middle">Q 稳在 0</text>
+  <text x="836" y="776" class="cn muted" font-size="18" text-anchor="middle">注：M 与 Q 的传播延迟为便于观察做了放大；D 的所有跳变都避开了采样边沿前后的敏感窗口。</text>
+
+  <!-- 底部关键点条 -->
+  <rect x="48" y="814" width="1576" height="96" rx="18" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2.2" stroke-dasharray="10 8"/>
+  <g transform="translate(83 828)" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 4C13 4 4 15 4 28C4 38 10 44 16 50C20 54 20 58 20 61H36C36 58 36 54 40 50C46 44 52 38 52 28C52 15 43 4 28 4Z"/><path d="M20 66H36M22 72H34M25 78H31"/><path d="M28-2V-10M5 6L-1 0M51 6L57 0M-1 28H-10M57 28H66"/><path d="M23 47V34L28 39L33 34V47"/></g>
+  <line x1="167" y1="830" x2="167" y2="888" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="198" y="873" class="cn" fill="#1568E0" font-size="28" font-weight="700">关键点：</text>
+  <text x="330" y="873" class="cn navy" font-size="25">主级在低电平悄悄跟 D，从级把冻结的 M 送出去——Q 记住的永远是上升沿前站稳的那个值。</text>
+</svg>

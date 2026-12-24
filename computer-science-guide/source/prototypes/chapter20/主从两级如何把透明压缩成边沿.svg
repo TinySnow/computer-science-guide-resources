@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">主从触发器：怎样做到只在上升沿更新？</title>
+  <desc id="desc">主锁存器由 ~CLK 使能、从锁存器由 CLK 使能。低电平半拍主级跟随 D、从级保持 Q；上升沿主级冻结 M、从级把 M 送到 Q；高电平半拍即使 D 改变，Q 也只跟随已冻结的 M 而保持不变。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+      .title{font-size:56px;font-weight:750}
+      .subtitle{font-size:27px}
+      .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#259A5E"/>
+    </marker>
+    <marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+  </defs>
+
+  <!-- 背景与标题区 -->
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy title">主从触发器：怎样做到只在上升沿更新？</text>
+  <text x="54" y="121" class="cn navy subtitle">主、从两级锁存器用相反相位的时钟轮流开关：主级跟 D 时从级关门，从级放行时主级已冻结。</text>
+
+  <!-- 数据输入 D -->
+  <rect x="54" y="265" width="150" height="110" rx="18" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="129" y="306" class="cn" fill="#155ECF" font-size="22" font-weight="700" text-anchor="middle">数据输入</text>
+  <text x="129" y="352" class="mono navy" font-size="36" font-weight="750" text-anchor="middle">D</text>
+  <path d="M204 320H276" class="wire" stroke="#1568E0" stroke-width="4" marker-end="url(#arrow-blue)"/>
+
+  <!-- 主锁存器卡片 -->
+  <rect x="280" y="185" width="430" height="270" rx="20" fill="#F5F8FE" stroke="#5295DF" stroke-width="2.2"/>
+  <text x="310" y="234" class="cn" fill="#155ECF" font-size="31" font-weight="700">主锁存器</text>
+  <rect x="490" y="204" width="194" height="40" rx="20" fill="#FFFFFF" stroke="#5295DF" stroke-width="1.8"/>
+  <text x="587" y="231" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">使能 E = ~CLK</text>
+  <line x1="310" y1="252" x2="680" y2="252" stroke="#D9E2F0" stroke-width="2"/>
+
+  <rect x="310" y="268" width="112" height="44" rx="10" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="366" y="297" class="mono" fill="#087F3F" font-size="21" font-weight="700" text-anchor="middle">CLK=0</text>
+  <text x="440" y="298" class="cn navy" font-size="23" font-weight="700">门开：M 跟随 D</text>
+
+  <rect x="310" y="328" width="112" height="44" rx="10" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="366" y="357" class="mono navy" font-size="21" font-weight="700" text-anchor="middle">CLK=1</text>
+  <text x="440" y="358" class="cn navy" font-size="23">门关：M 保持不动</text>
+
+  <text x="495" y="418" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">低电平半拍跟随 D，高电平半拍保持</text>
+  <circle cx="280" cy="320" r="5.5" fill="#1568E0"/>
+  <circle cx="710" cy="320" r="5.5" fill="#1568E0"/>
+
+  <!-- 主级到从级的中间信号 M -->
+  <path d="M714 320H946" class="wire" stroke="#1568E0" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <rect x="802" y="262" width="56" height="40" rx="12" fill="#FFFFFF" stroke="#1568E0" stroke-width="2"/>
+  <text x="830" y="290" class="mono navy" font-size="26" font-weight="750" text-anchor="middle">M</text>
+  <text x="830" y="358" class="cn muted" font-size="19" text-anchor="middle">主级锁存的中间值</text>
+
+  <!-- 从锁存器卡片 -->
+  <rect x="950" y="185" width="430" height="270" rx="20" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="980" y="234" class="cn" fill="#087F3F" font-size="31" font-weight="700">从锁存器</text>
+  <rect x="1180" y="204" width="174" height="40" rx="20" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1267" y="231" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">使能 E = CLK</text>
+  <line x1="980" y1="252" x2="1350" y2="252" stroke="#D9E2F0" stroke-width="2"/>
+
+  <rect x="980" y="268" width="112" height="44" rx="10" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="1036" y="297" class="mono navy" font-size="21" font-weight="700" text-anchor="middle">CLK=0</text>
+  <text x="1110" y="298" class="cn navy" font-size="23">门关：Q 保持不动</text>
+
+  <rect x="980" y="328" width="112" height="44" rx="10" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1036" y="357" class="mono" fill="#087F3F" font-size="21" font-weight="700" text-anchor="middle">CLK=1</text>
+  <text x="1110" y="358" class="cn navy" font-size="23" font-weight="700">门开：Q 跟随 M</text>
+
+  <text x="1165" y="418" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">把主级交来的 M 举到出口 Q</text>
+  <circle cx="1380" cy="320" r="5.5" fill="#259A5E"/>
+
+  <!-- 数据输出 Q -->
+  <path d="M1384 320H1456" class="wire" stroke="#259A5E" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <rect x="1460" y="265" width="155" height="110" rx="18" fill="#EDF9F1" stroke="#087F3F" stroke-width="2.2"/>
+  <text x="1537" y="306" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">对外输出</text>
+  <text x="1537" y="352" class="mono" fill="#087F3F" font-size="36" font-weight="750" text-anchor="middle">Q</text>
+
+  <!-- 时钟分配与取反支路（导线不交叉） -->
+  <rect x="54" y="488" width="130" height="58" rx="14" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="119" y="525" class="mono" fill="#155ECF" font-size="27" font-weight="750" text-anchor="middle">CLK</text>
+
+  <!-- 时钟分支结点（在取反之前分出） -->
+  <path d="M184 517H246" class="wire" stroke="#1568E0" stroke-width="3.5"/>
+  <circle cx="224" cy="517" r="5.5" fill="#1568E0"/>
+
+  <!-- 非门产生 ~CLK 给主级 -->
+  <polygon points="250,495 250,539 302,517" fill="#FFFFFF" stroke="#0B2855" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="311" cy="517" r="8" fill="#FFFFFF" stroke="#0B2855" stroke-width="3"/>
+  <path d="M319 517H495V459" class="wire" stroke="#1568E0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <text x="224" y="480" class="cn muted" font-size="19" text-anchor="middle">非门取反</text>
+  <text x="513" y="488" class="cn" fill="#155ECF" font-size="20" font-weight="700">~CLK：低电平使能</text>
+
+  <!-- 原始 CLK 从下方直达从级，避开非门与主级使能线 -->
+  <path d="M224 517V558H1165V459" class="wire" stroke="#1568E0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <text x="1183" y="488" class="cn" fill="#087F3F" font-size="20" font-weight="700">CLK：高电平使能</text>
+
+  <!-- 四阶段过程 -->
+  <text x="54" y="620" class="cn navy" font-size="23" font-weight="700">一个周期走一遍：设旧 Q = 0，上升沿前 D 变为 1，进入高电平后 D 又变回 0</text>
+
+  <!-- 阶段 1 -->
+  <rect x="54" y="644" width="370" height="150" rx="16" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/>
+  <circle cx="82" cy="676" r="16" fill="#1568E0"/>
+  <text x="82" y="683" class="cn" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">1</text>
+  <text x="106" y="684" class="cn navy" font-size="22" font-weight="700">CLK = 0（上升沿前）</text>
+  <text x="74" y="724" class="cn navy" font-size="20">主开门：M 跟随 D</text>
+  <rect x="308" y="700" width="96" height="34" rx="9" fill="#EFF7FE" stroke="#5295DF" stroke-width="1.5"/>
+  <text x="356" y="724" class="mono navy" font-size="19" font-weight="700" text-anchor="middle">M = 1</text>
+  <text x="74" y="766" class="cn navy" font-size="20">从关门：Q 保持旧值</text>
+  <rect x="308" y="742" width="96" height="34" rx="9" fill="#F5F8FE" stroke="#C4D4E9" stroke-width="1.5"/>
+  <text x="356" y="766" class="mono muted" font-size="19" font-weight="700" text-anchor="middle">Q = 0</text>
+
+  <path d="M429 718H448" class="wire" stroke="#5295DF" stroke-width="2.5" marker-end="url(#arrow-step)"/>
+
+  <!-- 阶段 2：上升沿高亮 -->
+  <rect x="454" y="644" width="370" height="150" rx="16" fill="#FEF7F0" stroke="#F85C0C" stroke-width="2.4"/>
+  <circle cx="482" cy="676" r="16" fill="#F85C0C"/>
+  <text x="482" y="683" class="cn" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">2</text>
+  <text x="506" y="684" class="cn" fill="#C84500" font-size="22" font-weight="700">上升沿：按下快门</text>
+  <text x="474" y="724" class="cn navy" font-size="20">主关门：M 冻结</text>
+  <rect x="708" y="700" width="96" height="34" rx="9" fill="#FFFFFF" stroke="#F85C0C" stroke-width="1.5"/>
+  <text x="756" y="724" class="mono navy" font-size="19" font-weight="700" text-anchor="middle">M = 1</text>
+  <text x="474" y="766" class="cn navy" font-size="20">从开门：M 送到 Q</text>
+  <rect x="708" y="742" width="96" height="34" rx="9" fill="#FEF2E5" stroke="#F85C0C" stroke-width="1.8"/>
+  <text x="756" y="766" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">Q:0→1</text>
+
+  <path d="M829 718H848" class="wire" stroke="#5295DF" stroke-width="2.5" marker-end="url(#arrow-step)"/>
+
+  <!-- 阶段 3 -->
+  <rect x="854" y="644" width="370" height="150" rx="16" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/>
+  <circle cx="882" cy="676" r="16" fill="#1568E0"/>
+  <text x="882" y="683" class="cn" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">3</text>
+  <text x="906" y="684" class="cn navy" font-size="22" font-weight="700">CLK = 1（D 变回 0）</text>
+  <text x="874" y="724" class="cn navy" font-size="20">主关门：不看新 D</text>
+  <rect x="1108" y="700" width="96" height="34" rx="9" fill="#EFF7FE" stroke="#5295DF" stroke-width="1.5"/>
+  <text x="1156" y="724" class="mono navy" font-size="19" font-weight="700" text-anchor="middle">M = 1</text>
+  <text x="874" y="766" class="cn navy" font-size="20">从开门：只跟随 M</text>
+  <rect x="1108" y="742" width="96" height="34" rx="9" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="1156" y="766" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">Q = 1</text>
+
+  <path d="M1229 718H1248" class="wire" stroke="#5295DF" stroke-width="2.5" marker-end="url(#arrow-step)"/>
+
+  <!-- 阶段 4 -->
+  <rect x="1254" y="644" width="370" height="150" rx="16" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="2"/>
+  <circle cx="1282" cy="676" r="16" fill="#1568E0"/>
+  <text x="1282" y="683" class="cn" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">4</text>
+  <text x="1306" y="684" class="cn navy" font-size="22" font-weight="700">下降沿：交接结束</text>
+  <text x="1274" y="724" class="cn navy" font-size="20">主开门：M 跟随 D</text>
+  <rect x="1508" y="700" width="96" height="34" rx="9" fill="#EFF7FE" stroke="#5295DF" stroke-width="1.5"/>
+  <text x="1556" y="724" class="mono navy" font-size="19" font-weight="700" text-anchor="middle">M = 0</text>
+  <text x="1274" y="766" class="cn navy" font-size="20">从关门：Q 锁在 1</text>
+  <rect x="1508" y="742" width="96" height="34" rx="9" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="1556" y="766" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">Q = 1</text>
+
+  <!-- 底部关键点条（严格复刻基线组件） -->
+  <rect x="48" y="814" width="1576" height="96" rx="18" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2.2" stroke-dasharray="10 8"/>
+  <g transform="translate(83 828)" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 4C13 4 4 15 4 28C4 38 10 44 16 50C20 54 20 58 20 61H36C36 58 36 54 40 50C46 44 52 38 52 28C52 15 43 4 28 4Z"/>
+    <path d="M20 66H36M22 72H34M25 78H31"/>
+    <path d="M28-2V-10M5 6L-1 0M51 6L57 0M-1 28H-10M57 28H66"/>
+    <path d="M23 47V34L28 39L33 34V47"/>
+  </g>
+  <line x1="167" y1="830" x2="167" y2="888" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="198" y="873" class="cn" fill="#1568E0" font-size="28" font-weight="700">关键点：</text>
+  <text x="330" y="873" class="cn navy" font-size="25">主级在边沿“拍照”，从级把照片“举在 Q 上”——两级反相开合，把透明窗口压缩成边沿。</text>
+</svg>

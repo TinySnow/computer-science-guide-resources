@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">为什么非要边沿敏感？看三级串联的差别</title>
+  <desc id="desc">向原本三级状态全为 0 的串联电路送入新比特 1：共用同一时钟的锁存器链在高电平透明窗口内三级同时被改写为 1（穿透）；触发器链在第一个上升沿只把第 1 级更新为 1，后两级仍保留沿前旧值 0，随后按拍依次推进。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+      .title{font-size:56px;font-weight:750}
+      .subtitle{font-size:26px}
+      .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#F85C0C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+  </defs>
+
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="70" class="cn navy title">为什么非要边沿敏感？看三级串联的差别</text>
+  <text x="54" y="117" class="cn navy subtitle">同样把新比特 1 送进原本全为 0 的三级电路：锁存器在半拍里被“一穿到底”，触发器一拍只走一级。</text>
+
+  <!-- ================= 上半部分：锁存器链穿透 ================= -->
+  <rect x="54" y="144" width="132" height="38" rx="10" fill="#FEF2E5"/>
+  <text x="120" y="170" class="cn" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">锁存器链</text>
+  <text x="202" y="171" class="cn navy" font-size="28" font-weight="700">把同一个 CLK 接给所有锁存器：CLK = 1 时三扇门同时敞开</text>
+
+  <!-- 高电平透明窗口底色 -->
+  <rect x="196" y="188" width="1098" height="224" rx="20" fill="#FEF7F0"/>
+  <text x="214" y="214" class="cn" fill="#C84500" font-size="18" font-weight="700">CLK = 1 透明窗口（三扇门同时开着）</text>
+
+  <!-- 输入与输出 -->
+  <rect x="54" y="242" width="120" height="112" rx="16" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="114" y="280" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">新输入</text>
+  <text x="114" y="328" class="mono navy" font-size="36" font-weight="750" text-anchor="middle">1</text>
+
+  <rect x="1340" y="228" width="280" height="140" rx="18" fill="#FEF2E5" stroke="#E46420" stroke-width="2.2"/>
+  <text x="1360" y="266" class="cn" fill="#C84500" font-size="23" font-weight="700">这一拍末的输出</text>
+  <rect x="1360" y="286" width="240" height="62" rx="12" fill="#FFFFFF" stroke="#F85C0C" stroke-width="1.8"/>
+  <text x="1480" y="326" class="cn" fill="#C84500" font-size="28" font-weight="700" text-anchor="middle">输出 = 1</text>
+
+  <!-- 锁存器 1 -->
+  <rect x="210" y="228" width="280" height="140" rx="18" fill="#FFFFFF" stroke="#E46420" stroke-width="2.2"/>
+  <text x="230" y="266" class="cn navy" font-size="26" font-weight="700">锁存器 1</text>
+  <rect x="402" y="244" width="68" height="32" rx="10" fill="#FEF2E5" stroke="#F85C0C" stroke-width="1.4"/>
+  <text x="436" y="266" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">门开</text>
+  <text x="230" y="300" class="cn muted" font-size="19">输入 1 一进来就被放行</text>
+  <rect x="230" y="314" width="240" height="38" rx="10" fill="#FEF2E5"/>
+  <text x="350" y="341" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">Q1：0 → 1</text>
+
+  <!-- 锁存器 2 -->
+  <rect x="610" y="228" width="280" height="140" rx="18" fill="#FFFFFF" stroke="#E46420" stroke-width="2.2"/>
+  <text x="630" y="266" class="cn navy" font-size="26" font-weight="700">锁存器 2</text>
+  <rect x="802" y="244" width="68" height="32" rx="10" fill="#FEF2E5" stroke="#F85C0C" stroke-width="1.4"/>
+  <text x="836" y="266" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">门开</text>
+  <text x="630" y="300" class="cn muted" font-size="19">上级刚变，它也马上跟变</text>
+  <rect x="630" y="314" width="240" height="38" rx="10" fill="#FEF2E5"/>
+  <text x="750" y="341" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">Q2：0 → 1</text>
+
+  <!-- 锁存器 3 -->
+  <rect x="1010" y="228" width="280" height="140" rx="18" fill="#FFFFFF" stroke="#E46420" stroke-width="2.2"/>
+  <text x="1030" y="266" class="cn navy" font-size="26" font-weight="700">锁存器 3</text>
+  <rect x="1202" y="244" width="68" height="32" rx="10" fill="#FEF2E5" stroke="#F85C0C" stroke-width="1.4"/>
+  <text x="1236" y="266" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">门开</text>
+  <text x="1030" y="300" class="cn muted" font-size="19">再传一级，又变成 1</text>
+  <rect x="1030" y="314" width="240" height="38" rx="10" fill="#FEF2E5"/>
+  <text x="1150" y="341" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">Q3：0 → 1</text>
+
+  <!-- 穿透数据流（粗橙线连续穿过三扇敞开的门） -->
+  <path d="M176 288H206" class="wire" stroke="#F85C0C" stroke-width="5" marker-end="url(#arrow-orange)"/>
+  <path d="M492 288H606" class="wire" stroke="#F85C0C" stroke-width="5" marker-end="url(#arrow-orange)"/>
+  <path d="M892 288H1006" class="wire" stroke="#F85C0C" stroke-width="5" marker-end="url(#arrow-orange)"/>
+  <path d="M1292 288H1336" class="wire" stroke="#F85C0C" stroke-width="5" marker-end="url(#arrow-orange)"/>
+  <text x="550" y="264" class="cn" fill="#C84500" font-size="18" text-anchor="middle">级间逻辑</text>
+  <text x="950" y="264" class="cn" fill="#C84500" font-size="18" text-anchor="middle">级间逻辑</text>
+
+  <text x="210" y="444" class="cn" fill="#C84500" font-size="21" font-weight="700">穿透（race-through）：三级输出在同一半拍里全被改写成 1，本应分步完成的事搅成了一团。</text>
+
+  <!-- ================= 下半部分：触发器链按拍交接 ================= -->
+  <rect x="54" y="480" width="132" height="38" rx="10" fill="#EDF9F1"/>
+  <text x="120" y="506" class="cn" fill="#087F3F" font-size="21" font-weight="700" text-anchor="middle">触发器链</text>
+  <text x="202" y="507" class="cn navy" font-size="28" font-weight="700">所有触发器共用同一个时钟：只在上升沿按“沿前旧值”交接</text>
+
+  <!-- 输入 -->
+  <rect x="54" y="548" width="120" height="112" rx="16" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="114" y="584" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">输入 D</text>
+  <text x="114" y="630" class="mono navy" font-size="36" font-weight="750" text-anchor="middle">1</text>
+
+  <!-- 触发器 1 -->
+  <rect x="210" y="534" width="280" height="140" rx="18" fill="#FFFFFF" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="230" y="572" class="cn navy" font-size="26" font-weight="700">触发器 1</text>
+  <rect x="382" y="550" width="88" height="32" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="426" y="572" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">边沿触发</text>
+  <text x="230" y="606" class="cn navy" font-size="19">收下沿前输入 D = 1</text>
+  <rect x="230" y="620" width="240" height="38" rx="10" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="350" y="647" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">Q1 = 1（新值到达）</text>
+
+  <!-- 触发器 2 -->
+  <rect x="610" y="534" width="280" height="140" rx="18" fill="#FFFFFF" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="630" y="572" class="cn navy" font-size="26" font-weight="700">触发器 2</text>
+  <rect x="782" y="550" width="88" height="32" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="826" y="572" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">边沿触发</text>
+  <text x="630" y="606" class="cn navy" font-size="19">收下沿前的旧 Q1 = 0</text>
+  <rect x="630" y="620" width="240" height="38" rx="10" fill="#F5F8FE" stroke="#C4D4E9" stroke-width="1.5"/>
+  <text x="750" y="647" class="cn navy" font-size="20" font-weight="700" text-anchor="middle">Q2 = 0（仍是旧值）</text>
+
+  <!-- 触发器 3 -->
+  <rect x="1010" y="534" width="280" height="140" rx="18" fill="#FFFFFF" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1030" y="572" class="cn navy" font-size="26" font-weight="700">触发器 3</text>
+  <rect x="1182" y="550" width="88" height="32" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="1226" y="572" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">边沿触发</text>
+  <text x="1030" y="606" class="cn navy" font-size="19">收下沿前的旧 Q2 = 0</text>
+  <rect x="1030" y="620" width="240" height="38" rx="10" fill="#F5F8FE" stroke="#C4D4E9" stroke-width="1.5"/>
+  <text x="1150" y="647" class="cn navy" font-size="20" font-weight="700" text-anchor="middle">Q3 = 0（仍是旧值）</text>
+
+  <!-- 输出 -->
+  <rect x="1340" y="534" width="280" height="140" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1360" y="572" class="cn" fill="#087F3F" font-size="23" font-weight="700">第 1 拍末的输出</text>
+  <rect x="1360" y="590" width="240" height="62" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1480" y="630" class="cn" fill="#087F3F" font-size="28" font-weight="700" text-anchor="middle">输出 = 0</text>
+
+  <!-- 触发器链数据流（蓝色细实线，边沿交接） -->
+  <path d="M176 594H206" class="wire" stroke="#1568E0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <path d="M492 594H606" class="wire" stroke="#1568E0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <path d="M892 594H1006" class="wire" stroke="#1568E0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <path d="M1292 594H1336" class="wire" stroke="#1568E0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <text x="550" y="572" class="cn muted" font-size="18" text-anchor="middle">沿前旧值</text>
+  <text x="950" y="572" class="cn muted" font-size="18" text-anchor="middle">沿前旧值</text>
+
+  <!-- 逐拍推进小条 -->
+  <rect x="54" y="698" width="370" height="62" rx="14" fill="#F5F8FE" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="239" y="736" class="cn navy" font-size="21" font-weight="700" text-anchor="middle">沿前三级状态：0 0 0</text>
+
+  <path d="M429 729H448" class="wire" stroke="#5295DF" stroke-width="2.5" marker-end="url(#arrow-step)"/>
+
+  <rect x="454" y="698" width="370" height="62" rx="14" fill="#EDF9F1" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="639" y="736" class="cn" fill="#087F3F" font-size="21" font-weight="700" text-anchor="middle">第 1 拍后：1 0 0（上图）</text>
+
+  <path d="M829 729H848" class="wire" stroke="#5295DF" stroke-width="2.5" marker-end="url(#arrow-step)"/>
+
+  <rect x="854" y="698" width="370" height="62" rx="14" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="1039" y="736" class="cn navy" font-size="21" font-weight="700" text-anchor="middle">第 2 拍后：1 1 0</text>
+
+  <path d="M1229 729H1248" class="wire" stroke="#5295DF" stroke-width="2.5" marker-end="url(#arrow-step)"/>
+
+  <rect x="1254" y="698" width="370" height="62" rx="14" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="1439" y="736" class="cn navy" font-size="21" font-weight="700" text-anchor="middle">第 3 拍后：1 1 1</text>
+
+  <!-- 底部关键点条 -->
+  <rect x="48" y="814" width="1576" height="96" rx="18" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2.2" stroke-dasharray="10 8"/>
+  <g transform="translate(83 828)" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 4C13 4 4 15 4 28C4 38 10 44 16 50C20 54 20 58 20 61H36C36 58 36 54 40 50C46 44 52 38 52 28C52 15 43 4 28 4Z"/>
+    <path d="M20 66H36M22 72H34M25 78H31"/>
+    <path d="M28-2V-10M5 6L-1 0M51 6L57 0M-1 28H-10M57 28H66"/>
+    <path d="M23 47V34L28 39L33 34V47"/>
+  </g>
+  <line x1="167" y1="830" x2="167" y2="888" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="198" y="873" class="cn" fill="#1568E0" font-size="28" font-weight="700">关键点：</text>
+  <text x="330" y="873" class="cn navy" font-size="25">锁存器在使能期间一直放行，信号可能半拍连穿数级；触发器按沿前旧值采样，每级一拍只走一步。</text>
+</svg>
