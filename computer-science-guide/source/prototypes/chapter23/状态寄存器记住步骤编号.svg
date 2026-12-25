@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">状态寄存器：替手记住拨到哪一步</title>
+  <desc id="desc">两只触发器组成状态寄存器，输出的两位当前状态直接接多路选择器的选择线；下一状态逻辑根据当前状态算出下一拍编号并每拍写回，LOAD 控制累加器写使能。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="750">状态寄存器：替手记住拨到哪一步</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">两只触发器存下两位步骤编号，直接接多路选择器的选择线——编号走到哪，加数就换到哪。</text>
+  <line x1="54" y1="164" x2="86" y2="164" stroke="#1568E0" stroke-width="3" stroke-linecap="round"/>
+  <text x="94" y="170" class="cn muted" font-size="18">数据与编号</text>
+  <line x1="206" y1="164" x2="238" y2="164" stroke="#E46420" stroke-width="3" stroke-linecap="round"/>
+  <text x="246" y="170" class="cn muted" font-size="18">时钟与开关</text>
+
+  <rect x="240" y="214" width="270" height="124" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="375" y="248" class="cn" fill="#087F3F" font-size="24" font-weight="700" text-anchor="middle">状态寄存器</text>
+  <rect x="262" y="264" width="108" height="54" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <rect x="380" y="264" width="108" height="54" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="316" y="300" class="mono navy" font-size="26" font-weight="700" text-anchor="middle">Q₁</text>
+  <text x="434" y="300" class="mono navy" font-size="26" font-weight="700" text-anchor="middle">Q₀</text>
+
+  <path d="M176 262H234" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <text x="150" y="269" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">CLK</text>
+
+  <path d="M316 338V374" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path d="M434 338V374" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="454" y="364" class="cn" fill="#155ECF" font-size="19" font-weight="700">选择线</text>
+
+  <rect x="236" y="380" width="276" height="258" rx="20" fill="#F5F8FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="374" y="416" class="cn" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">多路选择器</text>
+  <rect x="62" y="436" width="120" height="40" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="122" y="464" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">2</text>
+  <path d="M186 456H230" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="256" y="462" class="mono muted" font-size="16" text-anchor="middle">00</text>
+  <rect x="62" y="482" width="120" height="40" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="122" y="510" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">3</text>
+  <path d="M186 502H230" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="256" y="508" class="mono muted" font-size="16" text-anchor="middle">01</text>
+  <rect x="62" y="528" width="120" height="40" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="122" y="556" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">4</text>
+  <path d="M186 548H230" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="256" y="554" class="mono muted" font-size="16" text-anchor="middle">10</text>
+  <rect x="62" y="574" width="120" height="40" rx="10" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="122" y="602" class="cn muted" font-size="19" font-weight="400" text-anchor="middle">随便</text>
+  <path d="M186 594H230" fill="none" stroke="#5295DF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <text x="256" y="600" class="mono muted" font-size="16" text-anchor="middle">11</text>
+  <text x="384" y="540" class="cn muted" font-size="19" text-anchor="middle">4 选 1</text>
+
+  <rect x="596" y="216" width="250" height="100" rx="16" fill="#F7F3FE" stroke="#744AD2" stroke-width="2"/>
+  <text x="721" y="256" class="cn" fill="#744AD2" font-size="23" font-weight="700" text-anchor="middle">下一状态逻辑</text>
+  <text x="721" y="290" class="cn muted" font-size="18" text-anchor="middle">组合逻辑：算出 D₁、D₀</text>
+
+  <!-- Q1Q0 送往下一状态逻辑 -->
+  <path d="M510 266H590" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="550" y="252" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">Q₁Q₀</text>
+
+  <!-- 下一状态 D1D0 每拍写回状态寄存器 -->
+  <path d="M640 216V192H375V208" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="387.5" y="175" width="240" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="507.5" y="198" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">下一状态 D₁D₀（每拍写入）</text>
+
+  <!-- LOAD 送往累加器写使能 -->
+  <path d="M800 316V365H840" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+
+  <rect x="586" y="416" width="166" height="168" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="669" y="458" class="mono navy" font-size="28" font-weight="750" text-anchor="middle">ALU</text>
+  <rect x="606" y="476" width="126" height="44" rx="10" fill="#FFFFFF" stroke="#F85C0C" stroke-width="1.5"/>
+  <text x="669" y="506" class="mono navy" font-size="22" font-weight="700" text-anchor="middle">A + B</text>
+  <text x="669" y="558" class="cn" fill="#C84500" font-size="18" text-anchor="middle">组合逻辑</text>
+
+  <!-- MUX -> ALU B 端 -->
+  <path d="M512 500H580" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="546" y="486" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">B</text>
+
+  <!-- ALU -> 累加器 -->
+  <path d="M752 500H818" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="785" y="486" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">新和</text>
+
+  <rect x="824" y="416" width="222" height="168" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.4"/>
+  <text x="935" y="456" class="cn" fill="#087F3F" font-size="25" font-weight="700" text-anchor="middle">累加器</text>
+  <rect x="846" y="472" width="178" height="46" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="935" y="503" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">存当前总和</text>
+  <text x="935" y="560" class="cn muted" font-size="18" text-anchor="middle">共用时钟，边沿更新</text>
+
+  <!-- LOAD 与 CLK 从上方进入累加器 -->
+  <rect x="846" y="348" width="104" height="34" rx="9" fill="#FEF2E5" stroke="#E46420" stroke-width="1.8"/>
+  <text x="898" y="372" class="mono" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">LOAD</text>
+  <path d="M898 382V410" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+
+  <rect x="966" y="348" width="76" height="34" rx="9" fill="#FEF2E5" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1004" y="372" class="mono" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">CLK</text>
+  <path d="M1004 382V410" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+
+  <!-- 累加器 Q 反馈回 ALU A 端 -->
+  <path d="M935 584V672H640V590" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="706" y="651" width="172" height="42" rx="10" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.4"/>
+  <text x="792" y="679" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">当前总和送回 A</text>
+  <text x="954" y="612" class="mono" fill="#155ECF" font-size="18" font-weight="700">Q</text>
+
+  <!-- 左下角一句状态编号说明 -->
+  <rect x="54" y="718" width="992" height="68" rx="14" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="550" y="760" class="cn navy" font-size="21" text-anchor="middle">状态寄存器里的编号叫“当前状态”：00、01、10 在算，11 是终点保持。</text>
+  <line x1="1076" y1="162" x2="1076" y2="786" stroke="#D9E2F0" stroke-width="1.8" stroke-dasharray="6 8"/>
+  <text x="1092" y="178" class="cn navy" font-size="24" font-weight="700">把四拍动作列成一张表</text>
+
+  <rect x="1092" y="200" width="526" height="326" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="1156" y="244" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">当前状态</text>
+  <text x="1252" y="244" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">选到的数</text>
+  <text x="1348" y="244" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">写使能</text>
+  <text x="1454" y="244" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">下一状态</text>
+  <text x="1564" y="244" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">拍后的和</text>
+  <line x1="1108" y1="260" x2="1602" y2="260" stroke="#D9E2F0" stroke-width="1.6"/>
+  <rect x="1104" y="272" width="502" height="54" rx="12" fill="#FFFFFF"/>
+  <text x="1156" y="308" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">00</text>
+  <text x="1252" y="308" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">2</text>
+  <text x="1348" y="308" class="mono" fill="#087F3F" font-size="25" font-weight="750" text-anchor="middle">1</text>
+  <text x="1454" y="308" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">01</text>
+  <text x="1564" y="308" class="mono" fill="#087F3F" font-size="25" font-weight="750" text-anchor="middle">2</text>
+  <rect x="1104" y="334" width="502" height="54" rx="12" fill="#F5F8FE"/>
+  <text x="1156" y="370" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">01</text>
+  <text x="1252" y="370" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">3</text>
+  <text x="1348" y="370" class="mono" fill="#087F3F" font-size="25" font-weight="750" text-anchor="middle">1</text>
+  <text x="1454" y="370" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">10</text>
+  <text x="1564" y="370" class="mono" fill="#087F3F" font-size="25" font-weight="750" text-anchor="middle">5</text>
+  <rect x="1104" y="396" width="502" height="54" rx="12" fill="#FFFFFF"/>
+  <text x="1156" y="432" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">10</text>
+  <text x="1252" y="432" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">4</text>
+  <text x="1348" y="432" class="mono" fill="#087F3F" font-size="25" font-weight="750" text-anchor="middle">1</text>
+  <text x="1454" y="432" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">11</text>
+  <text x="1564" y="432" class="mono" fill="#087F3F" font-size="25" font-weight="750" text-anchor="middle">9</text>
+  <rect x="1104" y="458" width="502" height="54" rx="12" fill="#FEF7F0"/>
+  <text x="1156" y="494" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">11</text>
+  <text x="1252" y="494" class="cn muted" font-size="20" text-anchor="middle">随便</text>
+  <text x="1348" y="494" class="mono" fill="#E46420" font-size="25" font-weight="750" text-anchor="middle">0</text>
+  <text x="1454" y="494" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">11</text>
+  <text x="1564" y="494" class="mono" fill="#C84500" font-size="25" font-weight="750" text-anchor="middle">9</text>
+
+  <rect x="1092" y="546" width="526" height="118" rx="16" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="1116" y="584" class="cn" fill="#155ECF" font-size="21" font-weight="700">为什么换掉加数也不用改控制？</text>
+  <text x="1116" y="618" class="cn navy" font-size="20">左侧只认编号 00 → 01 → 10 → 11；</text>
+  <text x="1116" y="648" class="cn navy" font-size="20">最后一列的“和”随加数变，编号照走。</text>
+
+  <rect x="1092" y="682" width="526" height="104" rx="16" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="1116" y="722" class="cn navy" font-size="21" font-weight="700">停在 11 后：时钟照走，累加器停写</text>
+  <text x="1116" y="758" class="cn muted" font-size="20">编号在 11 原地保持，不再往下一轮跑。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(80 831) scale(0.82)" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 6C13 6 4 16 4 28C4 37 10 43 16 49C19 52 20 56 20 59H36C36 56 37 52 40 49C46 43 52 37 52 28C52 16 43 6 28 6Z" fill="#FFFFFF"/>
+    <path d="M20 64H36M22 70H34M25 76H31"/>
+    <path d="M22 46V33L28 39L34 33V46"/>
+    <path d="M28 -3V-11M4 5L-2 -1M52 5L58 -1M-2 28H-11M58 28H67"/>
+  </g>
+  <line x1="162" y1="830" x2="162" y2="892" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">状态编号记“走到哪一步”，累加器记“算出了多少”；换加数只改最后一列的和，控制电路不必动。</tspan></text>
+</svg>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">有限状态机的循环与重启</title>
+  <desc id="desc">有限状态机包含四个状态 00、01、10、11：前三个状态每拍自动前进并累加 2、3、4，到达 11 后写使能关闭；没按开始按钮时原地等待，按下开始按钮后在下一个上升沿同步清零，状态回 00、累加器回 0。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="750">有限状态机：走完一轮，等信号再重来</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">状态只有有限的四种编号；在 11 时机器自己看开始按钮：没按就继续等，按了就在上升沿同步清零。</text>
+
+  <rect id="banner-bg" x="54" y="142" width="1564" height="56" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <rect id="banner-pill-bg" x="72" y="154" width="252" height="32" rx="9" fill="#1568E0"/>
+  <text id="banner-pill" x="198" y="177" class="cn" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">准备出发</text>
+  <text id="banner-text" x="348" y="179" class="cn navy" font-size="23">状态 00 选中加数 2，LOAD = 1：ALU 已算好 0 + 2 = 2，等上升沿写入</text>
+
+  <rect x="54" y="218" width="984" height="570" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="82" y="256" class="cn" fill="#5295DF" font-size="20" font-weight="700">状态转移图（有限状态机 FSM）</text>
+  <text x="82" y="288" class="cn muted" font-size="18">状态之间的箭头表示“在下一上升沿转到哪个状态”</text>
+  <path id="auto-arrow-0" d="M280 438H316" fill="none" stroke="#5295DF" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path id="auto-arrow-1" d="M524 438H560" fill="none" stroke="#5295DF" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path id="auto-arrow-2" d="M768 438H804" fill="none" stroke="#5295DF" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path id="self-loop" d="M858 336V308H962V334" fill="none" stroke="#5295DF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect id="self-pill-bg" x="822" y="270" width="176" height="32" rx="9" fill="#FFFFFF"/>
+  <text id="self-label" x="910" y="293" class="cn muted" font-size="18" font-weight="700" text-anchor="middle">START=0：继续等</text>
+  <path id="reset-arc" d="M909 540V640H177V544" fill="none" stroke="#C4D4E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect id="reset-pill-bg" x="266" y="618" width="556" height="44" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.6"/>
+  <text id="reset-label" x="544" y="647" class="cn muted" font-size="20" font-weight="700" text-anchor="middle">START = 1：上升沿同步清零（状态回 00，和回 0）</text>
+  <rect id="node-bg-0" x="80" y="340" width="194" height="196" rx="20" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="177" y="372" class="mono muted" font-size="17" font-weight="700" text-anchor="middle">Q₁Q₀</text>
+  <text id="node-code-0" x="177" y="428" class="mono navy" font-size="46" font-weight="750" text-anchor="middle">00</text>
+  <text x="177" y="470" class="cn navy" font-size="21" text-anchor="middle">选中加数 2</text>
+  <text x="177" y="504" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">LOAD = 1</text>
+  <rect id="node-bg-1" x="324" y="340" width="194" height="196" rx="20" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="421" y="372" class="mono muted" font-size="17" font-weight="700" text-anchor="middle">Q₁Q₀</text>
+  <text id="node-code-1" x="421" y="428" class="mono navy" font-size="46" font-weight="750" text-anchor="middle">01</text>
+  <text x="421" y="470" class="cn navy" font-size="21" text-anchor="middle">选中加数 3</text>
+  <text x="421" y="504" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">LOAD = 1</text>
+  <rect id="node-bg-2" x="568" y="340" width="194" height="196" rx="20" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="665" y="372" class="mono muted" font-size="17" font-weight="700" text-anchor="middle">Q₁Q₀</text>
+  <text id="node-code-2" x="665" y="428" class="mono navy" font-size="46" font-weight="750" text-anchor="middle">10</text>
+  <text x="665" y="470" class="cn navy" font-size="21" text-anchor="middle">选中加数 4</text>
+  <text x="665" y="504" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">LOAD = 1</text>
+  <rect id="node-bg-3" x="812" y="340" width="194" height="196" rx="20" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2"/>
+  <text x="909" y="372" class="mono muted" font-size="17" font-weight="700" text-anchor="middle">Q₁Q₀</text>
+  <text id="node-code-3" x="909" y="428" class="mono navy" font-size="46" font-weight="750" text-anchor="middle">11</text>
+  <text x="909" y="470" class="cn navy" font-size="21" text-anchor="middle">加数随便</text>
+  <text x="909" y="504" class="mono" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">LOAD = 0</text>
+
+  <rect x="80" y="690" width="926" height="76" rx="12" fill="#F5F8FE"/>
+  <text x="104" y="722" class="cn navy" font-size="20" font-weight="700">有限状态机（FSM）：状态个数有限，按约定条件在状态之间转移</text>
+  <text x="104" y="750" class="cn muted" font-size="18">输入就是开始按钮 START；先假定按钮已处理好，按一次只送来一拍的 1。</text>
+
+  <rect x="1062" y="218" width="556" height="570" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="1340" y="258" class="cn navy" font-size="24" font-weight="700" text-anchor="middle">两个寄存器里的数（实况）</text>
+
+  <!-- 状态寄存器 -->
+  <rect id="reg1-box" x="1088" y="280" width="504" height="142" rx="16" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1114" y="318" class="cn" fill="#087F3F" font-size="22" font-weight="700">状态寄存器</text>
+  <text id="reg1-q" x="1340" y="370" class="mono navy" font-size="38" font-weight="750" text-anchor="middle">Q₁Q₀ = 00</text>
+  <text x="1340" y="402" class="cn muted" font-size="18" text-anchor="middle">存的是步骤编号（当前状态）</text>
+
+  <!-- 累加器 -->
+  <rect id="reg2-box" x="1088" y="438" width="504" height="142" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2.2"/>
+  <text x="1114" y="476" class="cn" fill="#155ECF" font-size="22" font-weight="700">累加器</text>
+  <text id="reg2-q" x="1340" y="528" class="mono navy" font-size="38" font-weight="750" text-anchor="middle">总和 = 0</text>
+  <text id="reg2-load" x="1340" y="560" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">LOAD = 1（允许写入）</text>
+
+  <!-- 开始按钮 START -->
+  <rect id="start-box" x="1088" y="596" width="504" height="170" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1114" y="634" class="cn" fill="#C84500" font-size="22" font-weight="700">开始按钮 START</text>
+  <rect id="start-pill-bg" x="1304" y="610" width="268" height="36" rx="10" fill="#FFFFFF" stroke="#E46420" stroke-width="1.6"/>
+  <text id="start-pill" x="1438" y="636" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">未按下（START = 0）</text>
+  <text x="1114" y="682" class="cn navy" font-size="20">按一次只送来一拍高电平（1）</text>
+  <text x="1114" y="720" class="cn navy" font-size="20">在 11 按下：下一上升沿同步清零</text>
+  <text id="clr-note" x="1114" y="750" class="cn muted" font-size="18">两个寄存器清零优先于保持，一起回零</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(80 831) scale(0.82)" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 6C13 6 4 16 4 28C4 37 10 43 16 49C19 52 20 56 20 59H36C36 56 37 52 40 49C46 43 52 37 52 28C52 16 43 6 28 6Z" fill="#FFFFFF"/>
+    <path d="M20 64H36M22 70H34M25 76H31"/>
+    <path d="M22 46V33L28 39L34 33V46"/>
+    <path d="M28 -3V-11M4 5L-2 -1M52 5L58 -1M-2 28H-11M58 28H67"/>
+  </g>
+  <line x1="162" y1="830" x2="162" y2="892" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">状态机把“等哪一步、何时停、怎样重来”写成状态与转移规则；同步清零让重启干净利落，不带着旧和重算。</tspan></text>
+</svg>
