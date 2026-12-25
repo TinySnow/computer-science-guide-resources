@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">八只触发器怎样存住一个 8 位数？</title>
+  <desc id="desc">8 只 D 触发器 D7 到 D0 接收 00101101，共用同一根 CLK 时钟线的上升沿，同时更新输出 Q7 到 Q0；对比共用同一时钟与各自为政导致新旧位混杂的情况。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#259A5E"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#C4D4E9"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+<text x="56" y="74" font-size="54" fill="#0B2855" class="cn" font-weight="700">八只触发器怎样存住一个 8 位数？</text>
+<text x="56" y="120" font-size="26" fill="#0B2855" class="cn" font-weight="400">8 只 D 触发器并排接收 D7～D0，共用同一根时钟线：上升沿一到，8 位在同一个瞬间一起更新。</text>
+<rect x="280" y="288" width="1284" height="142" rx="18" fill="none" stroke="#8FB8EE" stroke-width="2" stroke-dasharray="9 8"/>
+<text x="56" y="342" font-size="26" fill="#1568E0" class="cn" font-weight="700">8 位寄存器</text>
+<text x="56" y="374" font-size="19" fill="#65748D" class="mono" font-weight="400">Register</text>
+<text x="56" y="234" font-size="22" fill="#0B2855" class="cn" font-weight="700">输入</text>
+<text x="56" y="260" font-size="19" fill="#65748D" class="mono" font-weight="400">D7–D0</text>
+<text x="56" y="490" font-size="22" fill="#087F3F" class="cn" font-weight="700">输出</text>
+<text x="56" y="516" font-size="19" fill="#087F3F" class="mono" font-weight="400">Q7–Q0</text>
+<text x="348.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D7</text>
+<rect x="296" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="348.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">0</text>
+<path d="M348.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="296" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="366" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="366" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="354" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M296 376V400L314 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M272 574V388H291" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M348.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="296" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="348.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">0</text>
+<text x="348.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q7</text>
+<text x="512.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D6</text>
+<rect x="460" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="512.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">0</text>
+<path d="M512.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="460" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="530" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="530" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="518" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M460 376V400L478 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M436 574V388H455" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M512.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="460" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="512.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">0</text>
+<text x="512.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q6</text>
+<text x="676.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D5</text>
+<rect x="624" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="676.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">1</text>
+<path d="M676.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="624" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="694" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="694" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="682" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M624 376V400L642 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600 574V388H619" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M676.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="624" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="676.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">1</text>
+<text x="676.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q5</text>
+<text x="840.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D4</text>
+<rect x="788" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="840.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">0</text>
+<path d="M840.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="788" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="858" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="858" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="846" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M788 376V400L806 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M764 574V388H783" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M840.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="788" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="840.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">0</text>
+<text x="840.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q4</text>
+<text x="1004.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D3</text>
+<rect x="952" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="1004.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">1</text>
+<path d="M1004.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="952" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="1022" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="1022" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="1010" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M952 376V400L970 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M928 574V388H947" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M1004.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="952" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="1004.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">1</text>
+<text x="1004.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q3</text>
+<text x="1168.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D2</text>
+<rect x="1116" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="1168.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">1</text>
+<path d="M1168.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="1116" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="1186" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="1186" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="1174" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M1116 376V400L1134 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1092 574V388H1111" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M1168.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="1116" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="1168.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">1</text>
+<text x="1168.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q2</text>
+<text x="1332.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D1</text>
+<rect x="1280" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="1332.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">0</text>
+<path d="M1332.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="1280" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="1350" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="1350" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="1338" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M1280 376V400L1298 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1256 574V388H1275" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M1332.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="1280" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="1332.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">0</text>
+<text x="1332.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q1</text>
+<text x="1496.0" y="198" font-size="19" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">D0</text>
+<rect x="1444" y="210" width="104" height="50" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="1496.0" y="245" font-size="30" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">1</text>
+<path d="M1496.0 260V295" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="1444" y="300" width="104" height="118" rx="14" fill="#F5F8FE" stroke="#0B2855" stroke-width="2.2"/>
+<text x="1514" y="327" font-size="18" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="1514" y="409" font-size="18" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="1502" y="369" font-size="20" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">触发器</text>
+<path d="M1444 376V400L1462 388Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1420 574V388H1439" class="wire" stroke="#0B2855" stroke-width="2.6" marker-end="url(#arr-navy)"/>
+<path d="M1496.0 418V459" class="wire" stroke="#259A5E" stroke-width="3" marker-end="url(#arr-green)"/>
+<rect x="1444" y="464" width="104" height="50" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<text x="1496.0" y="499" font-size="30" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">1</text>
+<text x="1496.0" y="540" font-size="18" fill="#087F3F" class="mono" font-weight="700" text-anchor="middle">Q0</text>
+<rect x="56" y="548" width="108" height="52" rx="12" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2"/>
+<text x="110" y="581" font-size="23" fill="#0B2855" class="mono" font-weight="700" text-anchor="middle">CLK</text>
+<path d="M164 574H1560" class="wire" stroke="#0B2855" stroke-width="3"/>
+<circle cx="272" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="436" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="600" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="764" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="928" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="1092" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="1256" cy="574" r="4.5" fill="#0B2855"/>
+<circle cx="1420" cy="574" r="4.5" fill="#0B2855"/>
+<text x="864" y="614" font-size="19" fill="#0B2855" class="cn" font-weight="400" text-anchor="middle">同一根时钟线：每个上升沿都同时送到 8 只触发器的时钟端</text>
+<rect x="56" y="632" width="756" height="158" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<circle cx="88" cy="665" r="12" fill="none" stroke="#087F3F" stroke-width="2.4"/>
+<path d="M82 665L87 670L95 660" class="wire" stroke="#087F3F" stroke-width="2.4"/>
+<text x="112" y="674" font-size="23" fill="#087F3F" class="cn" font-weight="700">共用同一时钟：8 位同一瞬间换值</text>
+<text x="88" y="720" font-size="22" fill="#0B2855" class="cn" font-weight="400">上升沿后 Q =</text>
+<text x="248" y="721" font-size="27" fill="#087F3F" class="mono" font-weight="700">00101101</text>
+<text x="392" y="720" font-size="21" fill="#0B2855" class="cn" font-weight="400">（与输入 D 完全一致）</text>
+<text x="88" y="760" font-size="20" fill="#65748D" class="cn" font-weight="400">8 只保存 8 位，32 只保存 32 位——要几位就并排几只。</text>
+<rect x="852" y="632" width="764" height="158" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+<path d="M886 651L873 675H899Z" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="886" y="671" font-size="16" fill="#E46420" class="mono" font-weight="700" text-anchor="middle">!</text>
+<text x="914" y="674" font-size="23" fill="#E46420" class="cn" font-weight="700">若各用各的时钟：新旧值混成一团</text>
+<text x="886" y="720" font-size="20" fill="#0B2855" class="cn" font-weight="400">设原 Q 全为 0，新 D = 00101101（45）</text>
+<text x="886" y="760" class="cn" font-size="20" fill="#0B2855">读到 <tspan class="mono" font-size="25" font-weight="700" fill="#65748D">0000</tspan><tspan class="mono" font-size="25" font-weight="700" fill="#E46420">1101</tspan>（13）：高 4 位还没换，低 4 位已换新</text>
+<rect x="52" y="818" width="1568" height="96" rx="18" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2.2" stroke-dasharray="10 8"/>
+<g transform="translate(86 824)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 10C13 10 4 20 4 33C4 42 10 48 15 53C18 56 18 58 18 59H38C38 58 38 56 41 53C46 48 52 42 52 33C52 20 43 10 28 10Z" fill="#FFFFFF"/>
+<path d="M23 58V42C23 34 33 34 33 42V58"/>
+<path d="M19 65H37M21 70H35M24 75H32"/>
+<path d="M28 3V-3M7 11L2 6M49 11L54 6M-3 33H-9M59 33H65"/>
+</g>
+<line x1="164" y1="838" x2="164" y2="894" stroke="#6C9FE8" stroke-width="2"/>
+<text x="194" y="874" font-size="27" fill="#1568E0" class="cn" font-weight="700">关键点：</text>
+<text x="298" y="874" font-size="25" fill="#0B2855" class="cn" font-weight="400">多只触发器排成队就是寄存器；共用同一时钟边沿，多位数据才不会新旧混杂。</text>
+</svg>

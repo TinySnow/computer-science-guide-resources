@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">寄存器怎样让 ALU 接着上一拍继续算？</title>
+  <desc id="desc">ALU 输出接到寄存器 D 端，寄存器 Q 端绕回 ALU 的 A 端，写使能 LOAD 控制写入。寄存器快但每位成本高，适合就近暂存眼前数据；下一章可用三拍完成 2+3+4。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#259A5E"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#C4D4E9"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+<text x="56" y="74" font-size="54" fill="#0B2855" class="cn" font-weight="700">寄存器怎样让 ALU 接着上一拍继续算？</text>
+<text x="56" y="120" font-size="26" fill="#0B2855" class="cn" font-weight="400">把寄存器接在 ALU 的输出后面，再把寄存器的输出绕回 ALU 的输入——结果留住了，下一拍直接接着用。</text>
+<line x1="56" y1="172" x2="96" y2="172" stroke="#1568E0" stroke-width="3.5" stroke-linecap="round"/>
+<text x="108" y="179" font-size="20" fill="#0B2855" class="cn" font-weight="400">数据通路</text>
+<line x1="238" y1="172" x2="278" y2="172" stroke="#E46420" stroke-width="3" stroke-linecap="round"/>
+<text x="290" y="179" font-size="20" fill="#0B2855" class="cn" font-weight="400">写使能控制</text>
+<rect x="800" y="146" width="210" height="44" rx="12" fill="#FEF2E5" stroke="#E46420" stroke-width="1.8"/>
+<text x="905" y="175" font-size="20" fill="#E46420" class="cn" font-weight="700" text-anchor="middle">写使能 LOAD</text>
+<path d="M905 190V226" class="wire" stroke="#E46420" stroke-width="3" marker-end="url(#arr-orange)"/>
+<path d="M1004 308H1048V496H196V340H233" class="wire" stroke="#1568E0" stroke-width="3.6" marker-end="url(#arr-blue)"/>
+<path d="M964 496H940" class="wire" stroke="#1568E0" stroke-width="3.6" marker-end="url(#arr-blue)"/>
+<text x="622" y="480" font-size="21" fill="#1568E0" class="cn" font-weight="700" text-anchor="middle">旧结果绕回 A 端：上一拍留下的值直接参与下一拍</text>
+<text x="622" y="528" font-size="19" fill="#65748D" class="cn" font-weight="400" text-anchor="middle">边沿之间寄存器输出不变，ALU 的输入稳得住</text>
+<rect x="64" y="234" width="100" height="58" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="114" y="271" font-size="28" fill="#1568E0" class="mono" font-weight="700" text-anchor="middle">B</text>
+<text x="114" y="318" font-size="19" fill="#0B2855" class="cn" font-weight="400" text-anchor="middle">新加数</text>
+<path d="M164 263H234" class="wire" stroke="#1568E0" stroke-width="3.4" marker-end="url(#arr-blue)"/>
+<rect x="240" y="232" width="260" height="144" rx="20" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+<text x="258" y="270" font-size="19" fill="#0B2855" class="mono" font-weight="700">B</text>
+<text x="258" y="346" font-size="19" fill="#0B2855" class="mono" font-weight="700">A</text>
+<text x="376" y="292" font-size="38" fill="#E46420" class="mono" font-weight="700" text-anchor="middle">ALU</text>
+<text x="376" y="336" font-size="21" fill="#0B2855" class="cn" font-weight="400" text-anchor="middle">负责运算</text>
+<path d="M500 304H728" class="wire" stroke="#1568E0" stroke-width="3.6" marker-end="url(#arr-blue)"/>
+<text x="614" y="286" font-size="21" fill="#1568E0" class="cn" font-weight="700" text-anchor="middle">本拍算出的新结果</text>
+<rect x="734" y="232" width="270" height="152" rx="20" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+<text x="752" y="311" font-size="19" fill="#0B2855" class="mono" font-weight="700">D</text>
+<text x="980" y="311" font-size="19" fill="#087F3F" class="mono" font-weight="700">Q</text>
+<text x="869" y="286" font-size="32" fill="#087F3F" class="cn" font-weight="700" text-anchor="middle">寄存器</text>
+<text x="869" y="332" font-size="20" fill="#0B2855" class="cn" font-weight="400" text-anchor="middle">触发器组成 · 负责记</text>
+<path d="M787 384H811L799 369Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2" stroke-linejoin="round"/>
+<line x1="799" y1="384" x2="799" y2="418" stroke="#0B2855" stroke-width="2.4" stroke-linecap="round"/>
+<text x="814" y="420" font-size="18" fill="#0B2855" class="mono" font-weight="700">CLK</text>
+<rect x="56" y="556" width="1036" height="234" rx="18" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+<text x="82" y="594" font-size="22" fill="#0B2855" class="cn" font-weight="700">下一章预告：从 0 开始，让 2 + 3 + 4 不靠人抄写中间结果</text>
+<rect x="82" y="614" width="296" height="154" rx="14" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.6"/>
+<text x="104" y="650" font-size="21" fill="#1568E0" class="cn" font-weight="700">第 1 拍</text>
+<text x="356" y="648" font-size="18" fill="#65748D" class="cn" font-weight="400" text-anchor="end">上升沿</text>
+<text x="230" y="700" font-size="24" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">ALU：0 + 2</text>
+<text x="164" y="744" font-size="20" fill="#0B2855" class="cn" font-weight="400">寄存器存下</text>
+<text x="274" y="745" font-size="28" fill="#087F3F" class="mono" font-weight="700">2</text>
+<path d="M386 691H416" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="424" y="614" width="296" height="154" rx="14" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.6"/>
+<text x="446" y="650" font-size="21" fill="#1568E0" class="cn" font-weight="700">第 2 拍</text>
+<text x="698" y="648" font-size="18" fill="#65748D" class="cn" font-weight="400" text-anchor="end">上升沿</text>
+<text x="572" y="700" font-size="24" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">ALU：2 + 3</text>
+<text x="506" y="744" font-size="20" fill="#0B2855" class="cn" font-weight="400">寄存器存下</text>
+<text x="616" y="745" font-size="28" fill="#087F3F" class="mono" font-weight="700">5</text>
+<path d="M728 691H758" class="wire" stroke="#1568E0" stroke-width="3" marker-end="url(#arr-blue)"/>
+<rect x="766" y="614" width="296" height="154" rx="14" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.6"/>
+<text x="788" y="650" font-size="21" fill="#1568E0" class="cn" font-weight="700">第 3 拍</text>
+<text x="1040" y="648" font-size="18" fill="#65748D" class="cn" font-weight="400" text-anchor="end">上升沿</text>
+<text x="914" y="700" font-size="24" fill="#0B2855" class="cn" font-weight="700" text-anchor="middle">ALU：5 + 4</text>
+<text x="848" y="744" font-size="20" fill="#0B2855" class="cn" font-weight="400">寄存器存下</text>
+<text x="958" y="745" font-size="28" fill="#087F3F" class="mono" font-weight="700">9</text>
+<text x="1124" y="182" font-size="23" fill="#0B2855" class="cn" font-weight="700">为什么叫“离 ALU 最近的记事本”？</text>
+<rect x="1124" y="204" width="492" height="180" rx="18" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+<circle cx="1176" cy="294" r="23" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.4"/><path d="M1176 282V294L1186 300" class="wire" stroke="#0B2855" stroke-width="2.6"/><path d="M1169 267H1183" class="wire" stroke="#0B2855" stroke-width="2.4"/>
+<line x1="1216" y1="234" x2="1216" y2="354" stroke="#C4D4E9" stroke-width="1.6"/>
+<text x="1236" y="256" font-size="23" fill="#1568E0" class="cn" font-weight="700">快：直接由触发器拼成</text>
+<text x="1236" y="302" font-size="20" fill="#0B2855" class="cn" font-weight="400">只在边沿动作，一拍一交接。</text>
+<text x="1236" y="340" font-size="20" fill="#0B2855" class="cn" font-weight="400">算出的结果下一拍就能接着用。</text>
+<rect x="1124" y="404" width="492" height="180" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+<g fill="none" stroke="#0B2855" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="1158" y="476" width="36" height="36" rx="6" fill="#FFFFFF"/>
+<rect x="1169" y="487" width="14" height="14" rx="3"/>
+<line x1="1165" y1="476" x2="1165" y2="469"/>
+<line x1="1165" y1="512" x2="1165" y2="519"/>
+<line x1="1158" y1="483" x2="1151" y2="483"/>
+<line x1="1194" y1="483" x2="1201" y2="483"/>
+<line x1="1176" y1="476" x2="1176" y2="469"/>
+<line x1="1176" y1="512" x2="1176" y2="519"/>
+<line x1="1158" y1="494" x2="1151" y2="494"/>
+<line x1="1194" y1="494" x2="1201" y2="494"/>
+<line x1="1187" y1="476" x2="1187" y2="469"/>
+<line x1="1187" y1="512" x2="1187" y2="519"/>
+<line x1="1158" y1="505" x2="1151" y2="505"/>
+<line x1="1194" y1="505" x2="1201" y2="505"/>
+</g>
+<line x1="1216" y1="434" x2="1216" y2="554" stroke="#C4D4E9" stroke-width="1.6"/>
+<text x="1236" y="456" font-size="23" fill="#E46420" class="cn" font-weight="700">代价：每一位都花电路</text>
+<text x="1236" y="502" font-size="20" fill="#0B2855" class="cn" font-weight="400">每一位都要花掉不少电路，</text>
+<text x="1236" y="540" font-size="20" fill="#0B2855" class="cn" font-weight="400">不适合保存成千上万份文件。</text>
+<rect x="1124" y="604" width="492" height="186" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+<g fill="none" stroke="#0B2855" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1157" y="674" width="38" height="46" rx="5" fill="#FFFFFF"/><line x1="1167" y1="674" x2="1167" y2="720"/><line x1="1174" y1="688" x2="1188" y2="688"/><line x1="1174" y1="698" x2="1188" y2="698"/><line x1="1174" y1="708" x2="1184" y2="708"/></g>
+<line x1="1216" y1="634" x2="1216" y2="760" stroke="#C4D4E9" stroke-width="1.6"/>
+<text x="1236" y="656" font-size="23" fill="#087F3F" class="cn" font-weight="700">分工：就近暂存</text>
+<text x="1236" y="702" font-size="20" fill="#0B2855" class="cn" font-weight="400">寄存器：放眼前马上要用的数据。</text>
+<text x="1236" y="740" font-size="20" fill="#0B2855" class="cn" font-weight="400">成千上万份文件交给后面的存储器。</text>
+<rect x="52" y="818" width="1568" height="96" rx="18" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2.2" stroke-dasharray="10 8"/>
+<g transform="translate(86 824)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 10C13 10 4 20 4 33C4 42 10 48 15 53C18 56 18 58 18 59H38C38 58 38 56 41 53C46 48 52 42 52 33C52 20 43 10 28 10Z" fill="#FFFFFF"/>
+<path d="M23 58V42C23 34 33 34 33 42V58"/>
+<path d="M19 65H37M21 70H35M24 75H32"/>
+<path d="M28 3V-3M7 11L2 6M49 11L54 6M-3 33H-9M59 33H65"/>
+</g>
+<line x1="164" y1="838" x2="164" y2="894" stroke="#6C9FE8" stroke-width="2"/>
+<text x="194" y="874" font-size="27" fill="#1568E0" class="cn" font-weight="700">关键点：</text>
+<text x="298" y="874" font-size="25" fill="#0B2855" class="cn" font-weight="400">ALU 负责算，寄存器负责记：输出绕回输入，中间结果留在手边，运算就能一拍接一拍地推进。</text>
+</svg>
