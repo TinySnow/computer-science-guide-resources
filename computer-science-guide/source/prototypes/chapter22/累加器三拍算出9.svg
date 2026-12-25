@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">累加器怎样三拍算出 2 + 3 + 4</title>
+  <desc id="desc">先把累加器清成 0，随后三拍分别送入加数 2、3、4；每一拍 ALU 先用当前总和与加数算出结果，上升沿再把结果写入累加器，三拍后得到 9。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="54" font-weight="750">累加器怎样三拍算出 2 + 3 + 4</text>
+  <text x="54" y="122" class="cn navy" font-size="26" font-weight="400">先清 0，之后每拍送进一个加数：边沿之间 ALU 先算稳，上升沿到来累加器才换新值。</text>
+
+  <rect id="banner-bg" x="54" y="142" width="1564" height="56" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <rect id="banner-pill-bg" x="72" y="154" width="224" height="32" rx="9" fill="#1568E0"/>
+  <text id="banner-pill" x="184" y="177" class="cn" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">准备清 0</text>
+  <text id="banner-text" x="318" y="179" class="cn navy" font-size="24">先把累加器清成 0，之后每一拍送进一个加数</text>
+
+  <rect x="54" y="218" width="984" height="560" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="82" y="256" class="cn" fill="#5295DF" font-size="20" font-weight="700">数据通路实况</text>
+  <line x1="830" y1="250" x2="862" y2="250" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="872" y="256" class="cn muted" font-size="18">数据</text>
+  <line x1="936" y1="250" x2="968" y2="250" stroke="#E46420" stroke-width="3" stroke-linecap="round"/>
+  <text x="978" y="256" class="cn muted" font-size="18">时钟</text>
+
+  <!-- 新加数卡 -->
+  <rect x="82" y="342" width="176" height="136" rx="16" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="170" y="380" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="middle">新加数 B</text>
+  <rect x="106" y="396" width="128" height="62" rx="10" fill="#FFFFFF"/>
+  <text id="b-value" x="170" y="442" class="mono navy" font-size="38" font-weight="750" text-anchor="middle">—</text>
+
+  <!-- B 端输入线 -->
+  <path d="M262 410H384" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text id="b-wire-label" x="323" y="396" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">B = —</text>
+
+  <!-- ALU -->
+  <rect x="390" y="318" width="250" height="184" rx="20" fill="#FEF7F0" stroke="#E46420" stroke-width="2.4"/>
+  <text x="515" y="362" class="mono navy" font-size="32" font-weight="750" text-anchor="middle">ALU</text>
+  <rect x="412" y="384" width="206" height="64" rx="12" fill="#FFFFFF" stroke="#F85C0C" stroke-width="1.6"/>
+  <text id="alu-expr" x="515" y="426" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">等待加数</text>
+  <text id="alu-note" x="515" y="482" class="cn" fill="#C84500" font-size="18" text-anchor="middle">先清 0，再开始加</text>
+
+  <!-- 结果到 D 的连线 -->
+  <path id="d-wire" d="M644 350H754" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text id="d-wire-label" x="699" y="336" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">D = —</text>
+
+  <!-- 时钟状态与 CLK 线 -->
+  <rect id="clk-pill-bg" x="770" y="262" width="230" height="42" rx="10" fill="#FEF2E5" stroke="#E46420" stroke-width="1.6"/>
+  <path id="clk-wave" d="M786 291H798V275H810" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text id="clk-label" x="906" y="290" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">CLK 低电平 · 保持</text>
+  <path d="M885 306V314" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+
+  <!-- 累加器（寄存器） -->
+  <rect id="acc-box" x="760" y="318" width="250" height="184" rx="20" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.4"/>
+  <text x="885" y="360" class="cn" fill="#087F3F" font-size="26" font-weight="700" text-anchor="middle">累加器 Q</text>
+  <rect id="acc-value-bg" x="784" y="378" width="202" height="74" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.8"/>
+  <text id="acc-q" x="885" y="430" class="mono navy" font-size="36" font-weight="750" text-anchor="middle">Q = 0</text>
+  <text x="885" y="482" class="cn" fill="#087F3F" font-size="18" text-anchor="middle">当前保存的总和</text>
+
+  <!-- 反馈线：当前总和送回 A -->
+  <path d="M885 502V594Q885 610 869 610H466Q450 610 450 594V506" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="540" y="588" width="250" height="44" rx="10" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.5"/>
+  <text id="fb-label" x="665" y="618" class="cn navy" font-size="20" font-weight="700" text-anchor="middle">A = 0（当前总和）</text>
+
+  <!-- 底部拍次进度条 -->
+  <rect id="prog-bg-0" x="88" y="664" width="200" height="62" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text id="prog-text-0" x="188" y="703" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">清 0</text>
+  <path d="M292 695H318" fill="none" stroke="#5295DF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-step)"/>
+  <rect id="prog-bg-1" x="322" y="664" width="200" height="62" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text id="prog-text-1" x="422" y="703" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">第 1 拍 +2</text>
+  <path d="M526 695H552" fill="none" stroke="#5295DF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-step)"/>
+  <rect id="prog-bg-2" x="556" y="664" width="200" height="62" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text id="prog-text-2" x="656" y="703" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">第 2 拍 +3</text>
+  <path d="M760 695H786" fill="none" stroke="#5295DF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-step)"/>
+  <rect id="prog-bg-3" x="790" y="664" width="200" height="62" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text id="prog-text-3" x="890" y="703" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">第 3 拍 +4</text>
+
+  <rect x="1062" y="218" width="556" height="560" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="1340" y="258" class="cn navy" font-size="24" font-weight="700" text-anchor="middle">每一拍的交接记录</text>
+  <text x="1136" y="302" class="cn muted" font-size="19" font-weight="700" text-anchor="middle">时钟边沿</text>
+  <text x="1254" y="302" class="cn muted" font-size="19" font-weight="700" text-anchor="middle">新加数</text>
+  <text x="1392" y="302" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">ALU 计算</text>
+  <text x="1538" y="302" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">边沿后 Q</text>
+  <line x1="1084" y1="316" x2="1596" y2="316" stroke="#D9E2F0" stroke-width="1.5"/>
+
+  <rect id="init-row-bg" x="1078" y="330" width="524" height="54" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text id="init-row-text" x="1340" y="365" class="cn navy" font-size="21" font-weight="700" text-anchor="middle">起始：累加器清成 0（Q = 0）</text>
+  <rect id="row-bg-1" x="1078" y="400" width="524" height="78" rx="12" fill="#FFFEFF" stroke="#C4D4E9" stroke-width="1.6"/>
+  <text id="row-beat-1" x="1136" y="448" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">第 1 拍</text>
+  <text id="row-b-1" x="1254" y="448" class="mono navy" font-size="25" font-weight="700" text-anchor="middle">2</text>
+  <text id="row-expr-1" x="1392" y="448" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">0 + 2</text>
+  <text id="row-q-1" x="1538" y="448" class="mono navy" font-size="26" font-weight="750" text-anchor="middle">2</text>
+  <rect id="row-bg-2" x="1078" y="494" width="524" height="78" rx="12" fill="#FFFEFF" stroke="#C4D4E9" stroke-width="1.6"/>
+  <text id="row-beat-2" x="1136" y="542" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">第 2 拍</text>
+  <text id="row-b-2" x="1254" y="542" class="mono navy" font-size="25" font-weight="700" text-anchor="middle">3</text>
+  <text id="row-expr-2" x="1392" y="542" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">2 + 3</text>
+  <text id="row-q-2" x="1538" y="542" class="mono navy" font-size="26" font-weight="750" text-anchor="middle">5</text>
+  <rect id="row-bg-3" x="1078" y="588" width="524" height="78" rx="12" fill="#FFFEFF" stroke="#C4D4E9" stroke-width="1.6"/>
+  <text id="row-beat-3" x="1136" y="636" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">第 3 拍</text>
+  <text id="row-b-3" x="1254" y="636" class="mono navy" font-size="25" font-weight="700" text-anchor="middle">4</text>
+  <text id="row-expr-3" x="1392" y="636" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">5 + 4</text>
+  <text id="row-q-3" x="1538" y="636" class="mono navy" font-size="26" font-weight="750" text-anchor="middle">9</text>
+
+  <rect id="result-box" x="1078" y="690" width="524" height="62" rx="12" fill="#F5F8FE" stroke="#C4D4E9" stroke-width="1.6"/>
+  <text id="result-text" x="1340" y="730" class="cn navy" font-size="22" font-weight="700" text-anchor="middle">目标：2 + 3 + 4 = 9</text>
+
+  <!-- 底部关键点提示框：复刻冯·诺依曼体系结构基线 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(80 826)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 6C13 6 4 16 4 28C4 37 10 43 16 49C19 52 20 56 20 59H36C36 56 37 52 40 49C46 43 52 37 52 28C52 16 43 6 28 6Z" fill="#FFFFFF"/>
+    <path d="M20 64H36M22 70H34M25 76H31"/>
+    <path d="M22 46V33L28 39L34 33V46"/>
+    <path d="M28 -3V-11M4 5L-2 -1M52 5L58 -1M-2 28H-11M58 28H67"/>
+  </g>
+  <line x1="168" y1="830" x2="168" y2="892" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="198" y="873" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="12" fill="#0B2855" font-weight="400">一拍算一步，三步得到 9。中间结果 5 被寄存器稳稳留下，不会随着输入变化而在半路消失。</tspan></text>
+</svg>
