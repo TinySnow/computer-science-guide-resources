@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">状态机怎样指挥一次乘法？</title>
+  <desc id="desc">乘法器状态机流程：状态 000 装入两个数并清空累加器，001、010、011、100 四个计算状态依次执行四拍，101 进入完成状态并保持；三位状态编号可区分八种状态，比两位多一只触发器。写使能窗口只在四个计算状态开放。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">状态机怎样指挥一次乘法？</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">先装入两个数并清空累加器，再依次走过四个计算状态，最后停在完成状态；三位编号刚好够用。</text>
+
+  <rect x="54" y="150" width="626" height="638" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="190" class="cn" fill="#5295DF" font-size="22" font-weight="700">状态转移顺序（每个上升沿前进一步）</text>
+  <path d="M316 280V294" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="92" y="204" width="448" height="74" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="2"/>
+  <rect x="106" y="219" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.5"/>
+  <text x="148" y="250" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">000</text>
+  <text x="208" y="235" class="cn" fill="#155ECF" font-size="22" font-weight="700">装入并清零</text>
+  <text x="208" y="263" class="cn navy" font-size="17">装入两个初值 · 累加器清 0</text>
+  <path d="M316 374V388" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="92" y="298" width="448" height="74" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="2"/>
+  <rect x="106" y="313" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#E46420" stroke-width="1.5"/>
+  <text x="148" y="344" class="mono" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">001</text>
+  <text x="208" y="329" class="cn" fill="#C84500" font-size="22" font-weight="700">计算状态 1</text>
+  <text x="208" y="357" class="cn navy" font-size="17">移位开 · 写入窗口看 M₀</text>
+  <path d="M316 468V482" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="92" y="392" width="448" height="74" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="2"/>
+  <rect x="106" y="407" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#E46420" stroke-width="1.5"/>
+  <text x="148" y="438" class="mono" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">010</text>
+  <text x="208" y="423" class="cn" fill="#C84500" font-size="22" font-weight="700">计算状态 2</text>
+  <text x="208" y="451" class="cn navy" font-size="17">移位开 · 写入窗口看 M₀</text>
+  <path d="M316 562V576" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="92" y="486" width="448" height="74" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="2"/>
+  <rect x="106" y="501" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#E46420" stroke-width="1.5"/>
+  <text x="148" y="532" class="mono" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">011</text>
+  <text x="208" y="517" class="cn" fill="#C84500" font-size="22" font-weight="700">计算状态 3</text>
+  <text x="208" y="545" class="cn navy" font-size="17">移位开 · 写入窗口看 M₀</text>
+  <path d="M316 656V670" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="92" y="580" width="448" height="74" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="2"/>
+  <rect x="106" y="595" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#E46420" stroke-width="1.5"/>
+  <text x="148" y="626" class="mono" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">100</text>
+  <text x="208" y="611" class="cn" fill="#C84500" font-size="22" font-weight="700">计算状态 4</text>
+  <text x="208" y="639" class="cn navy" font-size="17">移位开 · 写入窗口看 M₀</text>
+  <rect x="92" y="674" width="448" height="74" rx="16" fill="#F0FAF3" stroke="#259A5E" stroke-width="2"/>
+  <rect x="106" y="689" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="148" y="720" class="mono" fill="#087F3F" font-size="25" font-weight="700" text-anchor="middle">101</text>
+  <text x="208" y="705" class="cn" fill="#087F3F" font-size="22" font-weight="700">完成状态</text>
+  <text x="208" y="733" class="cn navy" font-size="17">停止移位 · 积保持不变</text>
+  <path d="M540 690H622V726H546" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <text x="630" y="712" class="cn" fill="#087F3F" font-size="16" font-weight="700">保持</text>
+  <text x="80" y="780" class="cn muted" font-size="17">未用到的编码：110、111（三位可分 8 种状态，本流程用 6 个）</text>
+
+  <rect x="706" y="150" width="472" height="326" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="728" y="190" class="cn" fill="#155ECF" font-size="23" font-weight="700">状态寄存器：添一只触发器</text>
+  <rect x="728" y="206" width="428" height="40" rx="10" fill="#FEF7F0" stroke="#E46420" stroke-width="1.4"/>
+  <text x="942" y="233" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">两位只有 4 种编号，不够排下流程</text>
+  <rect x="728" y="254" width="428" height="42" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="942" y="282" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">三位可区分 2³ = 8 种状态</text>
+
+  <rect x="728" y="316" width="190" height="110" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="823" y="342" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">状态寄存器</text>
+  <rect x="739" y="354" width="50" height="42" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="764" y="382" class="mono navy" font-size="21" font-weight="700" text-anchor="middle">Q₂</text>
+  <rect x="798" y="354" width="50" height="42" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="823" y="382" class="mono navy" font-size="21" font-weight="700" text-anchor="middle">Q₁</text>
+  <rect x="857" y="354" width="50" height="42" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="882" y="382" class="mono navy" font-size="21" font-weight="700" text-anchor="middle">Q₀</text>
+  <text x="823" y="416" class="cn muted" font-size="15" text-anchor="middle">3 位输出</text>
+
+  <rect x="992" y="316" width="164" height="110" rx="14" fill="#F5F8FE" stroke="#1568E0" stroke-width="2"/>
+  <text x="1074" y="354" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">下一状态</text>
+  <text x="1074" y="382" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">逻辑电路</text>
+  <text x="1074" y="410" class="cn muted" font-size="15" text-anchor="middle">组合逻辑</text>
+
+  <path d="M918 371H986" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="952" y="359" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q₂Q₁Q₀</text>
+  <path d="M1074 426V458H823V430" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="948" y="449" class="mono" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">D₂D₁D₀</text>
+
+  <rect x="1200" y="150" width="418" height="326" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="1224" y="190" class="cn navy" font-size="23" font-weight="700">各状态下的控制信号</text>
+  <text x="1276" y="226" class="cn muted" font-size="17" font-weight="700" text-anchor="middle">状态码</text>
+  <text x="1382" y="226" class="cn muted" font-size="16" font-weight="700" text-anchor="middle">装入/清0</text>
+  <text x="1472" y="226" class="cn muted" font-size="17" font-weight="700" text-anchor="middle">移位</text>
+  <text x="1560" y="226" class="cn muted" font-size="17" font-weight="700" text-anchor="middle">写窗口</text>
+  <line x1="1222" y1="240" x2="1596" y2="240" stroke="#D9E2F0" stroke-width="1.5"/>
+  <rect x="1220" y="252" width="378" height="50" rx="10" fill="#F5F8FE"/>
+  <text x="1276" y="285" class="mono" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">000</text>
+  <text x="1382" y="285" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">有效</text>
+  <text x="1472" y="285" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">关</text>
+  <text x="1560" y="285" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">关</text>
+  <rect x="1220" y="314" width="378" height="50" rx="10" fill="#FEF7F0"/>
+  <text x="1276" y="347" class="mono" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">001-100</text>
+  <text x="1382" y="347" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">关</text>
+  <text x="1472" y="347" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">开</text>
+  <text x="1560" y="347" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="middle">按 M₀</text>
+  <rect x="1220" y="376" width="378" height="50" rx="10" fill="#F0FAF3"/>
+  <text x="1276" y="409" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">101</text>
+  <text x="1382" y="409" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">关</text>
+  <text x="1472" y="409" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">关</text>
+  <text x="1560" y="409" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">关</text>
+
+  <text x="1409" y="460" class="cn muted" font-size="16" text-anchor="middle">001-100 是四个计算状态；写窗口开时看 M₀</text>
+
+  <!-- 右下宽卡：为什么省掉判断用的门 -->
+  <rect x="706" y="498" width="912" height="290" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="730" y="540" class="cn" fill="#155ECF" font-size="23" font-weight="700">为什么“按 M₀ 写”还能省掉判断用的门？</text>
+
+  <rect x="730" y="562" width="424" height="200" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="752" y="602" class="cn" fill="#155ECF" font-size="20" font-weight="700">数据路上不用加“选不选”的开关</text>
+  <text x="752" y="640" class="cn navy" font-size="19">乘数某位是 1，M₀ 就是 1，</text>
+  <text x="752" y="674" class="cn navy" font-size="19">累加器在边沿收下加法结果；</text>
+  <text x="752" y="708" class="cn navy" font-size="19">乘数位是 0，M₀ 为 0，</text>
+  <text x="752" y="740" class="cn navy" font-size="19">寄存器自然保持旧值。</text>
+
+  <rect x="1178" y="562" width="424" height="200" rx="14" fill="#FEF7F0" stroke="#E46420" stroke-width="1.5"/>
+  <text x="1200" y="602" class="cn" fill="#C84500" font-size="20" font-weight="700">只在计算期间放开写入窗口</text>
+  <text x="1200" y="640" class="cn navy" font-size="19">装入清零与完成状态关闭写入；</text>
+  <text x="1200" y="674" class="cn navy" font-size="19">只有四个计算状态（001～100）</text>
+  <text x="1200" y="708" class="cn navy" font-size="19">让写使能直接反映当前 M₀；</text>
+  <text x="1200" y="740" class="cn navy" font-size="19">到了完成状态，积稳稳保持。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">状态机把装入清零、四拍计算与完成保持串成一条链；乘数最低位 M₀ 只在计算窗口里决定累加器写不写。</tspan></text>
+</svg>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">乘法器四拍边移边加</title>
+  <desc id="desc">3×5 的四拍乘法过程：被乘数每拍左移、乘数每拍右移补 0，乘数最低位 M₀ 接累加器的写使能 WE（Write Enable，只在四个计算状态开放写入）。每一拍先展示边沿前加法器用当前值算稳，再展示上升沿后三只共用时钟的寄存器各自更新。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">乘法器怎样四拍算出 3 × 5？</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">被乘数每拍左移、乘数每拍右移补 0；乘数最低位决定这一拍要不要写入累加器（仅计算窗口内）。</text>
+
+  <rect id="banner-bg" x="54" y="142" width="1564" height="56" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <rect id="banner-pill-bg" x="72" y="154" width="248" height="32" rx="9" fill="#1568E0"/>
+  <text id="banner-pill" x="196" y="177" class="cn" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">装入完成 · 准备第 1 拍</text>
+  <text id="banner-text" x="342" y="179" class="cn navy" font-size="23">已装入 3 和 0101，累加器清 0；接下来进入四个计算状态</text>
+
+  <rect x="54" y="216" width="1010" height="572" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="254" class="cn" fill="#5295DF" font-size="19" font-weight="700">数据通路实况（蓝＝数据，橙＝控制/时钟）</text>
+  <text id="fsm-state-tag" x="1038" y="254" class="cn" fill="#744AD2" font-size="18" font-weight="700" text-anchor="end">状态机：计算状态 1</text>
+
+  <!-- 反馈回路：累加器底部 Q（x=862）向下到 y=548，左折到 x=436，向上再向右水平进加法器左下输入 y=442 -->
+  <path id="fb-wire" d="M862 478V548H436V442H490" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="464" y="529" width="256" height="38" rx="10" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.5"/>
+  <text x="592" y="554" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">累加器当前值 Q 送回</text>
+
+  <!-- 被乘数左移寄存器（8 位） -->
+  <rect id="mcand-box" x="76" y="306" width="270" height="172" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <path d="M102 306H118L110 320Z" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="110" y="282" class="mono" fill="#C84500" font-size="13" font-weight="700" text-anchor="middle">CLK</text>
+  <path d="M110 288V300" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <text x="211" y="338" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">被乘数寄存器</text>
+  <text x="211" y="362" class="cn muted" font-size="16" text-anchor="middle">8 位左移 · 低位补 0</text>
+  <rect id="mcand-val-bg" x="94" y="372" width="234" height="50" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text id="mcand-val" x="211" y="407" class="mono navy" font-size="26" font-weight="700" text-anchor="middle">0000 0011</text>
+  <text id="mcand-dec" x="211" y="456" class="cn navy" font-size="19" text-anchor="middle">当前值 = 3</text>
+
+  <!-- 被乘数 -> 加法器左输入（y=392 水平直通） -->
+  <path id="mcand-wire" d="M346 392H490" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="418" y="376" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">被乘数</text>
+
+  <!-- 8 位加法器（组合逻辑，无 CLK） -->
+  <rect x="496" y="306" width="180" height="172" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="586" y="338" class="cn" fill="#C84500" font-size="22" font-weight="700" text-anchor="middle">8 位加法器</text>
+  <text x="586" y="362" class="cn muted" font-size="15" text-anchor="middle">组合逻辑 · 求和</text>
+  <text x="512" y="398" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">B</text>
+  <text x="512" y="448" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">A</text>
+  <rect id="adder-out-bg" x="530" y="372" width="128" height="50" rx="10" fill="#FFFFFF" stroke="#F85C0C" stroke-width="1.5"/>
+  <text id="adder-out" x="594" y="407" class="mono navy" font-size="26" font-weight="700" text-anchor="middle">= 3</text>
+  <text id="adder-note" x="594" y="464" class="cn muted" font-size="15" text-anchor="middle">组合逻辑</text>
+
+  <!-- 加法器输出 -> 累加器 D -->
+  <path id="sum-wire" d="M676 392H828" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text id="d-wire-label" x="752" y="374" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">D = 3</text>
+
+  <!-- 累加器（8 位） -->
+  <rect id="acc-box" x="834" y="306" width="200" height="172" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.4"/>
+  <path d="M860 306H876L868 320Z" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="868" y="282" class="mono" fill="#C84500" font-size="13" font-weight="700" text-anchor="middle">CLK</text>
+  <path d="M868 288V300" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <text x="934" y="338" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">累加器</text>
+  <text x="934" y="362" class="cn muted" font-size="15" text-anchor="middle">8 位 · 保存部分积</text>
+  <rect id="acc-val-bg" x="852" y="372" width="168" height="50" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text id="acc-val" x="936" y="408" class="mono navy" font-size="28" font-weight="700" text-anchor="middle">Q = 0</text>
+  <text id="acc-we-text" x="918" y="450" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">写使能 0</text>
+  <circle cx="862" cy="478" r="4" fill="#1568E0"/>
+
+  <!-- 乘数右移寄存器（4 位） -->
+  <rect id="mult-box" x="726" y="626" width="308" height="142" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <path d="M752 626H768L760 640Z" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="760" y="576" class="mono" fill="#C84500" font-size="13" font-weight="700" text-anchor="middle">CLK</text>
+  <path d="M760 583V620" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <text x="880" y="653" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">乘数寄存器（右移）</text>
+  <text x="788" y="686" class="mono" fill="#65748D" font-size="13" font-weight="400" text-anchor="middle">b₃</text>
+  <rect id="mcell-bg-0" x="765" y="694" width="46" height="40" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text id="mcell-txt-0" x="788" y="721" class="mono" fill="#0B2855" font-size="23" font-weight="400" text-anchor="middle">0</text>
+  <text x="848" y="686" class="mono" fill="#65748D" font-size="13" font-weight="400" text-anchor="middle">b₂</text>
+  <rect id="mcell-bg-1" x="825" y="694" width="46" height="40" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text id="mcell-txt-1" x="848" y="721" class="mono" fill="#0B2855" font-size="23" font-weight="400" text-anchor="middle">1</text>
+  <text x="908" y="686" class="mono" fill="#65748D" font-size="13" font-weight="400" text-anchor="middle">b₁</text>
+  <rect id="mcell-bg-2" x="885" y="694" width="46" height="40" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.5"/>
+  <text id="mcell-txt-2" x="908" y="721" class="mono" fill="#0B2855" font-size="23" font-weight="400" text-anchor="middle">0</text>
+  <text x="968" y="686" class="mono" fill="#C84500" font-size="14" font-weight="700" text-anchor="middle">b₀</text>
+  <rect id="mcell-bg-3" x="945" y="694" width="46" height="40" rx="9" fill="#FFFFFF" stroke="#E46420" stroke-width="2.6"/>
+  <text id="mcell-txt-3" x="968" y="721" class="mono" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">1</text>
+  <path d="M738 714H759" fill="none" stroke="#5295DF" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <text x="748" y="704" class="mono muted" font-size="12" text-anchor="middle">0</text>
+  <text x="964" y="757" class="cn" fill="#C84500" font-size="13" font-weight="700" text-anchor="middle">最低位 M₀</text>
+
+  <!-- 一根完整连续的 M₀ 写使能线：从 b₀ 右口出发，穿过乘数框顶边直达累加器底部 WE 端口牌（无断缝） -->
+  <path id="we-wire" d="M991 714H1004V498" fill="none" stroke="#E46420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <circle id="we-tap-dot" cx="991" cy="714" r="3.5" fill="#E46420"/>
+  <text id="we-wire-label" x="992" y="592" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="end">WE = 1</text>
+  <rect x="958" y="462" width="92" height="32" rx="9" fill="#FFFFFF" stroke="#E46420" stroke-width="2"/>
+  <text x="1004" y="484" class="cn" fill="#C84500" font-size="14" font-weight="700" text-anchor="middle">WE 写使能</text>
+
+  <!-- 左下角当前拍交接逻辑卡 -->
+  <rect x="76" y="592" width="624" height="176" rx="16" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="98" y="626" class="cn" fill="#155ECF" font-size="20" font-weight="700">这一拍的交接逻辑</text>
+  <text id="logic-formula" x="98" y="666" class="mono navy" font-size="27" font-weight="700">0 + 3 = 3</text>
+  <text id="logic-note1" x="98" y="706" class="cn navy" font-size="19">最低位是 1：累加器允许写入候选和 3</text>
+  <text id="logic-note2" x="98" y="740" class="cn muted" font-size="18">同一上升沿，被乘数与乘数寄存器也会移位</text>
+
+  <text x="1112" y="254" class="cn navy" font-size="23" font-weight="700">四拍交接表（3 × 5）</text>
+  <rect x="1088" y="272" width="530" height="280" rx="16" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="1124" y="310" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">拍</text>
+  <text x="1214" y="310" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">拍初乘数</text>
+  <text x="1322" y="310" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">被乘数</text>
+  <text x="1412" y="310" class="cn navy" font-size="17" font-weight="700" text-anchor="middle">写使能</text>
+  <text x="1534" y="310" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">拍后 Q</text>
+  <line x1="1104" y1="324" x2="1602" y2="324" stroke="#D9E2F0" stroke-width="1.5"/>
+  <rect id="row-bg-0" x="1100" y="334" width="506" height="44" rx="10" fill="#FFFFFF"/>
+  <text x="1124" y="363" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <text x="1214" y="363" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0101</text>
+  <text x="1322" y="363" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">3</text>
+  <text x="1412" y="363" class="mono" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">1</text>
+  <text x="1534" y="363" class="mono" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">3</text>
+  <rect id="row-bg-1" x="1100" y="388" width="506" height="44" rx="10" fill="#FFFFFF"/>
+  <text x="1124" y="417" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="middle">2</text>
+  <text x="1214" y="417" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0010</text>
+  <text x="1322" y="417" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">6</text>
+  <text x="1412" y="417" class="mono" fill="#C84500" font-size="22" font-weight="700" text-anchor="middle">0</text>
+  <text x="1534" y="417" class="mono" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">3</text>
+  <rect id="row-bg-2" x="1100" y="442" width="506" height="44" rx="10" fill="#FFFFFF"/>
+  <text x="1124" y="471" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="middle">3</text>
+  <text x="1214" y="471" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0001</text>
+  <text x="1322" y="471" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">12</text>
+  <text x="1412" y="471" class="mono" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">1</text>
+  <text x="1534" y="471" class="mono" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">15</text>
+  <rect id="row-bg-3" x="1100" y="496" width="506" height="44" rx="10" fill="#FFFFFF"/>
+  <text x="1124" y="525" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="middle">4</text>
+  <text x="1214" y="525" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0000</text>
+  <text x="1322" y="525" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">24</text>
+  <text x="1412" y="525" class="mono" fill="#C84500" font-size="22" font-weight="700" text-anchor="middle">0</text>
+  <text x="1534" y="525" class="mono" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">15</text>
+
+  <text x="1112" y="576" class="cn" fill="#C84500" font-size="17" font-weight="700">写使能 WE（Write Enable）</text>
+  <text x="1352" y="576" class="cn navy" font-size="17">1 = 允许写入，0 = 保持</text>
+  <text x="1112" y="602" class="cn muted" font-size="15">“被乘数”列是送入加法器的数；“拍后 Q”列是边沿后的累加器</text>
+
+  <rect id="phase-box-0" x="1088" y="616" width="166" height="84" rx="14" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.6"/>
+  <text id="phase-txt-0" x="1171" y="650" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">① 边沿前</text>
+  <text x="1171" y="682" class="cn muted" font-size="16" text-anchor="middle">加法器先算稳</text>
+
+  <rect id="phase-box-1" x="1270" y="616" width="166" height="84" rx="14" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text id="phase-txt-1" x="1353" y="650" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">② 上升沿到</text>
+  <text x="1353" y="682" class="cn muted" font-size="16" text-anchor="middle">三只同时采样</text>
+
+  <rect id="phase-box-2" x="1452" y="616" width="166" height="84" rx="14" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text id="phase-txt-2" x="1535" y="650" class="cn navy" font-size="19" font-weight="700" text-anchor="middle">③ 边沿过后</text>
+  <text x="1535" y="682" class="cn muted" font-size="16" text-anchor="middle">新值各就各位</text>
+
+  <rect x="1088" y="714" width="530" height="74" rx="14" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.6"/>
+  <text id="bottom-note-1" x="1110" y="744" class="cn navy" font-size="18" font-weight="700">装入初值、清空累加器后才进入计算</text>
+  <text id="bottom-note-2" x="1110" y="772" class="cn muted" font-size="16">四拍里只有第 1、3 拍真正写入累加器</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">乘数最低位 M₀ 就是累加器的写使能开关：M₀=1 写入加法结果、为 0 保持；同一上升沿里左右移位照常进行。</tspan></text>
+</svg>

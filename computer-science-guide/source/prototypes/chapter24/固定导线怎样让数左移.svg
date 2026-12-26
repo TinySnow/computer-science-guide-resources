@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">固定导线怎样让数往左移？</title>
+  <desc id="desc">二进制左移一位：最高位 b₇ 在最左、最低位 b₀ 在最右。上半部分用 0000 0011（3）左移成 0000 0110（6）展示每个比特被左边一格抄走、最右边由常数 0 补入；下半部分按同样位序展示标准二选一选择器（右侧 0、1 两个数据入口，左侧输出，底部 S 选择端接紫色 SEL 线）与触发器（外部装入进 0 号口，右边邻格 Q 进 1 号口，第 0 位的 1 号口接常数 0；触发器内标橙色 CLK 时钟端）。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">固定导线怎样让数往左移？</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">二进制写法左边是高位、右边是最低位：每个比特在上升沿被左边一格抄走，最右边补进一个 0。</text>
+
+  <rect x="54" y="146" width="1564" height="300" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="184" class="cn" fill="#155ECF" font-size="23" font-weight="700">① 先看现象：两个 1 各往左挪一格，最右边补 0</text>
+  <text x="1588" y="184" class="cn muted" font-size="17" text-anchor="end">越往左位权越大（左边最高位，右边最低位）</text>
+  <text x="84" y="216" class="cn muted" font-size="17" font-weight="700">位权</text>
+  <text x="360" y="216" class="mono muted" font-size="17" text-anchor="middle">b₇ = 128</text>
+  <text x="500" y="216" class="mono muted" font-size="17" text-anchor="middle">b₆ = 64</text>
+  <text x="640" y="216" class="mono muted" font-size="17" text-anchor="middle">b₅ = 32</text>
+  <text x="780" y="216" class="mono muted" font-size="17" text-anchor="middle">b₄ = 16</text>
+  <text x="920" y="216" class="mono muted" font-size="17" text-anchor="middle">b₃ = 8</text>
+  <text x="1060" y="216" class="mono muted" font-size="17" text-anchor="middle">b₂ = 4</text>
+  <text x="1200" y="216" class="mono muted" font-size="17" text-anchor="middle">b₁ = 2</text>
+  <text x="1340" y="216" class="mono muted" font-size="17" text-anchor="middle">b₀ = 1</text>
+  <circle cx="500" cy="296" r="4" fill="#5295DF"/>
+  <path d="M500 296L360 348" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="640" cy="296" r="4" fill="#5295DF"/>
+  <path d="M640 296L500 348" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="780" cy="296" r="4" fill="#5295DF"/>
+  <path d="M780 296L640 348" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="920" cy="296" r="4" fill="#5295DF"/>
+  <path d="M920 296L780 348" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="1060" cy="296" r="4" fill="#5295DF"/>
+  <path d="M1060 296L920 348" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="1200" cy="296" r="4" fill="#1568E0"/>
+  <path d="M1200 296L1060 348" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="1340" cy="296" r="4" fill="#1568E0"/>
+  <path d="M1340 296L1200 348" fill="none" stroke="#1568E0" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path d="M310 262H262" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="310" cy="262" r="3.5" fill="#5295DF"/>
+  <text x="286" y="288" class="cn muted" font-size="14" text-anchor="middle">移出</text>
+  <rect x="1410" y="228" width="128" height="68" rx="14" fill="#FEF7F0" stroke="#E46420" stroke-width="2"/>
+  <text x="1474" y="271" class="cn" fill="#C84500" font-size="22" font-weight="700" text-anchor="middle">常数 0</text>
+  <path d="M1474 296V322H1340V348" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="1407" y="315" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">补 0</text>
+  <rect x="310" y="228" width="100" height="68" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="360" y="273" class="mono" fill="#0B2855" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="450" y="228" width="100" height="68" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="500" y="273" class="mono" fill="#0B2855" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="590" y="228" width="100" height="68" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="640" y="273" class="mono" fill="#0B2855" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="730" y="228" width="100" height="68" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="780" y="273" class="mono" fill="#0B2855" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="870" y="228" width="100" height="68" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="920" y="273" class="mono" fill="#0B2855" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1010" y="228" width="100" height="68" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="1060" y="273" class="mono" fill="#0B2855" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1150" y="228" width="100" height="68" rx="14" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="1200" y="273" class="mono" fill="#155ECF" font-size="34" font-weight="700" text-anchor="middle">1</text>
+  <rect x="1290" y="228" width="100" height="68" rx="14" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="1340" y="273" class="mono" fill="#155ECF" font-size="34" font-weight="700" text-anchor="middle">1</text>
+  <rect x="310" y="352" width="100" height="68" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="360" y="397" class="mono" fill="#087F3F" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="450" y="352" width="100" height="68" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="500" y="397" class="mono" fill="#087F3F" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="590" y="352" width="100" height="68" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="640" y="397" class="mono" fill="#087F3F" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="730" y="352" width="100" height="68" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="780" y="397" class="mono" fill="#087F3F" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="870" y="352" width="100" height="68" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="920" y="397" class="mono" fill="#087F3F" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1010" y="352" width="100" height="68" rx="14" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="1060" y="397" class="mono" fill="#155ECF" font-size="34" font-weight="700" text-anchor="middle">1</text>
+  <rect x="1150" y="352" width="100" height="68" rx="14" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="1200" y="397" class="mono" fill="#155ECF" font-size="34" font-weight="700" text-anchor="middle">1</text>
+  <rect x="1290" y="352" width="100" height="68" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1340" y="397" class="mono" fill="#087F3F" font-size="34" font-weight="400" text-anchor="middle">0</text>
+  <text x="84" y="258" class="cn navy" font-size="20" font-weight="700">边沿前（现在）</text>
+  <text x="84" y="286" class="cn" fill="#155ECF" font-size="19" font-weight="700">当前值 = 3</text>
+  <text x="84" y="382" class="cn navy" font-size="20" font-weight="700">上升沿后（下一拍）</text>
+  <text x="84" y="410" class="cn" fill="#087F3F" font-size="19" font-weight="700">新值 = 6（乘 2）</text>
+
+  <rect x="54" y="462" width="1564" height="330" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="496" class="cn" fill="#155ECF" font-size="23" font-weight="700">② 再看接法：蓝色数据只从 0、1 两个口进选择器，紫色选择信号单独走底部 S 端</text>
+  <text x="80" y="524" class="cn muted" font-size="17">外部装入从上方进 0 号口；右边邻格的 Q 向左进 1 号口（第 0 位的 1 号口接常数 0）；左边出口进本格 D。</text>
+
+  <!-- 外部装入数据总线（y=546 水平线，各分支向下进入对应选择器的 0 号口） -->
+  <path d="M265 546H1511" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="265" cy="546" r="4" fill="#1568E0"/>
+  <path d="M265 546V620H243" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="132" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₇=128</text>
+  <path d="M192 612L240 598L240 678L192 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="227" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="227" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="203" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M192 638H172" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="96" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="132" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₇</text>
+  <text x="106" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="158" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="132" y="650" class="mono" fill="#0B2855" font-size="32" font-weight="400" text-anchor="middle">0</text>
+  <path d="M107 676L107 688L117 682Z" fill="#E46420"/>
+  <text x="121" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M274 638H251V658H243" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="274" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="443" cy="546" r="4" fill="#1568E0"/>
+  <path d="M443 546V620H421" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="310" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₆=64</text>
+  <path d="M370 612L418 598L418 678L370 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="405" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="405" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="381" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M370 638H350" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="274" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="310" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₆</text>
+  <text x="284" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="336" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="310" y="650" class="mono" fill="#0B2855" font-size="32" font-weight="400" text-anchor="middle">0</text>
+  <path d="M285 676L285 688L295 682Z" fill="#E46420"/>
+  <text x="299" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M452 638H429V658H421" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="452" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="621" cy="546" r="4" fill="#1568E0"/>
+  <path d="M621 546V620H599" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="488" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₅=32</text>
+  <path d="M548 612L596 598L596 678L548 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="583" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="583" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="559" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M548 638H528" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="452" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="488" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₅</text>
+  <text x="462" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="514" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="488" y="650" class="mono" fill="#0B2855" font-size="32" font-weight="400" text-anchor="middle">0</text>
+  <path d="M463 676L463 688L473 682Z" fill="#E46420"/>
+  <text x="477" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M630 638H607V658H599" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="630" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="799" cy="546" r="4" fill="#1568E0"/>
+  <path d="M799 546V620H777" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="666" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₄=16</text>
+  <path d="M726 612L774 598L774 678L726 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="761" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="761" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="737" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M726 638H706" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="630" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="666" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₄</text>
+  <text x="640" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="692" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="666" y="650" class="mono" fill="#0B2855" font-size="32" font-weight="400" text-anchor="middle">0</text>
+  <path d="M641 676L641 688L651 682Z" fill="#E46420"/>
+  <text x="655" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M808 638H785V658H777" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="808" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="977" cy="546" r="4" fill="#1568E0"/>
+  <path d="M977 546V620H955" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="844" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₃=8</text>
+  <path d="M904 612L952 598L952 678L904 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="939" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="939" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="915" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M904 638H884" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="808" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="844" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₃</text>
+  <text x="818" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="870" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="844" y="650" class="mono" fill="#0B2855" font-size="32" font-weight="400" text-anchor="middle">0</text>
+  <path d="M819 676L819 688L829 682Z" fill="#E46420"/>
+  <text x="833" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M986 638H963V658H955" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="986" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="1155" cy="546" r="4" fill="#1568E0"/>
+  <path d="M1155 546V620H1133" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="1022" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₂=4</text>
+  <path d="M1082 612L1130 598L1130 678L1082 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="1117" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="1117" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="1093" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M1082 638H1062" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="986" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1022" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₂</text>
+  <text x="996" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="1048" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="1022" y="650" class="mono" fill="#0B2855" font-size="32" font-weight="400" text-anchor="middle">0</text>
+  <path d="M997 676L997 688L1007 682Z" fill="#E46420"/>
+  <text x="1011" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M1164 638H1141V658H1133" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="1164" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="1333" cy="546" r="4" fill="#1568E0"/>
+  <path d="M1333 546V620H1311" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="1200" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₁=2</text>
+  <path d="M1260 612L1308 598L1308 678L1260 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="1295" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="1295" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="1271" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M1260 638H1240" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="1164" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1200" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₁</text>
+  <text x="1174" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="1226" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="1200" y="650" class="mono" fill="#155ECF" font-size="32" font-weight="700" text-anchor="middle">1</text>
+  <path d="M1175 676L1175 688L1185 682Z" fill="#E46420"/>
+  <text x="1189" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M1342 638H1319V658H1311" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="1342" cy="638" r="3.5" fill="#1568E0"/>
+  <circle cx="1511" cy="546" r="4" fill="#1568E0"/>
+  <path d="M1511 546V620H1489" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="1378" y="574" class="mono navy" font-size="16" font-weight="700" text-anchor="middle">b₀=1</text>
+  <path d="M1438 612L1486 598L1486 678L1438 664Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="1473" y="625" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <text x="1473" y="663" class="mono navy" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="1449" y="659" class="mono" fill="#744AD2" font-size="11" font-weight="700" text-anchor="middle">S</text>
+  <path d="M1438 638H1418" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="1342" y="584" width="72" height="112" rx="14" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <text x="1378" y="607" class="mono navy" font-size="14" font-weight="700" text-anchor="middle">Q₀</text>
+  <text x="1352" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">Q</text>
+  <text x="1404" y="645" class="mono" fill="#155ECF" font-size="14" font-weight="700" text-anchor="middle">D</text>
+  <text x="1378" y="650" class="mono" fill="#155ECF" font-size="32" font-weight="700" text-anchor="middle">1</text>
+  <path d="M1353 676L1353 688L1363 682Z" fill="#E46420"/>
+  <text x="1367" y="687" class="mono" fill="#C84500" font-size="13" font-weight="700">CLK</text>
+  <path d="M96 638H62" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-mid)"/>
+  <circle cx="96" cy="638" r="3.5" fill="#5295DF"/>
+  <text x="79" y="626" class="mono muted" font-size="14" text-anchor="middle">Q₇</text>
+  <text x="79" y="663" class="cn muted" font-size="14" text-anchor="middle">移出</text>
+  <rect x="1522" y="612" width="86" height="52" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="2"/>
+  <text x="1565" y="645" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">常数 0</text>
+  <path d="M1522 638H1497V658H1489" fill="none" stroke="#1568E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="1522" cy="638" r="3.5" fill="#1568E0"/>
+  <text x="1565" y="692" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">左移补 0</text>
+  <path d="M192 734H1438" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M192 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="192" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M370 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="370" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M548 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="548" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M726 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="726" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M904 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="904" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M1082 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="1082" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M1260 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="1260" cy="734" r="3.8" fill="#744AD2"/>
+  <path d="M1438 734V668" fill="none" stroke="#744AD2" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="1438" cy="734" r="3.8" fill="#744AD2"/>
+  <text x="178" y="740" class="mono" fill="#744AD2" font-size="18" font-weight="700" text-anchor="end">SEL</text>
+  <path d="M80 768H112" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="122" y="774" class="cn" fill="#744AD2" font-size="17" font-weight="700">SEL 选择线：接 S 端（0 = 选 0 号口装入，1 = 选 1 号口左移）</text>
+  <path d="M688 760L688 772L700 766Z" fill="#E46420"/>
+  <text x="708" y="774" class="cn" fill="#C84500" font-size="17" font-weight="700">CLK 时钟：各触发器内置橙色 CLK 共用时钟，同一上升沿一起更新</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">左高右低：Q₀→D₁…Q₆→D₇ 让每格抄入右边邻格的 Q，D₀ 补 0；SEL 接 S 端决定装入或左移。</tspan></text>
+</svg>
