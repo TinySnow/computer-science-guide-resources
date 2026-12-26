@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">除以 0 会怎样？</title>
+  <desc id="desc">除数为 0000 时，5 位试减相当于 T 加 32，进位 C 恒为 1，四拍后商 Q=1111、余数 R=01101（13），但余数不可能小于 0；因此装入时检测除数为全 0，亮出错灯并跳过计算。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">除以 0 会怎样？</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">固定四拍的电路照样会停下，但商填满四个 1、余数又不可能小于 0，只能在装入时认出无效除数。</text>
+
+  <rect x="54" y="150" width="986" height="638" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="190" class="cn" fill="#C84500" font-size="22" font-weight="700">假设装入 D = 0000（除数为 0）</text>
+  <rect x="80" y="208" width="934" height="56" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.5"/>
+  <text x="102" y="242" class="cn navy" font-size="19">取反 <tspan class="mono navy" font-size="20" font-weight="700">11111</tspan>，再加进位 1 ＝ 垫 <tspan class="mono" fill="#C84500" font-size="20" font-weight="700">32</tspan>：进位 C 恒为 <tspan class="mono" fill="#C84500" font-size="20" font-weight="700">1</tspan>，低 5 位仍是 T</text>
+
+  <text x="100" y="302" class="cn navy" font-size="18" font-weight="700">拍</text>
+  <text x="190" y="302" class="cn navy" font-size="18" font-weight="700">带下 A₃</text>
+  <text x="330" y="302" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">试减数 T</text>
+  <text x="480" y="302" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">进位 C</text>
+  <text x="630" y="302" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">商 Q</text>
+  <text x="830" y="302" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">新余数 R</text>
+  <line x1="80" y1="316" x2="1014" y2="316" stroke="#D9E2F0" stroke-width="1.5"/>
+  <rect x="80" y="330" width="934" height="56" rx="10" fill="#F5F8FE"/>
+  <text x="112" y="366" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <text x="190" y="366" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+  <text x="330" y="366" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">00001</text>
+  <text x="480" y="366" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <text x="630" y="366" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0001</text>
+  <text x="830" y="366" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">00001</text>
+  <rect x="80" y="396" width="934" height="56" rx="10" fill="#FFFFFF"/>
+  <text x="112" y="432" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">2</text>
+  <text x="190" y="432" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+  <text x="330" y="432" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">00011</text>
+  <text x="480" y="432" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <text x="630" y="432" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0011</text>
+  <text x="830" y="432" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">00011</text>
+  <rect x="80" y="462" width="934" height="56" rx="10" fill="#F5F8FE"/>
+  <text x="112" y="498" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">3</text>
+  <text x="190" y="498" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="330" y="498" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">00110</text>
+  <text x="480" y="498" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <text x="630" y="498" class="mono" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">0111</text>
+  <text x="830" y="498" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">00110</text>
+  <rect x="80" y="528" width="934" height="56" rx="10" fill="#FEF7F0"/>
+  <text x="112" y="564" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="middle">4</text>
+  <text x="190" y="564" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+  <text x="330" y="564" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">01101</text>
+  <text x="480" y="564" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <text x="630" y="564" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1111</text>
+  <text x="830" y="564" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">01101</text>
+
+  <line x1="80" y1="604" x2="1014" y2="604" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="644" class="cn navy" font-size="20" font-weight="700">四拍走完：Q = <tspan class="mono" fill="#C84500" font-size="22" font-weight="700">1111</tspan>（15），R = <tspan class="mono navy" font-size="22" font-weight="700">01101</tspan>（13）</text>
+  <text x="80" y="684" class="cn" fill="#C84500" font-size="20" font-weight="700">每拍都「不借位」，商凑成四个 1；</text>
+  <text x="80" y="722" class="cn navy" font-size="20">可余数必须小于除数，哪里找得到一个小于 0 的非负余数？</text>
+  <text x="80" y="758" class="cn muted" font-size="18">15 × 0 + 13 = 13 虽成立，商却不唯一；坏掉的是「余数 &lt; 除数」。</text>
+
+  <rect x="1064" y="150" width="554" height="204" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1088" y="192" class="cn" fill="#C84500" font-size="22" font-weight="700">固定轮数 ≠ 结果有效</text>
+  <text x="1088" y="232" class="cn navy" font-size="19">状态机数满四拍就会停下，</text>
+  <text x="1088" y="268" class="cn navy" font-size="19">电路并没有「卡住」，</text>
+  <text x="1088" y="308" class="cn" fill="#C84500" font-size="19" font-weight="700">但算出来的数是无效的。</text>
+
+  <rect x="1064" y="374" width="554" height="214" rx="18" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="1088" y="416" class="cn" fill="#155ECF" font-size="22" font-weight="700">装入时先检查除数</text>
+  <text x="1088" y="456" class="cn navy" font-size="19">检查 4 位除数是否全为 0：</text>
+  <rect x="1088" y="478" width="220" height="48" rx="11" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1198" y="509" class="mono navy" font-size="22" font-weight="700" text-anchor="middle">D = 0000 ?</text>
+  <path d="M1308 502H1354" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1360" y="466" width="232" height="72" rx="12" fill="#FEF2E5" stroke="#E46420" stroke-width="2"/>
+  <text x="1476" y="497" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="middle">亮起出错灯</text>
+  <text x="1476" y="524" class="cn navy" font-size="17" text-anchor="middle">跳过四拍计算</text>
+
+  <rect x="1064" y="608" width="554" height="180" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1088" y="650" class="cn" fill="#087F3F" font-size="22" font-weight="700">除法器做完了，然后呢？</text>
+  <text x="1088" y="690" class="cn navy" font-size="19">商和余数各占一只寄存器，</text>
+  <text x="1088" y="726" class="cn navy" font-size="19">要留下全班每人一道题的结果，</text>
+  <text x="1088" y="762" class="cn" fill="#087F3F" font-size="19" font-weight="700">就得给它们找个能记事的地方。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">除数为 0 时四拍照样走完、商填满四个 1，却不存在小于 0 的非负余数；装入时检测全 0 并亮出错灯、跳过计算。</tspan></text>
+</svg>

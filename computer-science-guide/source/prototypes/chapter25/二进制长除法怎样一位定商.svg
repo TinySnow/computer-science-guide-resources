@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">二进制长除法怎样一位定商？</title>
+  <desc id="desc">用 1101÷0011（13÷3）演示四步二进制长除法：每带下一位拼出 2×余数+该位，够减 3 就商 1 并减去 3，不够就商 0 并保留原数；四步商依次为 0、01、010、0100，最后 3×4+1=13。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">二进制长除法怎样一位定商？</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">从 1101 的最高位起，每带下一位就凑出一个新数：够减除数 3 商 1，不够商 0。</text>
+
+  <rect x="54" y="150" width="1056" height="638" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="192" class="cn navy" font-size="25" font-weight="700">竖式：1101 ÷ 0011（13 ÷ 3）</text>
+  <text x="80" y="224" class="cn muted" font-size="19">被除数 1101 从最左高位开始读，除数 0011 = 3</text>
+  <text x="84" y="268" class="cn navy" font-size="18" font-weight="700">拍</text>
+  <text x="150" y="268" class="cn navy" font-size="18" font-weight="700">带下的位</text>
+  <text x="420" y="268" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">拼出来的数（高位在左）</text>
+  <text x="680" y="268" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">够减 3 吗</text>
+  <text x="810" y="268" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">商位</text>
+  <text x="966" y="268" class="cn navy" font-size="18" font-weight="700" text-anchor="middle">留下的余数</text>
+  <text x="310" y="292" class="mono muted" font-size="14" text-anchor="middle">16</text>
+  <text x="366" y="292" class="mono muted" font-size="14" text-anchor="middle">8</text>
+  <text x="422" y="292" class="mono muted" font-size="14" text-anchor="middle">4</text>
+  <text x="478" y="292" class="mono muted" font-size="14" text-anchor="middle">2</text>
+  <text x="534" y="292" class="mono muted" font-size="14" text-anchor="middle">1</text>
+  <text x="96" y="341" class="mono navy" font-size="22" font-weight="700" text-anchor="middle">1</text>
+  <text x="186" y="341" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">1</text>
+  <rect x="286.0" y="311.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="310.0" y="342.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="342.0" y="311.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="366.0" y="342.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="398.0" y="311.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="422.0" y="342.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="454.0" y="311.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="478.0" y="342.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="510.0" y="311.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="534.0" y="342.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">1</text>
+  <rect x="622" y="315" width="116" height="38" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="680" y="341" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">不够</text>
+  <text x="810" y="342" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <text x="948" y="342" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">00001</text>
+  <text x="1012" y="341" class="cn muted" font-size="16" text-anchor="middle">= 1</text>
+  <text x="96" y="417" class="mono navy" font-size="22" font-weight="700" text-anchor="middle">2</text>
+  <text x="186" y="417" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">1</text>
+  <rect x="286.0" y="387.0" width="48.0" height="46.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="310.0" y="418.4" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">0</text>
+  <rect x="342.0" y="387.0" width="48.0" height="46.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="366.0" y="418.4" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">0</text>
+  <rect x="398.0" y="387.0" width="48.0" height="46.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="422.0" y="418.4" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">0</text>
+  <rect x="454.0" y="387.0" width="48.0" height="46.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="478.0" y="418.4" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">1</text>
+  <rect x="510.0" y="387.0" width="48.0" height="46.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="534.0" y="418.4" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">1</text>
+  <rect x="622" y="391" width="116" height="38" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="680" y="417" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">够</text>
+  <text x="810" y="418" class="mono" fill="#087F3F" font-size="26" font-weight="700" text-anchor="middle">1</text>
+  <text x="948" y="418" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">00000</text>
+  <text x="1012" y="417" class="cn muted" font-size="16" text-anchor="middle">= 0</text>
+  <text x="96" y="493" class="mono navy" font-size="22" font-weight="700" text-anchor="middle">3</text>
+  <text x="186" y="493" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">0</text>
+  <rect x="286.0" y="463.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="310.0" y="494.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="342.0" y="463.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="366.0" y="494.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="398.0" y="463.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="422.0" y="494.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="454.0" y="463.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="478.0" y="494.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="510.0" y="463.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="534.0" y="494.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="622" y="467" width="116" height="38" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="680" y="493" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">不够</text>
+  <text x="810" y="494" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <text x="948" y="494" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">00000</text>
+  <text x="1012" y="493" class="cn muted" font-size="16" text-anchor="middle">= 0</text>
+  <text x="96" y="569" class="mono navy" font-size="22" font-weight="700" text-anchor="middle">4</text>
+  <text x="186" y="569" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">1</text>
+  <rect x="286.0" y="539.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="310.0" y="570.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="342.0" y="539.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="366.0" y="570.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="398.0" y="539.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="422.0" y="570.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="454.0" y="539.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="478.0" y="570.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">0</text>
+  <rect x="510.0" y="539.0" width="48.0" height="46.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="534.0" y="570.4" class="mono" fill="#0B2855" font-size="24" font-weight="400" text-anchor="middle">1</text>
+  <rect x="622" y="543" width="116" height="38" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="680" y="569" class="cn" fill="#65748D" font-size="19" font-weight="400" text-anchor="middle">不够</text>
+  <text x="810" y="570" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <text x="948" y="570" class="mono navy" font-size="24" font-weight="700" text-anchor="middle">00001</text>
+  <text x="1012" y="569" class="cn muted" font-size="16" text-anchor="middle">= 1</text>
+
+  <line x1="80" y1="620" x2="1084" y2="620" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="656" class="cn navy" font-size="20" font-weight="700">商逐位积累：</text>
+  <text x="252" y="656" class="mono" fill="#155ECF" font-size="23" font-weight="700">0 → 01 → 010 → 0100</text>
+  <text x="80" y="700" class="cn navy" font-size="20" font-weight="700">最后的 1 落在权 4 的位置，</text>
+  <text x="80" y="734" class="cn" fill="#087F3F" font-size="23" font-weight="700">所以商 = 0100（4），验算 3 × 4 + 1 = 13</text>
+
+  <rect x="1134" y="150" width="484" height="186" rx="18" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="1158" y="192" class="cn" fill="#155ECF" font-size="23" font-weight="700">“带下一位”到底在算什么？</text>
+  <text x="1158" y="232" class="cn navy" font-size="20">把上一步的余数左移一位（乘 2），</text>
+  <text x="1158" y="268" class="cn navy" font-size="20">再填入刚带下来的一位：</text>
+  <text x="1158" y="306" class="mono" fill="#155ECF" font-size="22" font-weight="700">新数 = 2 × 余数 + 带下的位</text>
+
+  <rect x="1134" y="356" width="484" height="206" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1158" y="398" class="cn" fill="#C84500" font-size="23" font-weight="700">为什么最后得到 4，不是 1？</text>
+  <text x="1158" y="438" class="cn navy" font-size="20">商从高位往低位一位位写：</text>
+  <text x="1158" y="474" class="mono navy" font-size="24" font-weight="700">0   1   0   0</text>
+  <text x="1158" y="510" class="cn navy" font-size="20">左边是高位、右边是最低位，</text>
+  <text x="1158" y="542" class="cn" fill="#C84500" font-size="20" font-weight="700">那个 1 的位权是 4。</text>
+
+  <rect x="1134" y="582" width="484" height="206" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1158" y="624" class="cn" fill="#087F3F" font-size="23" font-weight="700">一步只定一位商</text>
+  <text x="1158" y="664" class="cn navy" font-size="20">够减 3：商写 1，减去 3 作新余数；</text>
+  <text x="1158" y="700" class="cn navy" font-size="20">不够减：商写 0，原数留作余数。</text>
+  <text x="1158" y="744" class="cn" fill="#087F3F" font-size="20" font-weight="700">最后余数 1 小于除数 3。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">从最高位起每带下一位，就凑出「2×余数＋该位」；够减 3 商 1 并减去 3，不够商 0 并保留原数。</tspan></text>
+</svg>

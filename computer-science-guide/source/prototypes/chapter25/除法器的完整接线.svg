@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">除法器的完整接线</title>
+  <desc id="desc">13÷3 除法器数据通路：除数 D=0011 取反加 1 得 11101；余数 R 的低 4 位与被除数寄存器最高位 A₃ 拼成 5 位试减数 T；5 位试减输出差与进位 C，C 同时补进商寄存器 Q 的最低位与多路选择器选择端；选择器输出写回余数寄存器 R；A、R、Q 共用时钟 CLK，状态机数满四拍。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">除法器的完整接线</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">余数低 4 位与被除数最高位拼成 5 位试减数；进位 C 一选两用，四只寄存器在同一上升沿同步更新。</text>
+
+  <!-- 左侧整块给数据通路：倒置 MUX 输出朝下，说明在竖式左侧，进位就近进 S 端，零交叉 -->
+  <rect x="54" y="150" width="1206" height="638" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+
+  <!-- 绿色短反馈环：MUX 输出从左侧直接写回 R，不绕右边 -->
+  <path d="M234 746V780H78V254H100" fill="none" stroke="#087F3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <text x="140" y="770" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="middle">新余数写回 R</text>
+
+  <!-- 顶层：余数 R 在左（接绿色写回）、被除数 A 在中、除数 D 在右 -->
+  <rect x="104" y="192" width="360" height="130" rx="16" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <path d="M128 192H144L136 206Z" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="136" y="187" class="mono" fill="#C84500" font-size="12" font-weight="700" text-anchor="middle">CLK</text>
+  <text x="274" y="222" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">余数 R（5 位）</text>
+  <text x="274" y="308" class="cn muted" font-size="16" text-anchor="middle">低 4 位进 5 位数，最高位恒 0</text>
+  <text x="154" y="244" class="mono muted" font-size="13" text-anchor="middle">r₄</text>
+  <rect x="132.0" y="249.0" width="44.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="154.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="224" y="244" class="mono muted" font-size="13" text-anchor="middle">r₃</text>
+  <rect x="202.0" y="249.0" width="44.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="224.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="294" y="244" class="mono muted" font-size="13" text-anchor="middle">r₂</text>
+  <rect x="272.0" y="249.0" width="44.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="294.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="364" y="244" class="mono muted" font-size="13" text-anchor="middle">r₁</text>
+  <rect x="342.0" y="249.0" width="44.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="364.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="434" y="244" class="mono muted" font-size="13" text-anchor="middle">r₀</text>
+  <rect x="412.0" y="249.0" width="44.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="434.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+
+  <rect x="484" y="192" width="350" height="130" rx="16" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <path d="M508 192H524L516 206Z" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="516" y="187" class="mono" fill="#C84500" font-size="12" font-weight="700" text-anchor="middle">CLK</text>
+  <text x="659" y="222" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">被除数 A（4 位左移）</text>
+  <text x="659" y="308" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="middle">最左格 A₃ = 1（带下来的位）</text>
+  <text x="534" y="244" class="mono muted" font-size="13" text-anchor="middle">b₃</text>
+  <rect x="510.0" y="249.0" width="48.0" height="38.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="534.0" y="275.4" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <text x="604" y="244" class="mono muted" font-size="13" text-anchor="middle">b₂</text>
+  <rect x="580.0" y="249.0" width="48.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="604.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+  <text x="674" y="244" class="mono muted" font-size="13" text-anchor="middle">b₁</text>
+  <rect x="650.0" y="249.0" width="48.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="674.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="744" y="244" class="mono muted" font-size="13" text-anchor="middle">b₀</text>
+  <rect x="720.0" y="249.0" width="48.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="744.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+
+  <rect x="874" y="192" width="356" height="130" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2.2"/>
+  <text x="1052" y="222" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">除数 D（4 位）</text>
+  <text x="1052" y="308" class="cn muted" font-size="16" text-anchor="middle">0011 → 取反加 1 得 11101</text>
+  <text x="924" y="244" class="mono muted" font-size="13" text-anchor="middle">d₃</text>
+  <rect x="901.0" y="249.0" width="46.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="924.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="994" y="244" class="mono muted" font-size="13" text-anchor="middle">d₂</text>
+  <rect x="971.0" y="249.0" width="46.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="994.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="1064" y="244" class="mono muted" font-size="13" text-anchor="middle">d₁</text>
+  <rect x="1041.0" y="249.0" width="46.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1064.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+  <text x="1134" y="244" class="mono muted" font-size="13" text-anchor="middle">d₀</text>
+  <rect x="1111.0" y="249.0" width="46.0" height="38.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1134.0" y="275.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">1</text>
+
+  <circle cx="294" cy="322" r="4.5" fill="#1568E0"/>
+  <path d="M294 322V380H564V414" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="316" y="352" class="cn" fill="#155ECF" font-size="18" font-weight="700">余数低 4 位</text>
+
+  <circle cx="534" cy="322" r="4.5" fill="#E46420"/>
+  <path d="M534 322V362H744V414" fill="none" stroke="#E46420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="558" y="352" class="cn" fill="#C84500" font-size="18" font-weight="700">带下来的位 A₃</text>
+
+  <circle cx="1052" cy="322" r="4.5" fill="#1568E0"/>
+  <path d="M1052 322V414" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="1074" y="368" class="cn" fill="#155ECF" font-size="17" font-weight="700">加 11101</text>
+
+  <!-- 展开的 5 位试减：左为进位/差说明，右为竖式，进位格紧邻 MUX 的 S 端 -->
+  <rect x="104" y="410" width="736" height="190" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="404" y="440" class="cn" fill="#C84500" font-size="19" font-weight="700">把 5 位数 T 减去 3：加上 11101</text>
+  <line x1="384" y1="434" x2="384" y2="576" stroke="#E46420" stroke-width="1.6" stroke-dasharray="6 6"/>
+  <text x="124" y="462" class="cn" fill="#155ECF" font-size="17" font-weight="700">T = 余数低 4 位 + A₃</text>
+  <text x="124" y="496" class="cn" fill="#744AD2" font-size="17" font-weight="700">最左进位 = 进位 C</text>
+  <text x="124" y="528" class="cn navy" font-size="16">是商位，也选新余数</text>
+  <text x="124" y="560" class="cn" fill="#C84500" font-size="17" font-weight="700">低 5 位 = 差</text>
+  <text x="174" y="592" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">T</text>
+  <text x="284" y="592" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">差</text>
+  <text x="504" y="462" class="mono muted" font-size="12" text-anchor="middle">16</text>
+  <text x="564" y="462" class="mono muted" font-size="12" text-anchor="middle">8</text>
+  <text x="624" y="462" class="mono muted" font-size="12" text-anchor="middle">4</text>
+  <text x="684" y="462" class="mono muted" font-size="12" text-anchor="middle">2</text>
+  <text x="744" y="462" class="mono muted" font-size="12" text-anchor="middle">1</text>
+  <text x="404" y="491" class="mono navy" font-size="17" font-weight="700">T</text>
+  <rect x="481.0" y="469.0" width="46.0" height="34.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="504.0" y="493.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">0</text>
+  <rect x="541.0" y="469.0" width="46.0" height="34.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="564.0" y="493.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">0</text>
+  <rect x="601.0" y="469.0" width="46.0" height="34.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="624.0" y="493.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">0</text>
+  <rect x="661.0" y="469.0" width="46.0" height="34.0" rx="9" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="684.0" y="493.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <rect x="721.0" y="469.0" width="46.0" height="34.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="744.0" y="493.0" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <text x="404" y="535" class="mono" fill="#C84500" font-size="20" font-weight="700">+</text>
+  <rect x="481.0" y="513.0" width="46.0" height="34.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="504.0" y="537.0" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <rect x="541.0" y="513.0" width="46.0" height="34.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="564.0" y="537.0" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <rect x="601.0" y="513.0" width="46.0" height="34.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="624.0" y="537.0" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <rect x="661.0" y="513.0" width="46.0" height="34.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="684.0" y="537.0" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">0</text>
+  <rect x="721.0" y="513.0" width="46.0" height="34.0" rx="9" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="744.0" y="537.0" class="mono" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <line x1="470" y1="552" x2="776" y2="552" stroke="#0B2855" stroke-width="2"/>
+  <text x="404" y="581" class="mono navy" font-size="17" font-weight="700">=</text>
+  <rect x="422.0" y="559.0" width="44.0" height="34.0" rx="9" fill="#F7F3FE" stroke="#744AD2" stroke-width="2.2"/>
+  <text x="444.0" y="583.0" class="mono" fill="#744AD2" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <rect x="481.0" y="559.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="504.0" y="583.0" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">0</text>
+  <rect x="541.0" y="559.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="564.0" y="583.0" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">0</text>
+  <rect x="601.0" y="559.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="624.0" y="583.0" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">0</text>
+  <rect x="661.0" y="559.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="684.0" y="583.0" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">0</text>
+  <rect x="721.0" y="559.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="744.0" y="583.0" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">0</text>
+
+  <!-- 右边：除数取反加 1 的展开，不用黑盒 -->
+  <rect x="874" y="410" width="356" height="190" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="2.2"/>
+  <text x="894" y="440" class="cn" fill="#155ECF" font-size="19" font-weight="700">除数怎样变成 11101</text>
+  <text x="894" y="482" class="mono navy" font-size="18">0011 → 取反 1100</text>
+  <text x="894" y="520" class="mono" fill="#155ECF" font-size="18" font-weight="700">再加 1 → 11101</text>
+  <text x="894" y="562" class="cn muted" font-size="16">5 位加法凑满 32 就进位，</text>
+  <text x="894" y="588" class="cn muted" font-size="16">这个进位就是「够减」。</text>
+  <path d="M870 530H844" fill="none" stroke="#E46420" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+
+  <!-- 倒置标准 MUX 缩小放在进位左边：0/1 两口朝上，Y 朝下，S 在右斜边就近接进位 -->
+  <path d="M174 600V650" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <path d="M284 600V650" fill="none" stroke="#E46420" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+
+  <path d="M124 646H344L294 746H174Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="174" cy="646" r="5" fill="#1568E0"/>
+  <circle cx="284" cy="646" r="5" fill="#E46420"/>
+  <circle cx="319" cy="696" r="5" fill="#744AD2"/>
+  <circle cx="234" cy="746" r="5" fill="#087F3F"/>
+  <text x="234" y="690" class="mono navy" font-size="19" font-weight="700" text-anchor="middle">2:1</text>
+  <text x="234" y="714" class="mono navy" font-size="18" font-weight="700" text-anchor="middle">MUX</text>
+  <text x="150" y="670" class="mono" fill="#155ECF" font-size="17" font-weight="700">0</text>
+  <text x="262" y="670" class="mono" fill="#C84500" font-size="17" font-weight="700">1</text>
+  <text x="340" y="716" class="cn" fill="#744AD2" font-size="16" font-weight="700">选择</text>
+  <text x="208" y="770" class="mono" fill="#087F3F" font-size="17" font-weight="700" text-anchor="middle">Y</text>
+
+  <!-- 紫色进位 C 从竖式最左格向下、向左进 S 端，不穿 MUX；再分一路补进商 Q 最低位 -->
+  <path d="M444 593V696H323" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="444" cy="696" r="4.5" fill="#744AD2"/>
+  <path d="M444 696V768H1154V733" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <text x="912" y="760" class="cn" fill="#744AD2" font-size="17" font-weight="700" text-anchor="middle">进位 C → 商最低位</text>
+
+  <!-- 商寄存器 Q -->
+  <rect x="804" y="620" width="426" height="120" rx="16" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.2"/>
+  <path d="M828 620H844L836 634Z" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="836" y="615" class="mono" fill="#C84500" font-size="12" font-weight="700" text-anchor="middle">CLK</text>
+  <text x="1017" y="650" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">商 Q（4 位左移）</text>
+  <text x="1017" y="676" class="cn muted" font-size="16" text-anchor="middle">每拍左移，最低位补进位 C</text>
+  <text x="944" y="696" class="mono muted" font-size="13" text-anchor="middle">q₃</text>
+  <rect x="921.0" y="703.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="944.0" y="727.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="1014" y="696" class="mono muted" font-size="13" text-anchor="middle">q₂</text>
+  <rect x="991.0" y="703.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1014.0" y="727.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="1084" y="696" class="mono muted" font-size="13" text-anchor="middle">q₁</text>
+  <rect x="1061.0" y="703.0" width="46.0" height="34.0" rx="9" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1084.0" y="727.4" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">0</text>
+  <text x="1154" y="696" class="mono muted" font-size="13" text-anchor="middle">q₀</text>
+  <rect x="1131.0" y="703.0" width="46.0" height="34.0" rx="9" fill="#F7F3FE" stroke="#744AD2" stroke-width="2.2"/>
+  <text x="1154.0" y="727.4" class="mono" fill="#744AD2" font-size="21" font-weight="700" text-anchor="middle">0</text>
+
+  <!-- 右侧窄栏： clocks / 拍内动作 / 接线要点 -->
+  <rect x="1284" y="150" width="334" height="235" rx="18" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="1308" y="192" class="cn" fill="#155ECF" font-size="20" font-weight="700">同一上升沿，三处一起动</text>
+  <text x="1308" y="234" class="cn navy" font-size="17">① A 左移，右边补 0</text>
+  <text x="1308" y="272" class="cn navy" font-size="17">② Q 左移，最低位补 C</text>
+  <text x="1308" y="310" class="cn navy" font-size="17">③ R 收下选择器输出</text>
+  <text x="1308" y="354" class="cn" fill="#155ECF" font-size="17" font-weight="700">状态机数满 4 拍后停机</text>
+
+  <rect x="1284" y="405" width="334" height="190" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1308" y="447" class="cn" fill="#C84500" font-size="20" font-weight="700">带下一位怎样接线？</text>
+  <text x="1308" y="487" class="cn navy" font-size="17">R 低 4 位接 T 高 4 位，</text>
+  <text x="1308" y="523" class="cn navy" font-size="17">A₃ 接 T 最低位。</text>
+  <text x="1308" y="564" class="mono" fill="#C84500" font-size="18" font-weight="700">0001 与 1 → 00011（3）</text>
+
+  <rect x="1284" y="615" width="334" height="173" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1308" y="657" class="cn" fill="#087F3F" font-size="20" font-weight="700">余数寄存器留 5 位</text>
+  <text x="1308" y="697" class="cn navy" font-size="17">直接收下 5 位选择器输出；</text>
+  <text x="1308" y="733" class="cn navy" font-size="17">实际余数小于除数，最高位恒 0。</text>
+  <text x="1308" y="769" class="cn" fill="#087F3F" font-size="16" font-weight="700">A₃ 在左移前先被取走。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">R[3:0] 与 A₃ 拼成 5 位试减数；进位 C 既补进商 Q 最低位、又选余数来源，四只寄存器同步更新。</tspan></text>
+</svg>
