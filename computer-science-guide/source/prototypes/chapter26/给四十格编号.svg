@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">给四十格编号</title>
+  <desc id="desc">全班 40 个寄存器按学号 1~40 排成 8 列 5 行，第 17 格用橙色高亮；按数字键 1、再按 7 就能直接定位第 17 格，不必在 40 个开关里挨个找。右侧把规模缩小到 4 个 8 位寄存器，编号 00、01、10、11；要写的数同时送到四个寄存器的入口，这个编号就叫地址（address）。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">给四十格编号</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">40 个寄存器按学号排好：想找第 17 个，按 1、再按 7 就行——编号就是地址（address）。</text>
+
+  <rect x="54" y="150" width="784" height="640" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80" y="188" class="cn navy" font-size="22" font-weight="700">40 个寄存器按学号 1~40 排好</text>
+  <text x="80" y="216" class="cn muted" font-size="17">每个同学一个 8 位寄存器；要写谁，先得找到他</text>
+  <rect x="150" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="185" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">1</text>
+  <rect x="232" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="267" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">2</text>
+  <rect x="314" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="349" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">3</text>
+  <rect x="396" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="431" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">4</text>
+  <rect x="478" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="513" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">5</text>
+  <rect x="560" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="595" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">6</text>
+  <rect x="642" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="677" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">7</text>
+  <rect x="724" y="238" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="759" y="267" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">8</text>
+  <rect x="150" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="185" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">9</text>
+  <rect x="232" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="267" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">10</text>
+  <rect x="314" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="349" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">11</text>
+  <rect x="396" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="431" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">12</text>
+  <rect x="478" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="513" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">13</text>
+  <rect x="560" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="595" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">14</text>
+  <rect x="642" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="677" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">15</text>
+  <rect x="724" y="296" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="759" y="325" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">16</text>
+  <rect x="150" y="354" width="70" height="46" rx="10" fill="#FEF2E5" stroke="#E46420" stroke-width="2.8"/>
+  <text x="185" y="383" class="mono" fill="#C84500" font-size="22" font-weight="700" text-anchor="middle">17</text>
+  <rect x="232" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="267" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">18</text>
+  <rect x="314" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="349" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">19</text>
+  <rect x="396" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="431" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">20</text>
+  <rect x="478" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="513" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">21</text>
+  <rect x="560" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="595" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">22</text>
+  <rect x="642" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="677" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">23</text>
+  <rect x="724" y="354" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="759" y="383" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">24</text>
+  <rect x="150" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="185" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">25</text>
+  <rect x="232" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="267" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">26</text>
+  <rect x="314" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="349" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">27</text>
+  <rect x="396" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="431" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">28</text>
+  <rect x="478" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="513" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">29</text>
+  <rect x="560" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="595" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">30</text>
+  <rect x="642" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="677" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">31</text>
+  <rect x="724" y="412" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="759" y="441" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">32</text>
+  <rect x="150" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="185" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">33</text>
+  <rect x="232" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="267" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">34</text>
+  <rect x="314" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="349" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">35</text>
+  <rect x="396" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="431" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">36</text>
+  <rect x="478" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="513" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">37</text>
+  <rect x="560" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="595" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">38</text>
+  <rect x="642" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="677" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">39</text>
+  <rect x="724" y="470" width="70" height="46" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="759" y="499" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">40</text>
+
+  <text x="150" y="590" class="cn" fill="#155ECF" font-size="18" font-weight="700">数字键：先按 1，再按 7</text>
+  <rect x="150" y="602" width="46" height="42" rx="10" fill="#FEF2E5" stroke="#E46420" stroke-width="2.2"/>
+  <text x="173" y="630" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">1</text>
+  <rect x="206" y="602" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="229" y="630" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">2</text>
+  <rect x="262" y="602" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="285" y="630" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">3</text>
+  <rect x="150" y="654" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="173" y="682" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">4</text>
+  <rect x="206" y="654" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="229" y="682" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">5</text>
+  <rect x="262" y="654" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="285" y="682" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">6</text>
+  <rect x="150" y="706" width="46" height="42" rx="10" fill="#FEF2E5" stroke="#E46420" stroke-width="2.2"/>
+  <text x="173" y="734" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">7</text>
+  <rect x="206" y="706" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="229" y="734" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">8</text>
+  <rect x="262" y="706" width="46" height="42" rx="10" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="285" y="734" class="mono" fill="#0B2855" font-size="21" font-weight="400" text-anchor="middle">9</text>
+  <circle cx="190" cy="608" r="10" fill="#E46420"/>
+  <text x="190" y="612.5" class="mono" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <circle cx="190" cy="712" r="10" fill="#E46420"/>
+  <text x="190" y="716.5" class="mono" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">2</text>
+
+  <path d="M150 733H112V377H146" fill="none" stroke="#E46420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <circle cx="150" cy="733" r="4.5" fill="#E46420"/>
+  <text x="344" y="646" class="cn navy" font-size="21" font-weight="700">不必在 40 个开关里挨个数</text>
+  <text x="344" y="684" class="cn navy" font-size="19">按 1 → 按 7，得到编号 <tspan class="mono" font-weight="700">17</tspan></text>
+  <text x="344" y="724" class="cn" fill="#C84500" font-size="20" font-weight="700">编号 17 直接指向第 17 格（橙框）</text>
+  <text x="344" y="762" class="cn muted" font-size="17">编号就是地址：告诉电路该找哪一格</text>
+
+  <rect x="862" y="150" width="756" height="640" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="888" y="188" class="cn navy" font-size="22" font-weight="700">先把规模缩小到 4 格：编号 00、01、10、11</text>
+  <text x="888" y="216" class="cn muted" font-size="17">要写的数同时送到四个寄存器的入口；这个编号就叫地址（address）</text>
+  <rect x="876.0" y="244.0" width="180.0" height="52.0" rx="14" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="966.0" y="275.9" class="cn" fill="#744AD2" font-size="17" font-weight="700" text-anchor="middle">要写的数 D（8 位）</text>
+  <path d="M966 296V689" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round"/>
+  <rect x="1064" y="264" width="532" height="106" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <rect x="1080" y="290" width="70" height="54" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="2"/>
+  <text x="1115" y="326" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">00</text>
+  <rect x="1160.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1182.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1212.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1234.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1264.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1286.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1316.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1338.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1368.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1390.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1420.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1442.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1472.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1494.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1524.0" y="296.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1546.0" y="324.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <path d="M966 317H1058" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="966" cy="317" r="5" fill="#744AD2"/>
+  <rect x="1064" y="388" width="532" height="106" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <rect x="1080" y="414" width="70" height="54" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="2"/>
+  <text x="1115" y="450" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">01</text>
+  <rect x="1160.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1182.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1212.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1234.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1264.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1286.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1316.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1338.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1368.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1390.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1420.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1442.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1472.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1494.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1524.0" y="420.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1546.0" y="448.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <path d="M966 441H1058" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="966" cy="441" r="5" fill="#744AD2"/>
+  <rect x="1064" y="512" width="532" height="106" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <rect x="1080" y="538" width="70" height="54" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="2"/>
+  <text x="1115" y="574" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">10</text>
+  <rect x="1160.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1182.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1212.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1234.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1264.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1286.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1316.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1338.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1368.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1390.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1420.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1442.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1472.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1494.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1524.0" y="544.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1546.0" y="572.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <path d="M966 565H1058" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="966" cy="565" r="5" fill="#744AD2"/>
+  <rect x="1064" y="636" width="532" height="106" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <rect x="1080" y="662" width="70" height="54" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="2"/>
+  <text x="1115" y="698" class="mono" fill="#155ECF" font-size="25" font-weight="700" text-anchor="middle">11</text>
+  <rect x="1160.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1182.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1212.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1234.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1264.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1286.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1316.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1338.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1368.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1390.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1420.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1442.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1472.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1494.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1524.0" y="668.0" width="44.0" height="42.0" rx="9" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1546.0" y="696.7" class="mono" fill="#0B2855" font-size="22" font-weight="400" text-anchor="middle">0</text>
+  <path d="M966 689H1058" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+
+  <text x="876" y="750" class="cn muted" font-size="15">同一组 8 位，四格都看得到</text>
+  <text x="1064" y="770" class="cn" fill="#155ECF" font-size="17" font-weight="700">编号 00、01、10、11 就是这四格的地址</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">给每一格一个编号，要写哪一格就报编号；编号就是地址——电路按地址直接选中格子，不必挨个去数开关。</tspan></text>
+</svg>

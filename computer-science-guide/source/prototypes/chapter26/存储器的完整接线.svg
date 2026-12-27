@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">存储器的完整接线</title>
+  <desc id="desc">一块 4×8 位的小存储器：地址 A、B 经地址译码器得到四根选中线，每根选中线先与总写使能 W 相与，再送进对应一格的 LOAD；公共 8 位数据入口 D 和时钟 CLK 同时送到四格；四格的 8 位输出经 8 个共用地址 A、B 的四选一汇到数据出口 Q。图中是读出状态：地址 10、W = 0，四格 LOAD 全为 0，第 10 格存着 0000 1101，出口 Q 读到 0000 1101（13）。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">存储器的完整接线：把写和读装进同一块电路</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">对外只需地址、数据、写使能和时钟四组信号；地址给稳就能读，写入要等上升沿。</text>
+
+  <rect x="54" y="150" width="1190" height="640" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <rect x="68" y="166" width="128" height="80" rx="14" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="82" y="199" class="cn" fill="#155ECF" font-size="20" font-weight="700">地址 10</text>
+  <text x="82" y="230" class="mono navy" font-size="14">A=1  B=0</text>
+  <path d="M132 246V258" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+
+  <path d="M196 184H1160V260" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="196" cy="184" r="4.5" fill="#1568E0"/>
+  <text x="640" y="176" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">同一组地址 A、B 也送给读出的 8 个四选一</text>
+
+  <rect x="72" y="262" width="132" height="290" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="138" y="388" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="middle">地址</text>
+  <text x="138" y="416" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="middle">译码器</text>
+  <text x="138" y="450" class="cn muted" font-size="14" text-anchor="middle">2 位 → 4 根</text>
+  <text x="138" y="474" class="cn muted" font-size="14" text-anchor="middle">选中线</text>
+
+  <rect x="204" y="204" width="112" height="38" rx="11" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="260" y="229" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="middle">写使能 W</text>
+  <rect x="322" y="204" width="204" height="38" rx="11" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="424" y="229" class="cn" fill="#744AD2" font-size="17" font-weight="700" text-anchor="middle">数据入口 D（8 位）</text>
+  <path d="M224 242V520" fill="none" stroke="#E46420" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 242V496" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="72" y="600" width="128" height="38" rx="11" fill="#FFFFFF" stroke="#0B2855" stroke-width="1.8"/>
+  <text x="136" y="625" class="cn navy" font-size="17" font-weight="700" text-anchor="middle">时钟 CLK</text>
+  <path d="M200 619H322V312" fill="none" stroke="#0B2855" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M204.0 288.0H216.0A8 8 0 0 1 232.0 288.0H252.0" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="224" cy="304" r="4.5" fill="#E46420"/>
+  <path d="M224 304H252" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M252.0 278.0H282.0A18.0 18.0 0 0 1 282.0 314.0H252.0Z" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="278.0" y="301.6" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">与</text>
+  <path d="M300.0 296.0H344.0A8 8 0 0 1 360.0 296.0H394.0" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange-s)"/>
+  <circle cx="352" cy="280" r="4.5" fill="#744AD2"/>
+  <path d="M352.0 280.0H394.0" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple-s)"/>
+  <path d="M322.0 312.0H344.0A8 8 0 0 1 360.0 312.0H400.0" fill="none" stroke="#0B2855" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400" y="268" width="560" height="56" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <path d="M400 306L410 312L400 318Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="414" y="282" width="76" height="28" rx="8" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="452" y="301" class="mono" fill="#65748D" font-size="14" font-weight="700" text-anchor="middle">LOAD 0</text>
+  <text x="504" y="302" class="cn" fill="#087F3F" font-size="17" font-weight="700">第 00 格</text>
+  <rect x="598.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="616.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="640.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="658.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="682.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="700.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="724.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="742.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="766.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="784.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="808.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="826.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="850.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="868.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="892.0" y="280.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="910.0" y="302.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <path d="M204.0 360.0H216.0A8 8 0 0 1 232.0 360.0H252.0" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="224" cy="376" r="4.5" fill="#E46420"/>
+  <path d="M224 376H252" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M252.0 350.0H282.0A18.0 18.0 0 0 1 282.0 386.0H252.0Z" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="278.0" y="373.6" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">与</text>
+  <path d="M300.0 368.0H314.0A8 8 0 0 1 330.0 368.0H344.0A8 8 0 0 1 360.0 368.0H394.0" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange-s)"/>
+  <circle cx="352" cy="352" r="4.5" fill="#744AD2"/>
+  <path d="M352.0 352.0H394.0" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple-s)"/>
+  <circle cx="322" cy="384" r="4.5" fill="#0B2855"/>
+  <path d="M322.0 384.0H344.0A8 8 0 0 1 360.0 384.0H400.0" fill="none" stroke="#0B2855" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400" y="340" width="560" height="56" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <path d="M400 378L410 384L400 390Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="414" y="354" width="76" height="28" rx="8" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="452" y="373" class="mono" fill="#65748D" font-size="14" font-weight="700" text-anchor="middle">LOAD 0</text>
+  <text x="504" y="374" class="cn" fill="#087F3F" font-size="17" font-weight="700">第 01 格</text>
+  <rect x="598.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="616.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="640.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="658.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="682.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="700.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="724.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="742.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="766.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="784.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="808.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="826.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="850.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="868.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="892.0" y="352.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="910.0" y="374.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <path d="M204.0 432.0H216.0A8 8 0 0 1 232.0 432.0H252.0" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="224" cy="448" r="4.5" fill="#E46420"/>
+  <path d="M224 448H252" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M252.0 422.0H282.0A18.0 18.0 0 0 1 282.0 458.0H252.0Z" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="278.0" y="445.6" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">与</text>
+  <path d="M300.0 440.0H314.0A8 8 0 0 1 330.0 440.0H344.0A8 8 0 0 1 360.0 440.0H394.0" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange-s)"/>
+  <circle cx="352" cy="424" r="4.5" fill="#744AD2"/>
+  <path d="M352.0 424.0H394.0" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple-s)"/>
+  <circle cx="322" cy="456" r="4.5" fill="#0B2855"/>
+  <path d="M322.0 456.0H344.0A8 8 0 0 1 360.0 456.0H400.0" fill="none" stroke="#0B2855" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400" y="412" width="560" height="56" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="2.4"/>
+  <path d="M400 450L410 456L400 462Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="414" y="426" width="76" height="28" rx="8" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="452" y="445" class="mono" fill="#65748D" font-size="14" font-weight="700" text-anchor="middle">LOAD 0</text>
+  <text x="504" y="446" class="cn" fill="#C84500" font-size="17" font-weight="700">第 10 格</text>
+  <rect x="598.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="616.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="640.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="658.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="682.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="700.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="724.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="742.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="766.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="784.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="808.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="826.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="850.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="868.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="892.0" y="424.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="910.0" y="446.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <path d="M204.0 504.0H216.0A8 8 0 0 1 232.0 504.0H252.0" fill="none" stroke="#5295DF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M224 520H252" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M252.0 494.0H282.0A18.0 18.0 0 0 1 282.0 530.0H252.0Z" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="278.0" y="517.6" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">与</text>
+  <path d="M300.0 512.0H314.0A8 8 0 0 1 330.0 512.0H394.0" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange-s)"/>
+  <path d="M352.0 496.0H394.0" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple-s)"/>
+  <circle cx="322" cy="528" r="4.5" fill="#0B2855"/>
+  <path d="M322.0 528.0H400.0" fill="none" stroke="#0B2855" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400" y="484" width="560" height="56" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <path d="M400 522L410 528L400 534Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="414" y="498" width="76" height="28" rx="8" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="452" y="517" class="mono" fill="#65748D" font-size="14" font-weight="700" text-anchor="middle">LOAD 0</text>
+  <text x="504" y="518" class="cn" fill="#087F3F" font-size="17" font-weight="700">第 11 格</text>
+  <rect x="598.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="616.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="640.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="658.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="682.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="700.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="724.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="742.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="766.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="784.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="808.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="826.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="850.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="868.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <rect x="892.0" y="496.0" width="36.0" height="32.0" rx="8" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="910.0" y="518.3" class="mono" fill="#0B2855" font-size="18" font-weight="400" text-anchor="middle">0</text>
+  <path d="M960 296H1004" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <text x="982" y="289" class="mono" fill="#744AD2" font-size="14" font-weight="700" text-anchor="middle">8</text>
+  <path d="M960 368H1004" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <text x="982" y="361" class="mono" fill="#744AD2" font-size="14" font-weight="700" text-anchor="middle">8</text>
+  <path d="M960 440H1004" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <text x="982" y="433" class="mono" fill="#744AD2" font-size="14" font-weight="700" text-anchor="middle">8</text>
+  <path d="M960 512H1004" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <text x="982" y="505" class="mono" fill="#744AD2" font-size="14" font-weight="700" text-anchor="middle">8</text>
+
+  <rect x="1010" y="266" width="210" height="292" rx="16" fill="#F7F3FE" stroke="#744AD2" stroke-width="2"/>
+  <text x="1115" y="310" class="cn" fill="#744AD2" font-size="21" font-weight="700" text-anchor="middle">8 个四选一</text>
+  <text x="1115" y="338" class="cn navy" font-size="16" text-anchor="middle">每个选择器管一位</text>
+  <text x="1115" y="364" class="cn muted" font-size="15" text-anchor="middle">b₇ … b₀ 各配一个</text>
+  <line x1="1032" y1="386" x2="1198" y2="386" stroke="#744AD2" stroke-width="1.4" stroke-dasharray="6 6"/>
+  <text x="1115" y="420" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">共用地址 A、B</text>
+  <text x="1115" y="446" class="cn navy" font-size="15" text-anchor="middle">地址 10 → 都选 10 号口</text>
+  <text x="1115" y="524" class="cn" fill="#744AD2" font-size="15" font-weight="700" text-anchor="middle">8 位 → 出口 Q</text>
+  <path d="M1115 558V590" fill="none" stroke="#744AD2" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <text x="1130" y="580" class="mono" fill="#744AD2" font-size="14" font-weight="700">8 位</text>
+
+  <rect x="1010" y="596" width="210" height="104" rx="14" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="1115" y="630" class="cn" fill="#744AD2" font-size="19" font-weight="700" text-anchor="middle">数据出口 Q</text>
+  <text x="1115" y="656" class="cn navy" font-size="15" text-anchor="middle">读出的 8 位</text>
+  <text x="1115" y="682" class="mono" fill="#744AD2" font-size="16" font-weight="700" text-anchor="middle">0000 1101 = 13</text>
+
+  <rect x="72" y="652" width="446" height="134" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="96" y="686" class="cn" fill="#155ECF" font-size="19" font-weight="700">读：地址给稳，出口就有效</text>
+  <text x="96" y="716" class="cn navy" font-size="17">地址 10 → 8 个四选一都选 10 号口</text>
+  <text x="96" y="744" class="cn navy" font-size="17">Q 立刻变成 0000 1101，不用等时钟</text>
+  <text x="96" y="772" class="cn" fill="#155ECF" font-size="16" font-weight="700">读走组合逻辑，不会改动任何一格</text>
+
+  <rect x="538" y="652" width="450" height="134" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="562" y="686" class="cn" fill="#C84500" font-size="19" font-weight="700">写：W = 1 且等到上升沿</text>
+  <text x="562" y="716" class="cn navy" font-size="17">W = 1 且地址 10 → 只有 LOAD₁₀ = 1</text>
+  <text x="562" y="744" class="cn navy" font-size="17">上升沿一到，只有那格收下 D</text>
+  <text x="562" y="772" class="cn" fill="#C84500" font-size="16" font-weight="700">W = 0 时四格 LOAD 全为 0，写不进去</text>
+
+  <rect x="1264" y="150" width="354" height="226" rx="18" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="1288" y="190" class="cn" fill="#155ECF" font-size="20" font-weight="700">对外只露出 5 组引脚</text>
+  <text x="1288" y="226" class="cn navy" font-size="16"><tspan font-weight="700">地址 A、B</tspan>（2 位）→ 选哪一格</text>
+  <text x="1288" y="258" class="cn navy" font-size="16"><tspan font-weight="700">数据入口 D</tspan>（8 位）→ 要写的数</text>
+  <text x="1288" y="290" class="cn navy" font-size="16"><tspan font-weight="700">写使能 W</tspan>（1 位）→ 写不写</text>
+  <text x="1288" y="322" class="cn navy" font-size="16"><tspan font-weight="700">时钟 CLK</tspan> → 上升沿才写</text>
+  <text x="1288" y="354" class="cn navy" font-size="16"><tspan font-weight="700">数据出口 Q</tspan>（8 位）→ 读出的数</text>
+
+  <rect x="1264" y="392" width="354" height="176" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1288" y="432" class="cn" fill="#087F3F" font-size="20" font-weight="700">一格 8 位 = 1 个字节</text>
+  <text x="1288" y="468" class="cn navy" font-size="17">这块小存储器 4 格，共 4 字节。</text>
+  <text x="1288" y="500" class="cn navy" font-size="17">真实的大容量内存会用更</text>
+  <text x="1288" y="532" class="cn navy" font-size="17">省地方的存储单元，但对外</text>
+  <text x="1288" y="558" class="cn" fill="#087F3F" font-size="16" font-weight="700">仍是这几组信号。</text>
+
+  <rect x="1264" y="584" width="354" height="206" rx="18" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="1288" y="624" class="cn" fill="#744AD2" font-size="19" font-weight="700">为什么读不用等时钟？</text>
+  <text x="1288" y="660" class="cn navy" font-size="17">读出走的是组合逻辑：地址一变，</text>
+  <text x="1288" y="690" class="cn navy" font-size="17">选择器立刻跟着换。</text>
+  <text x="1288" y="724" class="cn navy" font-size="17">写入要等上升沿：边沿到了，</text>
+  <text x="1288" y="754" class="cn navy" font-size="17">寄存器才收下 D。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">地址译码选格、W 决定写不写、D 同时送到四格；读出走 8 个四选一，地址给稳即可读，写入等上升沿。</tspan></text>
+</svg>
