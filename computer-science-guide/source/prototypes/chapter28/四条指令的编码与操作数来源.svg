@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">四条指令的 12 位编码：操作数从哪来</title>
+  <desc id="desc">把四条指令写成 12 位：0001 00010100 为 LOAD A,[20]，0010 00010101 为 LOAD B,[21]，0011 00000000 为 ADD R,A,B，0100 00010110 为 STORE [22],R。前两条与第四条把地址写在低 8 位；第三条的操作数由 0011 事先约定，低 8 位空着填 0，这叫隐含操作数。四条指令与编码规则合称指令集。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">四条指令的 12 位编码：操作数从哪来</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">高 4 位的操作码选定动作后，低 8 位由这个动作解释：有的写地址，有的空着不用。</text>
+  <rect x="54.0" y="152.0" width="1564.0" height="52.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="80.0" y="186.0" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="start">想做的事 / 简记</text>
+  <text x="420.0" y="186.0" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="start">12 位编码（高 4 位操作码 + 低 8 位）</text>
+  <text x="1040.0" y="186.0" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="start">操作数从哪来</text>
+  <rect x="54.0" y="216.0" width="1564.0" height="96.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="80.0" y="258.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">把 [20] 读到 A</text>
+  <text x="80.0" y="292.0" class="mono" fill="#155ECF" font-size="18" font-weight="400" text-anchor="start">LOAD A, [20]</text>
+  <rect x="420.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="440.0" y="270.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="464.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="484.0" y="270.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="508.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="528.0" y="270.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="552.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="572.0" y="270.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="610.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="630.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="654.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="674.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="698.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="718.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="742.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="762.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="786.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="806.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="830.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="850.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="874.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="894.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="918.0" y="243.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="938.0" y="270.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <text x="1040.0" y="256.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">低 8 位 = 地址 20，</text>
+  <text x="1040.0" y="288.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">去 [20] 取数送进 A</text>
+  <rect x="54.0" y="322.0" width="1564.0" height="96.0" rx="12" fill="#FCFDFF" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="80.0" y="364.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">把 [21] 读到 B</text>
+  <text x="80.0" y="398.0" class="mono" fill="#155ECF" font-size="18" font-weight="400" text-anchor="start">LOAD B, [21]</text>
+  <rect x="420.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="440.0" y="376.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="464.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="484.0" y="376.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="508.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="528.0" y="376.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="552.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="572.0" y="376.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="610.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="630.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="654.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="674.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="698.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="718.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="742.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="762.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="786.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="806.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="830.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="850.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="874.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="894.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="918.0" y="349.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="938.0" y="376.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <text x="1040.0" y="362.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">低 8 位 = 地址 21，</text>
+  <text x="1040.0" y="394.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">去 [21] 取数送进 B</text>
+  <rect x="54.0" y="428.0" width="1564.0" height="96.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="80.0" y="470.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">把两数的和存到 R</text>
+  <text x="80.0" y="504.0" class="mono" fill="#155ECF" font-size="18" font-weight="400" text-anchor="start">ADD R, A, B</text>
+  <rect x="420.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="440.0" y="482.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="464.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="484.0" y="482.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="508.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="528.0" y="482.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="552.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="572.0" y="482.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="610.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="630.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="654.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="674.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="698.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="718.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="742.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="762.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="786.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="806.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="830.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="850.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="874.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="894.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="918.0" y="455.0" width="40.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#E46420" stroke-width="2.0"/>
+  <text x="938.0" y="482.3" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <text x="1040.0" y="468.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">低 8 位空着，统一填 0；</text>
+  <text x="1040.0" y="500.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">A、B、R 由 0011 事先约定</text>
+  <rect x="54.0" y="534.0" width="1564.0" height="96.0" rx="12" fill="#FCFDFF" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="80.0" y="576.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">把 R 写到地址 22</text>
+  <text x="80.0" y="610.0" class="mono" fill="#155ECF" font-size="18" font-weight="400" text-anchor="start">STORE [22], R</text>
+  <rect x="420.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="440.0" y="588.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="464.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="484.0" y="588.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="508.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="528.0" y="588.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="552.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="572.0" y="588.3" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="610.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="630.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="654.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="674.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="698.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="718.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="742.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="762.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="786.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="806.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <rect x="830.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="850.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="874.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="894.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <rect x="918.0" y="561.0" width="40.0" height="42.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="938.0" y="588.3" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <text x="1040.0" y="574.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">低 8 位 = 地址 22，</text>
+  <text x="1040.0" y="606.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">R 已由 0100 约定</text>
+  <rect x="54.0" y="662.0" width="760.0" height="128.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="76.0" y="700.0" class="cn" fill="#E46420" font-size="20" font-weight="700" text-anchor="start">隐含操作数</text>
+  <text x="76.0" y="738.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">0011 已经定死用 A 和 B 相加、写到 R；三个寄存器</text>
+  <text x="76.0" y="768.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">都不必写进指令，低 8 位空着统一填 0。</text>
+  <rect x="834.0" y="662.0" width="784.0" height="128.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="856.0" y="700.0" class="cn" fill="#1568E0" font-size="20" font-weight="700" text-anchor="start">指令集（instruction set）</text>
+  <text x="856.0" y="738.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">一台机器能执行的全部指令和相应规则。这里只有 4 条，</text>
+  <text x="856.0" y="768.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">操作码还留着空位给以后扩展。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">高 4 位的操作码既选动作，也能把操作数事先约定好；低 8 位按这个动作解释，可以写地址，也可以空着填 0。</tspan></text>
+</svg>

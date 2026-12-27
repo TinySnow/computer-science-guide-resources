@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">同一串比特，送去不同的地方就读成不同的东西</title>
+  <desc id="desc">0001 00010100 只是 12 个 0 和 1。把高 4 位交给识别操作码的电路，它就是指令 LOAD A,[20]，会去地址 20 取数；只把低 8 位送到 B 时，它只是普通数 20，不会顺便去地址 20 取 3。类比字符编码：0100 0001 当数是 65，当字符是 A。把四条指令依次放进地址 0、1、2、3 后，下一条要由程序计数器指出。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">同一串比特，送去不同的地方就读成不同的东西</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">0001 00010100 本身只是 12 个 0 和 1；谁来解释它，决定它是命令还是数。</text>
+  <rect x="54.0" y="154.0" width="610.0" height="540.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="194.0" class="cn" fill="#0B2855" font-size="22" font-weight="700" text-anchor="start">同一串 12 位比特</text>
+  <rect x="86.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="105.0" y="272.6" class="mono" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="128.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="147.0" y="272.6" class="mono" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="170.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="189.0" y="272.6" class="mono" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="212.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#EFF7FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="231.0" y="272.6" class="mono" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">1</text>
+  <rect x="268.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="287.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="310.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="329.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="352.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="371.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="394.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="413.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">1</text>
+  <rect x="436.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="455.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="478.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="497.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">1</text>
+  <rect x="520.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="539.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <rect x="562.0" y="243.0" width="38.0" height="46.0" rx="7" fill="#F0FAF3" stroke="#259A5E" stroke-width="2.0"/>
+  <text x="581.0" y="272.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">0</text>
+  <text x="86.0" y="318.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">高 4 位 0001</text>
+  <text x="600.0" y="318.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="end">低 8 位 00010100 = 20</text>
+  <rect x="80.0" y="352.0" width="558.0" height="128.0" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="102.0" y="388.0" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="start">解释方式由去向决定</text>
+  <text x="102.0" y="422.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">指令和数据在存储器里都是比特，</text>
+  <text x="102.0" y="454.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">外观没有任何区别。</text>
+  <rect x="80.0" y="504.0" width="558.0" height="160.0" rx="14" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="102.0" y="540.0" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="start">把四行依次放进地址 0、1、2、3</text>
+  <text x="102.0" y="576.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">地址 0：0001 00010100；地址 1：0010 00010101</text>
+  <text x="102.0" y="606.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">地址 2：0011 00000000；地址 3：0100 00010110</text>
+  <text x="102.0" y="640.0" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="start">读完第 0 格，谁去拨第 1 格？</text>
+  <rect x="700.0" y="154.0" width="918.0" height="182.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <path d="M664 245H700" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="728.0" y="190.0" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="start">路径一：当指令执行</text>
+  <text x="728.0" y="222.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">高 4 位 0001 送进识别操作码的电路</text>
+  <rect x="728.0" y="246.0" width="110.0" height="50.0" rx="10" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="783.0" y="278.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">0001</text>
+  <path d="M838 271H880" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="888.0" y="246.0" width="232.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.6"/>
+  <text x="1004.0" y="278.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">操作码识别电路</text>
+  <path d="M1120 271H1160" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="1168.0" y="246.0" width="426.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="1381.0" y="278.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">LOAD A, [20]：去 [20] 取数送 A</text>
+  <text x="728.0" y="320.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">低 8 位 20 被当作地址，才会去读存储器。</text>
+  <rect x="700.0" y="352.0" width="918.0" height="182.0" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <path d="M664 443H700" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <text x="728.0" y="388.0" class="cn" fill="#087F3F" font-size="21" font-weight="700" text-anchor="start">路径二：当普通数据读到 B</text>
+  <text x="728.0" y="420.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">只把低 8 位 00010100 送到 B，高 4 位不送译码</text>
+  <rect x="728.0" y="444.0" width="170.0" height="50.0" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="813.0" y="475.6" class="mono" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">00010100</text>
+  <path d="M898 469H940" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="948.0" y="444.0" width="190.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1043.0" y="476.0" class="mono" fill="#087F3F" font-size="20" font-weight="700" text-anchor="middle">B = 20</text>
+  <path d="M1138 469H1180" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="1188.0" y="444.0" width="406.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1391.0" y="476.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">不会顺便去地址 20 取回 3</text>
+  <text x="728.0" y="518.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">没有高 4 位交给识别操作码的电路，就不会触发取数动作。</text>
+  <rect x="700.0" y="550.0" width="918.0" height="144.0" rx="16" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="728.0" y="588.0" class="cn" fill="#744AD2" font-size="21" font-weight="700" text-anchor="start">回想字符编码：0100 0001 也是一串比特</text>
+  <rect x="728.0" y="610.0" width="310.0" height="56.0" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="883.0" y="646.0" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">当数读 → 65</text>
+  <rect x="1078.0" y="610.0" width="310.0" height="56.0" rx="10" fill="#FFFFFF" stroke="#744AD2" stroke-width="1.6"/>
+  <text x="1233.0" y="646.0" class="cn" fill="#744AD2" font-size="19" font-weight="700" text-anchor="middle">当字符读 → A</text>
+  <text x="1410.0" y="646.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">多一种读法</text>
+  <rect x="54.0" y="716.0" width="1564.0" height="74.0" rx="14" fill="#FEF7F0" stroke="#E46420" stroke-width="1.6"/>
+  <text x="80.0" y="762.0" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="start">四行指令排进地址 0~3 之后，机器得有人指出“下一条在哪”——下一章给这台机器装一根手指。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">高 4 位送进操作码识别电路就当指令执行；只拿低 8 位就当普通数 20，不会顺便读 [20]。</tspan></text>
+</svg>

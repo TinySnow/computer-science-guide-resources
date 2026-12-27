@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">同样写着 20，三种寻址方式拿到什么</title>
+  <desc id="desc">假设 [20]=3、[3]=9。指令里同样写着 20：立即寻址直接拿 20 得 20；直接寻址把 20 当地址读 [20] 得 3；间接寻址再把 3 当地址读 [3] 得 9。此外还可直接指定寄存器，或用寄存器里的起始地址加偏移量（20 加偏移 1 读 21）。换约定需电路认识新编码。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">同样写着 20，三种寻址方式拿到什么</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">假设 [20] = 3、[3] = 9；指令里给出的都是 20，约定不同，找到的操作数就不同。</text>
+  <rect x="54.0" y="152.0" width="1564.0" height="88.0" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="80.0" y="204.0" class="cn" fill="#087F3F" font-size="20" font-weight="700" text-anchor="start">存储器里已经放好：</text>
+  <rect x="330.0" y="172.0" width="300.0" height="48.0" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="480.0" y="203.0" class="cn" fill="#0B2855" font-size="19" font-weight="400" text-anchor="middle">[20] = 3（0000 0011）</text>
+  <rect x="660.0" y="172.0" width="300.0" height="48.0" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="810.0" y="203.0" class="cn" fill="#0B2855" font-size="19" font-weight="400" text-anchor="middle">[3] = 9（0000 1001）</text>
+  <text x="1000.0" y="204.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">下面三条路径都从指令里的 20 出发</text>
+  <rect x="54.0" y="260.0" width="1564.0" height="122.0" rx="16" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <rect x="80.0" y="290.0" width="190.0" height="60.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="175.0" y="331.0" class="cn" fill="#1568E0" font-size="21" font-weight="700" text-anchor="middle">立即寻址</text>
+  <text x="80.0" y="372.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">操作数就在指令里</text>
+  <rect x="306.0" y="296.0" width="146.0" height="50.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="379.0" y="330.1" class="mono" fill="#155ECF" font-size="26" font-weight="700" text-anchor="middle">20</text>
+  <text x="379.0" y="366.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="middle">指令里给出的数</text>
+  <path d="M452 321H500" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="508.0" y="294.0" width="664.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="840.0" y="328.0" class="cn" fill="#0B2855" font-size="19" font-weight="700" text-anchor="middle">直接把 20 当作操作数，不再读存储器</text>
+  <path d="M1172 321H1220" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="1228.0" y="294.0" width="340.0" height="54.0" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1398.0" y="328.7" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">操作数 = 20</text>
+  <rect x="54.0" y="396.0" width="1564.0" height="122.0" rx="16" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <rect x="80.0" y="426.0" width="190.0" height="60.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="175.0" y="467.0" class="cn" fill="#1568E0" font-size="21" font-weight="700" text-anchor="middle">直接寻址</text>
+  <text x="80.0" y="508.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">读一次存储器</text>
+  <rect x="306.0" y="432.0" width="146.0" height="50.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="379.0" y="466.1" class="mono" fill="#155ECF" font-size="26" font-weight="700" text-anchor="middle">20</text>
+  <text x="379.0" y="502.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="middle">指令里给出的数</text>
+  <path d="M452 457H500" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="508.0" y="430.0" width="270.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="643.0" y="464.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">把 20 当地址，读 [20]</text>
+  <path d="M778 457H830" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="838.0" y="430.0" width="334.0" height="54.0" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1005.0" y="464.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">读出 [20] = 3</text>
+  <path d="M1172 457H1220" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="1228.0" y="430.0" width="340.0" height="54.0" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1398.0" y="464.7" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">操作数 = 3</text>
+  <rect x="54.0" y="532.0" width="1564.0" height="122.0" rx="16" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <rect x="80.0" y="562.0" width="190.0" height="60.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="175.0" y="603.0" class="cn" fill="#1568E0" font-size="21" font-weight="700" text-anchor="middle">间接寻址</text>
+  <text x="80.0" y="644.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="start">读两次存储器</text>
+  <rect x="306.0" y="568.0" width="146.0" height="50.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="379.0" y="602.1" class="mono" fill="#155ECF" font-size="26" font-weight="700" text-anchor="middle">20</text>
+  <text x="379.0" y="638.0" class="cn" fill="#65748D" font-size="18" font-weight="400" text-anchor="middle">指令里给出的数</text>
+  <path d="M452 593H500" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="508.0" y="566.0" width="270.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="643.0" y="600.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">把 20 当地址，读 [20]</text>
+  <path d="M778 593H830" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="838.0" y="566.0" width="334.0" height="54.0" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1005.0" y="600.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">3 再当地址，读 [3] = 9</text>
+  <path d="M1172 593H1220" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="1228.0" y="566.0" width="340.0" height="54.0" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1398.0" y="600.7" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="middle">操作数 = 9</text>
+  <rect x="54.0" y="698.0" width="1564.0" height="92.0" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="80.0" y="730.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">还可以直接指定寄存器（寄存器寻址），或用寄存器里的起始地址加偏移量：从 20 开始偏移 1 就读 21。</text>
+  <text x="80.0" y="766.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">上表两条取数指令都只支持直接寻址，想换约定还得让电路认得新编码。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">寻址方式决定怎样从指令给出的信息找到操作数；同样写着 20，立即、直接、间接分别得到 20、3、9。</tspan></text>
+</svg>
