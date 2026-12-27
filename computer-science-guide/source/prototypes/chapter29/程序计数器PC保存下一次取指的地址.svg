@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">PC 保存下一次取指的地址</title>
+  <desc id="desc">8 位程序计数器 PC 专记下次取指的地址。取指时 PC 指向地址 0，读回 LOAD A,[20] 后 PC 加 1 变成 1；执行时另访地址 20 读出 3 送进 A，PC 保持 1 不动。地址 0~4 的五条指令依次执行，其中 1111 00000000 表示 HALT 停机。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">PC 保存下一次取指的地址</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">8 位程序计数器（PC，Program Counter）专记下次取指的地址；取完加 1，执行时另访数据地址不动它。</text>
+  <rect x="54.0" y="152.0" width="1066.0" height="310.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="190.0" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="start">一个地址口，轮流接两处地址</text>
+  <rect x="80.0" y="216.0" width="240.0" height="84.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="100.0" y="248.0" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="start">取指：看 PC</text>
+  <text x="100.0" y="282.0" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="start">PC = 0</text>
+  <path d="M320 258H356V276H396" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="80.0" y="340.0" width="240.0" height="84.0" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="100.0" y="372.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">执行：看指令低 8 位</text>
+  <text x="100.0" y="406.0" class="mono" fill="#087F3F" font-size="24" font-weight="700" text-anchor="start">地址 = 20</text>
+  <path d="M320 382H356V358H396" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="396.0" y="258.0" width="164.0" height="118.0" rx="14" fill="#FFFFFF" stroke="#0B2855" stroke-width="1.8"/>
+  <text x="478.0" y="302.0" class="cn" fill="#0B2855" font-size="19" font-weight="700" text-anchor="middle">同一个</text>
+  <text x="478.0" y="334.0" class="cn" fill="#0B2855" font-size="19" font-weight="700" text-anchor="middle">存储器地址口</text>
+  <text x="478.0" y="362.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">轮流送地址</text>
+  <path d="M560 317H600" fill="none" stroke="#0B2855" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <rect x="600.0" y="204.0" width="270.0" height="240.0" rx="14" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="624.0" y="238.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">存储器（每格 12 位）</text>
+  <rect x="618.0" y="254.0" width="234.0" height="70.0" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="632.0" y="280.0" class="mono" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">地址 0：0001 00010100</text>
+  <text x="632.0" y="308.0" class="mono" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">LOAD A, [20]</text>
+  <rect x="618.0" y="340.0" width="234.0" height="76.0" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="632.0" y="368.0" class="mono" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">地址 20：0000 00000011</text>
+  <text x="632.0" y="396.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">数值 3 → 送进 A</text>
+  <path d="M870 289H902V258H924" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M870 378H902V382H924" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="924.0" y="216.0" width="172.0" height="84.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1010.0" y="248.0" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">取回指令</text>
+  <text x="1010.0" y="282.0" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">PC 加 1 → 1</text>
+  <rect x="924.0" y="340.0" width="172.0" height="84.0" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1010.0" y="372.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="middle">读出 3 → A</text>
+  <text x="1010.0" y="406.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">PC 保持 1</text>
+  <rect x="1146.0" y="152.0" width="472.0" height="148.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1168.0" y="190.0" class="cn" fill="#1568E0" font-size="21" font-weight="700" text-anchor="start">程序计数器 PC</text>
+  <text x="1168.0" y="228.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">8 位寄存器，保存下一次取指的地址</text>
+  <text x="1168.0" y="258.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">开机先拨成 0，取完一条就加 1</text>
+  <rect x="1146.0" y="314.0" width="472.0" height="148.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1168.0" y="352.0" class="cn" fill="#E46420" font-size="21" font-weight="700" text-anchor="start">为什么加 HALT</text>
+  <text x="1168.0" y="390.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">约定 1111 00000000 表示停机</text>
+  <text x="1168.0" y="420.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">否则算完还会把后面的数当指令读</text>
+  <rect x="54.0" y="484.0" width="1564.0" height="306.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="522.0" class="cn" fill="#0B2855" font-size="22" font-weight="700" text-anchor="start">取指、取完加 1、执行时另访地址</text>
+  <rect x="80.0" y="538.0" width="1512.0" height="44.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="104.0" y="567.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">取指用的地址</text>
+  <text x="300.0" y="567.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">取回来的指令（简记 / 12 位编码）</text>
+  <text x="820.0" y="567.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">取完后的 PC</text>
+  <text x="1100.0" y="567.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">执行时另访问的地址</text>
+  <rect x="80.0" y="584.0" width="1512.0" height="36.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.0"/>
+  <text x="104.0" y="610.0" class="mono" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">0</text>
+  <text x="300.0" y="610.0" class="mono" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">LOAD A, [20]</text>
+  <text x="560.0" y="610.0" class="mono" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">0001 00010100</text>
+  <text x="820.0" y="610.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="start">1</text>
+  <text x="1100.0" y="610.0" class="cn" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">读 20</text>
+  <rect x="80.0" y="623.0" width="1512.0" height="36.0" rx="6" fill="#FCFDFF" stroke="#D9E2F0" stroke-width="1.0"/>
+  <text x="104.0" y="649.0" class="mono" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">1</text>
+  <text x="300.0" y="649.0" class="mono" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">LOAD B, [21]</text>
+  <text x="560.0" y="649.0" class="mono" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">0010 00010101</text>
+  <text x="820.0" y="649.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="start">2</text>
+  <text x="1100.0" y="649.0" class="cn" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">读 21</text>
+  <rect x="80.0" y="662.0" width="1512.0" height="36.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.0"/>
+  <text x="104.0" y="688.0" class="mono" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">2</text>
+  <text x="300.0" y="688.0" class="mono" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">ADD R, A, B</text>
+  <text x="560.0" y="688.0" class="mono" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">0011 00000000</text>
+  <text x="820.0" y="688.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="start">3</text>
+  <text x="1100.0" y="688.0" class="cn" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">无</text>
+  <rect x="80.0" y="701.0" width="1512.0" height="36.0" rx="6" fill="#FCFDFF" stroke="#D9E2F0" stroke-width="1.0"/>
+  <text x="104.0" y="727.0" class="mono" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">3</text>
+  <text x="300.0" y="727.0" class="mono" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">STORE [22], R</text>
+  <text x="560.0" y="727.0" class="mono" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">0100 00010110</text>
+  <text x="820.0" y="727.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="start">4</text>
+  <text x="1100.0" y="727.0" class="cn" fill="#0B2855" font-size="19" font-weight="400" text-anchor="start">写 22</text>
+  <rect x="80.0" y="740.0" width="1512.0" height="36.0" rx="6" fill="#FEF7F0" stroke="#D9E2F0" stroke-width="1.0"/>
+  <text x="104.0" y="766.0" class="mono" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">4</text>
+  <text x="300.0" y="766.0" class="mono" fill="#C84500" font-size="19" font-weight="700" text-anchor="start">HALT</text>
+  <text x="560.0" y="766.0" class="mono" fill="#C84500" font-size="17" font-weight="400" text-anchor="start">1111 00000000</text>
+  <text x="820.0" y="766.0" class="mono" fill="#155ECF" font-size="20" font-weight="700" text-anchor="start">5</text>
+  <text x="1100.0" y="766.0" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="start">停止取指</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">取指看 PC，取完 PC 加 1；执行时另访数据地址，PC 不动；HALT 让机器不再取指。</tspan></text>
+</svg>

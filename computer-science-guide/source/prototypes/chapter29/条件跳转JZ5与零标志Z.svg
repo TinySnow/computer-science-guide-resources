@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">条件跳转：拿零标志 Z 决定要不要改写 PC</title>
+  <desc id="desc">地址 2 的 ADD 算完时把 ALU 的零标志 Z 存进触发器，在下次加法前一直保留。把地址 3 换成 JZ 5（0110 00000101）、地址 4 放 JMP 0、地址 5 放 HALT。先用 3+5 走一遍：加法得 8，Z=0；取完 JZ 5 后 PC 加到 4；执行时看到 Z=0 就不改写 PC，PC 保持 4，接着从地址 4 取回 JMP 0。只有 Z=1 时才把低 8 位的 5 写进 PC。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">条件跳转：拿零标志 Z 决定要不要改写 PC</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">ADD 算完时把零标志 Z 存进触发器；JZ 5 执行时检查 Z，只有 Z = 1 才把低 8 位写进 PC。</text>
+  <rect x="54.0" y="152.0" width="1564.0" height="154.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="184.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">把地址 3 换成 JZ 5、地址 5 放 HALT 的程序</text>
+  <rect x="80.0" y="198.0" width="232.0" height="90.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="196.0" y="222.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 0</text>
+  <text x="196.0" y="252.0" class="mono" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">LOAD A,[20]</text>
+  <text x="196.0" y="278.0" class="mono" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">0001 00010100</text>
+  <rect x="332.0" y="198.0" width="232.0" height="90.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="448.0" y="222.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 1</text>
+  <text x="448.0" y="252.0" class="mono" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">LOAD B,[21]</text>
+  <text x="448.0" y="278.0" class="mono" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">0010 00010101</text>
+  <rect x="584.0" y="198.0" width="232.0" height="90.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="700.0" y="222.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 2</text>
+  <text x="700.0" y="252.0" class="mono" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">ADD R,A,B</text>
+  <text x="700.0" y="278.0" class="mono" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">0011 00000000</text>
+  <rect x="836.0" y="198.0" width="232.0" height="90.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="952.0" y="222.0" class="cn" fill="#C84500" font-size="16" font-weight="400" text-anchor="middle">地址 3</text>
+  <text x="952.0" y="252.0" class="mono" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">JZ 5</text>
+  <text x="952.0" y="278.0" class="mono" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">0110 00000101</text>
+  <rect x="1088.0" y="198.0" width="232.0" height="90.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1204.0" y="222.0" class="cn" fill="#155ECF" font-size="16" font-weight="400" text-anchor="middle">地址 4</text>
+  <text x="1204.0" y="252.0" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">JMP 0</text>
+  <text x="1204.0" y="278.0" class="mono" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">0101 00000000</text>
+  <rect x="1340.0" y="198.0" width="232.0" height="90.0" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1456.0" y="222.0" class="cn" fill="#087F3F" font-size="16" font-weight="400" text-anchor="middle">地址 5</text>
+  <text x="1456.0" y="252.0" class="mono" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">HALT</text>
+  <text x="1456.0" y="278.0" class="mono" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">1111 00000000</text>
+  <rect x="54.0" y="328.0" width="1066.0" height="462.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="368.0" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="start">先用原来的 3 + 5 走一遍：Z = 0</text>
+  <rect x="80.0" y="390.0" width="1014.0" height="96.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="102.0" y="424.0" class="cn" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">① 地址 2：ADD R, A, B 算出 8</text>
+  <text x="102.0" y="460.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">同时用触发器把 ALU 的零标志 Z 存下来；下一次加法前一直留着</text>
+  <rect x="820.0" y="410.0" width="250.0" height="56.0" rx="12" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="945.0" y="445.0" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">Z 触发器 = 0</text>
+  <rect x="80.0" y="502.0" width="1014.0" height="86.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="102.0" y="536.0" class="cn" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">② 地址 3 取指：取回 JZ 5（0110 00000101）</text>
+  <text x="102.0" y="570.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">取指照常把 PC 加 1</text>
+  <rect x="820.0" y="516.0" width="250.0" height="56.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="945.0" y="552.4" class="mono" fill="#155ECF" font-size="24" font-weight="700" text-anchor="middle">PC = 4</text>
+  <rect x="80.0" y="604.0" width="1014.0" height="96.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="102.0" y="638.0" class="cn" fill="#C84500" font-size="19" font-weight="700" text-anchor="start">③ 执行时检查 Z：Z = 0，条件不成立</text>
+  <text x="102.0" y="674.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">不改写 PC，让取指时留下的顺序地址接着生效</text>
+  <rect x="820.0" y="624.0" width="250.0" height="56.0" rx="12" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8"/>
+  <text x="945.0" y="659.0" class="cn" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">PC 保持 4</text>
+  <rect x="80.0" y="716.0" width="1014.0" height="52.0" rx="10" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="102.0" y="749.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">接下来从地址 4 取回 JMP 0，又回到开头</text>
+  <rect x="1146.0" y="328.0" width="472.0" height="214.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1168.0" y="366.0" class="cn" fill="#1568E0" font-size="21" font-weight="700" text-anchor="start">零标志 Z 从哪来</text>
+  <text x="1168.0" y="404.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">地址 2 加法算完，除了把和存进 R，</text>
+  <text x="1168.0" y="434.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">还用一只触发器把当时的 Z 存下来。</text>
+  <text x="1168.0" y="464.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">和为 0 存 1，和为 8 存 0。</text>
+  <rect x="1146.0" y="562.0" width="472.0" height="228.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1168.0" y="600.0" class="cn" fill="#E46420" font-size="21" font-weight="700" text-anchor="start">什么时候改写 PC</text>
+  <text x="1168.0" y="638.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">JZ 在执行时才检查 Z：</text>
+  <text x="1168.0" y="668.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">Z = 1 才把低 8 位的 5 写进 PC，</text>
+  <text x="1168.0" y="698.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">下次取指到地址 5（HALT）；</text>
+  <text x="1168.0" y="728.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">Z = 0 则保持顺序地址。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">条件跳转在执行时才检查标志：条件不成立，就沿着取指时留下的顺序地址继续；成立才把目标地址写进 PC。</tspan></text>
+</svg>

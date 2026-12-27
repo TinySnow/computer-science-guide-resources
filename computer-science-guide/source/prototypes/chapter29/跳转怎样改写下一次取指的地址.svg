@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">跳转：执行时改写 PC，把下次取指拉回开头</title>
+  <desc id="desc">把地址 4 的 HALT 换成 JMP 0（0101 00000000）。取指阶段按 PC=4 读回 JMP 0，PC 照常加 1 变成 5；执行阶段把指令低 8 位的目标地址 0 写进 PC，覆盖 5；再次取指按执行之后留下的 PC=0 读回 LOAD A,[20]，于是每轮从地址 0 走到 4 又回到 0。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">跳转：执行时改写 PC，把下次取指拉回开头</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">把地址 4 换成 JMP 0：取指照常让 PC 加 1，执行时把低 8 位写进 PC；下次取指用的是执行之后留下的 PC。</text>
+  <rect x="54.0" y="152.0" width="492.0" height="360.0" rx="18" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <circle cx="100.0" cy="194.0" r="17" fill="#1568E0"/>
+  <text x="100.0" y="201.0" class="cn" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">1</text>
+  <text x="132.0" y="201.0" class="cn" fill="#155ECF" font-size="22" font-weight="700" text-anchor="start">取指（从地址 4）</text>
+  <text x="80.0" y="246.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">按 PC 指向的格子读指令</text>
+  <rect x="80.0" y="266.0" width="180.0" height="58.0" rx="12" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="170.0" y="304.8" class="mono" fill="#155ECF" font-size="28" font-weight="700" text-anchor="middle">PC = 4</text>
+  <path d="M260 295H296" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="302.0" y="266.0" width="222.0" height="58.0" rx="10" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="413.0" y="290.0" class="mono" fill="#0B2855" font-size="17" font-weight="700" text-anchor="middle">0101 00000000</text>
+  <text x="413.0" y="314.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">取回 JMP 0</text>
+  <path d="M170 324V366" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="80.0" y="370.0" width="444.0" height="58.0" rx="10" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="302.0" y="406.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">小加法器 +1 → PC = 5（取指留下的顺序地址）</text>
+  <text x="80.0" y="474.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">和顺序执行完全一样，这一步先留下 5</text>
+  <path d="M546 332H590" fill="none" stroke="#E46420" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="590.0" y="152.0" width="492.0" height="360.0" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <circle cx="636.0" cy="194.0" r="17" fill="#E46420"/>
+  <text x="636.0" y="201.0" class="cn" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">2</text>
+  <text x="668.0" y="201.0" class="cn" fill="#C84500" font-size="22" font-weight="700" text-anchor="start">执行 JMP 0（覆盖 PC）</text>
+  <text x="616.0" y="246.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">取指令低 8 位作为目标地址</text>
+  <rect x="616.0" y="266.0" width="196.0" height="58.0" rx="12" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8"/>
+  <text x="714.0" y="302.4" class="mono" fill="#C84500" font-size="21" font-weight="700" text-anchor="middle">00000000 = 0</text>
+  <path d="M812 295H848" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="854.0" y="266.0" width="206.0" height="58.0" rx="10" fill="#FFFFFF" stroke="#E46420" stroke-width="1.6"/>
+  <text x="957.0" y="290.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">写进 PC</text>
+  <text x="957.0" y="314.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="middle">原来的 5 被覆盖</text>
+  <path d="M957 324V366" fill="none" stroke="#E46420" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="780.0" y="370.0" width="260.0" height="58.0" rx="12" fill="#FEF2E5" stroke="#E46420" stroke-width="1.8"/>
+  <text x="910.0" y="409.5" class="mono" fill="#C84500" font-size="30" font-weight="700" text-anchor="middle">PC = 0</text>
+  <text x="616.0" y="474.0" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="start">关键：下一次取指不看 5，而看这里的 0</text>
+  <path d="M1082 332H1126" fill="none" stroke="#087F3F" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="1126.0" y="152.0" width="492.0" height="360.0" rx="18" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <circle cx="1172.0" cy="194.0" r="17" fill="#087F3F"/>
+  <text x="1172.0" y="201.0" class="cn" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">3</text>
+  <text x="1204.0" y="201.0" class="cn" fill="#087F3F" font-size="22" font-weight="700" text-anchor="start">再次取指（按 PC = 0）</text>
+  <text x="1152.0" y="246.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">机器从地址 0 读回第一条指令</text>
+  <rect x="1152.0" y="266.0" width="180.0" height="58.0" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1242.0" y="304.8" class="mono" fill="#087F3F" font-size="28" font-weight="700" text-anchor="middle">PC = 0</text>
+  <path d="M1332 295H1368" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="1374.0" y="266.0" width="222.0" height="58.0" rx="10" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1485.0" y="290.0" class="mono" fill="#087F3F" font-size="17" font-weight="700" text-anchor="middle">LOAD A, [20]</text>
+  <text x="1485.0" y="314.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="middle">取完 PC = 1</text>
+  <text x="1152.0" y="372.0" class="cn" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">接着顺序走完 0 → 1 → 2 → 3 → 4</text>
+  <text x="1152.0" y="410.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">到地址 4 又遇到同一条 JMP 0</text>
+  <rect x="1152.0" y="436.0" width="444.0" height="52.0" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1374.0" y="469.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="middle">只要加数还是 3 和 5，每轮都算出 8</text>
+  <rect x="54.0" y="534.0" width="1066.0" height="256.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="572.0" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="start">循环怎样形成：地址 4 把 PC 反复送回 0</text>
+  <rect x="80.0" y="596.0" width="180.0" height="76.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="170.0" y="622.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 0</text>
+  <text x="170.0" y="652.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">LOAD A,[20]</text>
+  <rect x="282.0" y="596.0" width="180.0" height="76.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="372.0" y="622.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 1</text>
+  <text x="372.0" y="652.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">LOAD B,[21]</text>
+  <rect x="484.0" y="596.0" width="180.0" height="76.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="574.0" y="622.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 2</text>
+  <text x="574.0" y="652.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">ADD R,A,B</text>
+  <rect x="686.0" y="596.0" width="180.0" height="76.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="776.0" y="622.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">地址 3</text>
+  <text x="776.0" y="652.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">STORE [22],R</text>
+  <rect x="888.0" y="596.0" width="180.0" height="76.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="978.0" y="622.0" class="cn" fill="#C84500" font-size="16" font-weight="400" text-anchor="middle">地址 4</text>
+  <text x="978.0" y="652.0" class="mono" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">JMP 0</text>
+  <path d="M978 672V718H170V672" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="574.0" y="756.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">JMP 0 把 PC 写回 0 → 又从地址 0 开始</text>
+  <rect x="1146.0" y="534.0" width="472.0" height="256.0" rx="16" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="1170.0" y="574.0" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="start">顺序执行 vs 跳转</text>
+  <text x="1170.0" y="616.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">顺序：取指时 PC 加 1，</text>
+  <text x="1170.0" y="648.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">下一步自然是相邻格子。</text>
+  <text x="1170.0" y="692.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">跳转：执行时用目标地址</text>
+  <text x="1170.0" y="724.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">覆盖 PC，改变下次取指处。</text>
+  <text x="1170.0" y="764.0" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="start">循环 = 反复把 PC 写回开头</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">取指让 PC 顺序加 1，执行 JMP 把目标地址写进 PC；下次取指用执行之后留下的 PC，于是程序绕回开头。</tspan></text>
+</svg>
