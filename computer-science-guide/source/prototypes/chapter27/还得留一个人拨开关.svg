@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">四步能交给状态机，可换题目还得改线</title>
+  <desc id="desc">第 27 章的四拍顺序可以像乘法器、除法器一样交给状态机，把地址 20、21、22 接成固定值；但明天要算 [36]+[37] 并写回 36，就得改线。把表里的每一行也写成一个数放进存储器，换题目时只改存储器里的几个数，线就不用再动。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">四步能交给状态机，可换题目还得改线</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">把 20、21、22 接成固定值只能算这一道题；把表里的每一行也写成一个数，换题就不必动线了。</text>
+  <rect x="54.0" y="150.0" width="730.0" height="640.0" rx="20" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="80.0" y="190.0" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="start">① 固定接线：只适合 [20] + [21] 这一题</text>
+  <rect x="80.0" y="216.0" width="168.0" height="50.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="164.0" y="248.0" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">状态机</text>
+  <rect x="80.0" y="288.0" width="678.0" height="64.0" rx="12" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="100.0" y="328.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">第 1 拍</text>
+  <text x="220.0" y="328.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">地址 20，只开 WE_A</text>
+  <text x="738.0" y="328.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="end">A ← [20] = 3</text>
+  <rect x="80.0" y="370.0" width="678.0" height="64.0" rx="12" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="100.0" y="410.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">第 2 拍</text>
+  <text x="220.0" y="410.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">地址 21，只开 WE_B</text>
+  <text x="738.0" y="410.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="end">B ← [21] = 5</text>
+  <rect x="80.0" y="452.0" width="678.0" height="64.0" rx="12" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="100.0" y="492.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">第 3 拍</text>
+  <text x="220.0" y="492.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">ALU 选 00，只开 WE_R</text>
+  <text x="738.0" y="492.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="end">R ← 8</text>
+  <rect x="80.0" y="534.0" width="678.0" height="64.0" rx="12" fill="#F5F8FE" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="100.0" y="574.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">第 4 拍</text>
+  <text x="220.0" y="574.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">地址 22，只开 W</text>
+  <text x="738.0" y="574.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="end">[22] ← 8</text>
+  <rect x="80.0" y="626.0" width="678.0" height="138.0" rx="14" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="102.0" y="662.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">明天要算 [36] + [37]，写回 36……</text>
+  <text x="102.0" y="698.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">20、21、22 是接死在电路里的，</text>
+  <text x="102.0" y="732.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">每换一道题都得重新改线。</text>
+  <rect x="808.0" y="150.0" width="810.0" height="640.0" rx="20" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="834.0" y="190.0" class="cn" fill="#087F3F" font-size="21" font-weight="700" text-anchor="start">② 把表里的每一行也写成一个数</text>
+  <text x="834.0" y="220.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">换题目时，改掉存储器里的几个数，线就不用再动了</text>
+  <rect x="834.0" y="262.0" width="272.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="854.0" y="301.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">第 1 行：读 [20] → A</text>
+  <path d="M1106 293H1178" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1184.0" y="262.0" width="398.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1204.0" y="301.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">写成第 1 个数</text>
+  <rect x="1450.0" y="274.0" width="112.0" height="38.0" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="1506.0" y="298.2" class="cn" fill="#087F3F" font-size="15" font-weight="700" text-anchor="middle">第 1 格</text>
+  <rect x="834.0" y="348.0" width="272.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="854.0" y="387.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">第 2 行：读 [21] → B</text>
+  <path d="M1106 379H1178" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1184.0" y="348.0" width="398.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1204.0" y="387.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">写成第 2 个数</text>
+  <rect x="1450.0" y="360.0" width="112.0" height="38.0" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="1506.0" y="384.2" class="cn" fill="#087F3F" font-size="15" font-weight="700" text-anchor="middle">第 2 格</text>
+  <rect x="834.0" y="434.0" width="272.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="854.0" y="473.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">第 3 行：相加 → R</text>
+  <path d="M1106 465H1178" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1184.0" y="434.0" width="398.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1204.0" y="473.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">写成第 3 个数</text>
+  <rect x="1450.0" y="446.0" width="112.0" height="38.0" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="1506.0" y="470.2" class="cn" fill="#087F3F" font-size="15" font-weight="700" text-anchor="middle">第 3 格</text>
+  <rect x="834.0" y="520.0" width="272.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="854.0" y="559.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">第 4 行：写 R → [22]</text>
+  <path d="M1106 551H1178" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1184.0" y="520.0" width="398.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1204.0" y="559.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">写成第 4 个数</text>
+  <rect x="1450.0" y="532.0" width="112.0" height="38.0" rx="10" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="1506.0" y="556.2" class="cn" fill="#087F3F" font-size="15" font-weight="700" text-anchor="middle">第 4 格</text>
+  <rect x="834.0" y="618.0" width="748.0" height="148.0" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="856.0" y="654.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">换题目时改什么？</text>
+  <text x="856.0" y="688.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">只改存储器里这几个数：把 20、21、22 换成新的地址，</text>
+  <text x="856.0" y="722.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">操作顺序的一行行数照旧，电路接线完全不动。</text>
+  <text x="856.0" y="752.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">这些数怎样表示每一步，下一章再定。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">固定的操作顺序可以交给状态机；常换的地址和动作另存成数放进存储器，换题目就不用改线。</tspan></text>
+</svg>

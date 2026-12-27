@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">一个读口分两路，为什么算不对？</title>
+  <desc id="desc">上一章把 3 存在地址 20、5 存在地址 21。存储器只有一个数据出口，把这一组线分成两路接加法器的两个入口：地址 20 时两路都是 3，得到 3+3=6；地址 21 时两路都是 5，得到 5+5=10。表格逐项列出拨到的地址、两格内容、出口与两个入口的值。结论：分线只能把同一个数送到两个地方，出口一换，两路一起换。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">一个读口分两路，为什么算不对？</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">存储器只有一个数据出口；把出口的线一分为二，加法器两个入口永远拿到同一个数。</text>
+  <rect x="54.0" y="150.0" width="1156.0" height="640.0" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <text x="80.0" y="188.0" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="start">上一章留下的两个数：[20] = 3，[21] = 5，现在来算 3 + 5</text>
+  <text x="80.0" y="214.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">先把存储器的同一根出口线分给加法器的左、右入口，看看会发生什么</text>
+  <rect x="78.0" y="230.0" width="1128.0" height="190.0" rx="16" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <circle cx="113.0" cy="261.0" r="15.0" fill="#1568E0"/>
+  <text x="113.0" y="266.4" class="mono" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  <text x="140.0" y="267.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">地址拨到 20</text>
+  <rect x="98.0" y="300.0" width="132.0" height="48.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="164.0" y="330.6" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">地址 20</text>
+  <path d="M230 324H262" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="268.0" y="254.0" width="236.0" height="142.0" rx="14" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="288.0" y="282.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">存储器</text>
+  <text x="288.0" y="312.0" class="mono" fill="#C84500" font-size="17" font-weight="700" text-anchor="start">[20] = 3</text>
+  <text x="288.0" y="338.0" class="mono" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">[21] = 5</text>
+  <rect x="378.0" y="360.0" width="108.0" height="28.0" rx="8" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.5"/>
+  <text x="432.0" y="378.9" class="cn" fill="#744AD2" font-size="14" font-weight="700" text-anchor="middle">出口 Q = 3</text>
+  <path d="M504 374H548" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M548 336V374" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="548.0" cy="374.0" r="5" fill="#744AD2"/>
+  <path d="M548 336H730" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M548 374H730" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <text x="566.0" y="326.0" class="cn" fill="#744AD2" font-size="15" font-weight="700" text-anchor="start">左入口 3</text>
+  <text x="566.0" y="404.0" class="cn" fill="#744AD2" font-size="15" font-weight="700" text-anchor="start">右入口 3</text>
+  <rect x="736.0" y="276.0" width="230.0" height="118.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="851.0" y="306.0" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="middle">加法器（选择 00）</text>
+  <text x="851.0" y="342.0" class="mono" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">3 + 3</text>
+  <text x="851.0" y="376.0" class="cn" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">两个入口拿到同一个数</text>
+  <path d="M966 335H1004" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1010.0" y="302.0" width="170.0" height="66.0" rx="14" fill="#FEF2E5" stroke="#E46420" stroke-width="2.2"/>
+  <text x="1095.0" y="344.1" class="cn" fill="#C84500" font-size="26" font-weight="700" text-anchor="middle">= 6</text>
+  <text x="98.0" y="398.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="start">两路都拿到 3</text>
+  <rect x="78.0" y="434.0" width="1128.0" height="190.0" rx="16" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <circle cx="113.0" cy="465.0" r="15.0" fill="#5295DF"/>
+  <text x="113.0" y="470.4" class="mono" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">2</text>
+  <text x="140.0" y="471.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">地址拨到 21</text>
+  <rect x="98.0" y="504.0" width="132.0" height="48.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="164.0" y="534.6" class="cn" fill="#155ECF" font-size="19" font-weight="700" text-anchor="middle">地址 21</text>
+  <path d="M230 528H262" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="268.0" y="458.0" width="236.0" height="142.0" rx="14" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="288.0" y="486.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">存储器</text>
+  <text x="288.0" y="516.0" class="mono" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">[20] = 3</text>
+  <text x="288.0" y="542.0" class="mono" fill="#C84500" font-size="17" font-weight="700" text-anchor="start">[21] = 5</text>
+  <rect x="378.0" y="564.0" width="108.0" height="28.0" rx="8" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.5"/>
+  <text x="432.0" y="582.9" class="cn" fill="#744AD2" font-size="14" font-weight="700" text-anchor="middle">出口 Q = 5</text>
+  <path d="M504 578H548" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M548 540V578" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="548.0" cy="578.0" r="5" fill="#744AD2"/>
+  <path d="M548 540H730" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M548 578H730" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <text x="566.0" y="530.0" class="cn" fill="#744AD2" font-size="15" font-weight="700" text-anchor="start">左入口 5</text>
+  <text x="566.0" y="608.0" class="cn" fill="#744AD2" font-size="15" font-weight="700" text-anchor="start">右入口 5</text>
+  <rect x="736.0" y="480.0" width="230.0" height="118.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="851.0" y="510.0" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="middle">加法器（选择 00）</text>
+  <text x="851.0" y="546.0" class="mono" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">5 + 5</text>
+  <text x="851.0" y="580.0" class="cn" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">两个入口拿到同一个数</text>
+  <path d="M966 539H1004" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1010.0" y="506.0" width="170.0" height="66.0" rx="14" fill="#FEF2E5" stroke="#E46420" stroke-width="2.2"/>
+  <text x="1095.0" y="548.1" class="cn" fill="#C84500" font-size="26" font-weight="700" text-anchor="middle">= 10</text>
+  <text x="98.0" y="602.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="start">两路都换成 5</text>
+  <rect x="78.0" y="640.0" width="1106.0" height="116.0" rx="12" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <path d="M78.0 676.0H1184.0" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="168.0" y="664.5" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">拨到的地址</text>
+  <text x="348.0" y="664.5" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">第 20 格</text>
+  <text x="528.0" y="664.5" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">第 21 格</text>
+  <text x="708.0" y="664.5" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">存储器出口</text>
+  <text x="894.5" y="664.5" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">加法器左入口</text>
+  <text x="1087.5" y="664.5" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="middle">加法器右入口</text>
+  <text x="168.0" y="703.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">20</text>
+  <text x="348.0" y="703.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">3</text>
+  <text x="528.0" y="703.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">5</text>
+  <text x="708.0" y="703.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">3</text>
+  <text x="894.5" y="703.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">3</text>
+  <text x="1087.5" y="703.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">3</text>
+  <line x1="79.0" y1="716.0" x2="1183.0" y2="716.0" stroke="#D9E2F0" stroke-width="1.2"/>
+  <text x="168.0" y="743.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">21</text>
+  <text x="348.0" y="743.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">3</text>
+  <text x="528.0" y="743.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">5</text>
+  <text x="708.0" y="743.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">5</text>
+  <text x="894.5" y="743.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">5</text>
+  <text x="1087.5" y="743.2" class="mono" fill="#0B2855" font-size="20" font-weight="400" text-anchor="middle">5</text>
+  <rect x="1232.0" y="150.0" width="386.0" height="198.0" rx="18" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1256.0" y="188.0" class="cn" fill="#1568E0" font-size="19" font-weight="700" text-anchor="start">存储器只有一个出口</text>
+  <text x="1256.0" y="226.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">地址译码器按地址选中一格，</text>
+  <text x="1256.0" y="258.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">8 位数据统一从 Q 口送出来。</text>
+  <text x="1256.0" y="290.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">一次只读得出一个数。</text>
+  <rect x="1232.0" y="368.0" width="386.0" height="236.0" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1256.0" y="406.0" class="cn" fill="#E46420" font-size="19" font-weight="700" text-anchor="start">分线只能复制，不能记忆</text>
+  <text x="1256.0" y="444.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">把一组线分成两路，只能把</text>
+  <text x="1256.0" y="476.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">同一个数送到两个地方。</text>
+  <text x="1256.0" y="508.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">出口一换，两路跟着一起换。</text>
+  <text x="1256.0" y="540.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">先读到的 3 根本留不住。</text>
+  <rect x="1232.0" y="624.0" width="386.0" height="166.0" rx="18" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="1256.0" y="662.0" class="cn" fill="#744AD2" font-size="19" font-weight="700" text-anchor="start">加法器需要两个不同的数</text>
+  <text x="1256.0" y="700.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">可这一根出口一次只给得出一个；</text>
+  <text x="1256.0" y="732.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">得先想办法把第一个数存下来。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">把一组线分成两路，只能把同一个数送到两个地方；存储器出口一换，两路跟着一起换，先读到的 3 留不住。</tspan></text>
+</svg>

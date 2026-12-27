@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">给加法器两个入口各加一只寄存器</title>
+  <desc id="desc">在 ALU 的左右入口各加一只 8 位寄存器 A、B。两只寄存器的入口仍接在存储器同一个读出口 Q 上，但各有各的写使能 WE_A、WE_B。先把两只寄存器清零，第一拍地址拨到 20：A、B 入口都有 3，只打开 WE_A，上升沿到来后 A 记下 3，B 里仍是 0。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">给加法器两个入口各加一只寄存器</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">A、B 的入口都接存储器同一个读出口，但写使能各管各的；第一拍只让 A 收下 3。</text>
+  <rect x="54.0" y="150.0" width="1150.0" height="640.0" rx="20" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.8"/>
+  <rect x="80.0" y="196.0" width="148.0" height="52.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="154.0" y="229.0" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">地址 20</text>
+  <path d="M228 222H258" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="264.0" y="174.0" width="240.0" height="168.0" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="284.0" y="204.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">存储器</text>
+  <text x="284.0" y="236.0" class="mono" fill="#C84500" font-size="15" font-weight="700" text-anchor="start">[20] = 0000 0011 (3)</text>
+  <text x="284.0" y="264.0" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">[21] = 0000 0101 (5)</text>
+  <rect x="284.0" y="290.0" width="200.0" height="36.0" rx="10" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="384.0" y="313.6" class="cn" fill="#744AD2" font-size="16" font-weight="700" text-anchor="middle">读出口 Q = 3</text>
+  <text x="80.0" y="290.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">起点：A、B 先清零</text>
+  <text x="80.0" y="320.0" class="mono" fill="#0B2855" font-size="19" font-weight="700" text-anchor="start">A = 0，B = 0</text>
+  <path d="M504 308H548" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M548 308V336" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M548 336V610" fill="none" stroke="#744AD2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="510.0" y="292.0" class="cn" fill="#744AD2" font-size="15" font-weight="700" text-anchor="start">同一根 Q</text>
+  <path d="M548 336H610" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M548 610H610" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <circle cx="548.0" cy="336.0" r="5" fill="#744AD2"/>
+  <rect x="616.0" y="280.0" width="326.0" height="112.0" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="634.0" y="310.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">寄存器 A</text>
+  <rect x="792.0" y="290.0" width="132.0" height="30.0" rx="10" fill="#FEF2E5" stroke="#E46420" stroke-width="2.0"/>
+  <text x="858.0" y="310.2" class="cn" fill="#C84500" font-size="15" font-weight="700" text-anchor="middle">WE_A = 1</text>
+  <rect x="640.0" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="653.8" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="671.5" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="685.2" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="703.0" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="716.8" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="734.5" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="748.2" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="770.0" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="783.8" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="801.5" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="815.2" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="833.0" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="846.8" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">1</text>
+  <rect x="864.5" y="335.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="878.2" y="355.2" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="middle">1</text>
+  <text x="924.0" y="382.0" class="cn" fill="#0B2855" font-size="16" font-weight="700" text-anchor="end">A = 3</text>
+  <text x="634.0" y="382.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">入口 D = 3</text>
+  <rect x="616.0" y="554.0" width="326.0" height="112.0" rx="16" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="634.0" y="584.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">寄存器 B</text>
+  <rect x="792.0" y="564.0" width="132.0" height="30.0" rx="10" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.5"/>
+  <text x="858.0" y="584.2" class="cn" fill="#65748D" font-size="15" font-weight="700" text-anchor="middle">WE_B = 0</text>
+  <rect x="640.0" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="653.8" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="671.5" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="685.2" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="703.0" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="716.8" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="734.5" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="748.2" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="770.0" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="783.8" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="801.5" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="815.2" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="833.0" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="846.8" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <rect x="864.5" y="609.0" width="27.5" height="30.0" rx="6" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="878.2" y="629.2" class="mono" fill="#65748D" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <text x="924.0" y="656.0" class="cn" fill="#0B2855" font-size="16" font-weight="700" text-anchor="end">B = 0</text>
+  <text x="634.0" y="656.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">入口 D = 3</text>
+  <text x="622.0" y="270.0" class="cn" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">上升沿后：出口 Q = 3</text>
+  <text x="622.0" y="544.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="start">上升沿后：出口 Q 仍是 0</text>
+  <path d="M942 336H976V412H1002" fill="none" stroke="#744AD2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M942 610H976V472H1002" fill="none" stroke="#744AD2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <rect x="1002.0" y="366.0" width="178.0" height="154.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1091.0" y="400.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="middle">加法器 ALU</text>
+  <text x="1091.0" y="432.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="middle">选择 00</text>
+  <text x="1091.0" y="468.0" class="mono" fill="#0B2855" font-size="24" font-weight="700" text-anchor="middle">A + B</text>
+  <text x="1091.0" y="500.0" class="cn" fill="#65748D" font-size="14" font-weight="400" text-anchor="middle">等两个数凑齐</text>
+  <path d="M80 728H1140" fill="none" stroke="#0B2855" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <path d="M100 728L112 708L124 728" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140.0" y="722.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">CLK 上升沿：只打开 WE_A，A 收下 3；WE_B 关着，B 保持 0</text>
+  <rect x="1226.0" y="150.0" width="392.0" height="196.0" rx="18" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1250.0" y="188.0" class="cn" fill="#1568E0" font-size="19" font-weight="700" text-anchor="start">入口共用同一根线</text>
+  <text x="1250.0" y="226.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">拨到地址 20 时，存储器出口</text>
+  <text x="1250.0" y="258.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">是 3；A、B 的入口 D 都看到 3。</text>
+  <text x="1250.0" y="290.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">分线本身并没有把数存住。</text>
+  <rect x="1226.0" y="366.0" width="392.0" height="210.0" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1250.0" y="404.0" class="cn" fill="#E46420" font-size="19" font-weight="700" text-anchor="start">写使能各管各的</text>
+  <text x="1250.0" y="442.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">WE_A = 1：打开 A 的写入门</text>
+  <text x="1250.0" y="474.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">WE_B = 0：关住 B 的写入门</text>
+  <text x="1250.0" y="506.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">上升沿一到，只有 A 记下 3，</text>
+  <text x="1250.0" y="538.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">B 里还是原来的 0。</text>
+  <rect x="1226.0" y="596.0" width="392.0" height="194.0" rx="18" fill="#F0FAF3" stroke="#087F3F" stroke-width="1.8"/>
+  <text x="1250.0" y="634.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">寄存器把数留住了</text>
+  <text x="1250.0" y="672.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">只有上升沿才更新出口 Q；</text>
+  <text x="1250.0" y="704.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">过了这一沿，A 的出口保持 3，</text>
+  <text x="1250.0" y="736.0" class="cn" fill="#0B2855" font-size="18" font-weight="400" text-anchor="start">不管入口后来变成什么。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">两只寄存器的入口接同一个读出出口，靠各自独立的写使能决定这一拍谁把数留下来：第一拍只让 A 收下 3。</tspan></text>
+</svg>
