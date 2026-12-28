@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">记住这一拍：一只触发器不够，两只才装得下停机</title>
+  <desc id="desc">刚取完和刚执行完 LOAD A,[20] 时，PC 都是 1、IR 都是同一条指令，但前者要选 IR 低 8 位去地址 20 读数，后者要选 PC 去地址 1 取下一条指令，所以必须记住上一步做了什么。只用一只触发器：Q 接选择端（0 选 PC、1 选 IR 低 8 位），Q 经非门接回 D，每来一个上升沿就翻转，在取指和执行之间交替。但执行完 HALT 后需要停在停机，一位只有 0、1 装不下取指/执行/停机三个编号，于是添上第二只触发器：两只并排成 2 位状态寄存器，有 00、01、10、11 四种组合。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">记住这一拍：一只触发器不够，两只才装得下停机</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">PC 和 IR 都没变，该选哪一路却取决于上一步做了什么；先给电路留一位记住当前步骤，再加一位装下停机。</text>
+  <rect x="54.0" y="152.0" width="1564.0" height="148.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="186.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">同样的 PC 和 IR，前后两次却要拨向不同的一边</text>
+  <rect x="80.0" y="200.0" width="740.0" height="92.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="102.0" y="228.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">刚取完这条指令</text>
+  <text x="250.0" y="228.0" class="mono" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">PC = 1，IR = LOAD A, [20]</text>
+  <text x="102.0" y="280.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">→ 选 IR 低 8 位，去地址 20 读数</text>
+  <rect x="864.0" y="200.0" width="730.0" height="92.0" rx="12" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.5"/>
+  <text x="886.0" y="228.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">刚执行完这条指令</text>
+  <text x="1050.0" y="228.0" class="mono" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">PC = 1，IR = LOAD A, [20]</text>
+  <text x="886.0" y="280.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">→ 选 PC，去地址 1 取下一条指令</text>
+  <rect x="54.0" y="318.0" width="1564.0" height="230.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="352.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">先只管取指和执行：一只触发器就能来回翻转</text>
+  <rect x="110.0" y="388.0" width="200.0" height="96.0" rx="10" fill="#F5F8FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="210.0" y="410.0" class="cn" fill="#1568E0" font-size="15" font-weight="700" text-anchor="middle">D 触发器</text>
+  <text x="122.0" y="442.0" class="mono" fill="#0B2855" font-size="15" font-weight="700" text-anchor="start">D</text>
+  <text x="298.0" y="442.0" class="mono" fill="#0B2855" font-size="15" font-weight="700" text-anchor="end">Q</text>
+  <path d="M201.0 484.0L210.0 470.0L219.0 484.0Z" fill="none" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="210.0" y="510.0" class="mono" fill="#1568E0" font-size="15" font-weight="700" text-anchor="middle">CLK</text>
+  <path d="M310 436H430" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <circle cx="356.0" cy="436.0" r="4.2" fill="#1568E0"/>
+  <text x="368.0" y="424.0" class="cn" fill="#65748D" font-size="14.5" font-weight="400" text-anchor="start">选择端</text>
+  <path d="M356 436V522H300" fill="none" stroke="#1568E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 504L300 540L266 522Z" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.0" stroke-linejoin="round"/>
+  <circle cx="260" cy="522" r="6" fill="#FFFFFF" stroke="#0B2855" stroke-width="2.0"/>
+  <path d="M254 522H90V436H110" fill="none" stroke="#1568E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="120.0" y="512.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">取反</text>
+  <rect x="430.0" y="388.0" width="220.0" height="96.0" rx="12" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="540.0" y="416.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="middle">地址二选一</text>
+  <text x="540.0" y="444.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">0 → 选 PC</text>
+  <text x="540.0" y="470.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">1 → 选 IR 低 8 位</text>
+  <rect x="720.0" y="382.0" width="420.0" height="150.0" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="742.0" y="412.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">Q = 0：取指</text>
+  <text x="742.0" y="446.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">选择器选 PC</text>
+  <text x="742.0" y="474.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">D 接 Q 的反相，得到 1</text>
+  <text x="742.0" y="502.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">等下一个上升沿，变成 Q = 1</text>
+  <rect x="1160.0" y="382.0" width="434.0" height="150.0" rx="14" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="1182.0" y="412.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">Q = 1：执行</text>
+  <text x="1182.0" y="446.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">选择器选 IR 低 8 位</text>
+  <text x="1182.0" y="474.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">D 接 Q 的反相，得到 0</text>
+  <text x="1182.0" y="502.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">等下一个上升沿，变回 Q = 0</text>
+  <rect x="54.0" y="566.0" width="1564.0" height="224.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="80.0" y="600.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">碰上 HALT：三个编号，一位装不下</text>
+  <rect x="80.0" y="618.0" width="380.0" height="150.0" rx="14" fill="#FEF7F0" stroke="#E46420" stroke-width="1.6"/>
+  <text x="102.0" y="650.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">停机停不下来</text>
+  <text x="102.0" y="684.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">执行完 HALT，下一拍又翻回取指</text>
+  <text x="102.0" y="714.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">时钟还在走，机器就停不下来</text>
+  <text x="102.0" y="744.0" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="start">一位只有 0、1，装不下 3 个编号</text>
+  <path d="M460 693H520" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="520.0" y="618.0" width="440.0" height="150.0" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="542.0" y="650.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">添上第二只触发器</text>
+  <text x="542.0" y="684.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">一只存低位、一只存高位，合起来 2 位</text>
+  <text x="542.0" y="714.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">四种组合：00 取指 / 01 执行 /</text>
+  <text x="542.0" y="744.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">10 停机 / 11 空着 —— 这就是状态寄存器</text>
+  <rect x="990.0" y="618.0" width="604.0" height="150.0" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="1012.0" y="650.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">两只触发器并排 = 状态寄存器</text>
+  <rect x="1020.0" y="668.0" width="150.0" height="64.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1095.0" y="694.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">低位触发器</text>
+  <text x="1095.0" y="720.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">Q₀</text>
+  <rect x="1210.0" y="668.0" width="150.0" height="64.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1285.0" y="694.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">高位触发器</text>
+  <text x="1285.0" y="720.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="middle">Q₁</text>
+  <text x="1392.0" y="698.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">→ 2 位编号</text>
+  <text x="1392.0" y="726.0" class="cn" fill="#65748D" font-size="16" font-weight="400" text-anchor="start">共 4 种组合</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">同样的 PC 和 IR，该拨哪一路取决于上一步；两只触发器并排成状态寄存器，才装得下取指、执行、停机。</tspan></text>
+</svg>

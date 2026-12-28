@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">控制器 CU：把拨开关的手装进盒子</title>
+  <desc id="desc">把刚接好的状态机、操作码译码器和产生控制信号的门电路装在一起，就是控制器 CU（Control Unit）。盒内三块：① 步骤状态机，由状态寄存器和状态译码器认出正在取指、正在执行、停机；② 操作码译码器，把 IR 高 4 位译成 0001 LOAD A 等操作码线，认出读到 A；③ 控制信号形成，例如正在执行与 0001 相与得到 A 的写使能 WE_A，JZ 再与零标志 Z 相与。② 译出的 HALT 线通过绿色连线送回 ① 的下一状态逻辑。外部输入为时钟 CLK、IR 高 4 位与零标志 Z；右侧接出地址选择线、PC 加 1 或跳转、各寄存器写使能、ALU 选择与存储器写使能 W。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">控制器 CU：把拨开关的手装进盒子</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">状态机、操作码译码器和控制信号门电路装进一个盒子，合起来就是控制器（CU，Control Unit）。</text>
+  <rect x="360.0" y="152.0" width="820.0" height="638.0" rx="20" fill="#F5F8FE" stroke="#1568E0" stroke-width="2.4"/>
+  <text x="390.0" y="192.0" class="cn" fill="#0B2855" font-size="26" font-weight="700" text-anchor="start">控制器（CU，Control Unit）</text>
+  <text x="390.0" y="220.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">看步骤 + 看操作码（+ 看标志）→ 发出控制线</text>
+  <rect x="390.0" y="252.0" width="360.0" height="220.0" rx="14" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="412.0" y="280.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">① 步骤状态机</text>
+  <text x="412.0" y="300.0" class="cn" fill="#65748D" font-size="14.5" font-weight="400" text-anchor="start">状态寄存器 + 状态译码</text>
+  <rect x="412.0" y="310.0" width="150.0" height="52.0" rx="8" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="487.0" y="334.0" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">状态寄存器</text>
+  <text x="487.0" y="354.0" class="cn" fill="#0B2855" font-size="14" font-weight="400" text-anchor="middle">2 只触发器</text>
+  <path d="M562 336H584" fill="none" stroke="#1568E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="584.0" y="310.0" width="142.0" height="52.0" rx="8" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.5"/>
+  <text x="655.0" y="334.0" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">状态译码器</text>
+  <text x="655.0" y="354.0" class="cn" fill="#0B2855" font-size="14" font-weight="400" text-anchor="middle">选出步骤线</text>
+  <path d="M655 362V372" fill="none" stroke="#1568E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 372H672" fill="none" stroke="#1568E0" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 372V384" fill="none" stroke="#1568E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M566 372V384" fill="none" stroke="#1568E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M672 372V384" fill="none" stroke="#E46420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="412.0" y="384.0" width="96.0" height="36.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="460.0" y="407.2" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">正在取指</text>
+  <rect x="518.0" y="384.0" width="96.0" height="36.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="566.0" y="407.2" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">正在执行</text>
+  <rect x="624.0" y="384.0" width="96.0" height="36.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="672.0" y="407.2" class="cn" fill="#C84500" font-size="15" font-weight="700" text-anchor="middle">停机</text>
+  <text x="412.0" y="440.0" class="cn" fill="#0B2855" font-size="14" font-weight="400" text-anchor="start">下一状态：低位←正在取指</text>
+  <text x="412.0" y="458.0" class="cn" fill="#65748D" font-size="14" font-weight="400" text-anchor="start">高位←(正在执行∧HALT)∨停机</text>
+  <rect x="786.0" y="252.0" width="364.0" height="220.0" rx="14" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="808.0" y="280.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">② 操作码译码器（组合逻辑）</text>
+  <text x="808.0" y="304.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">IR 高 4 位进来，译成一根根操作码线</text>
+  <text x="808.0" y="332.0" class="mono" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">0001  LOAD A</text>
+  <text x="980.0" y="332.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">0101  JMP</text>
+  <text x="808.0" y="358.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">0010  LOAD B</text>
+  <text x="980.0" y="358.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">0110  JZ</text>
+  <text x="808.0" y="384.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">0011  ADD</text>
+  <text x="980.0" y="384.0" class="mono" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">1111  HALT</text>
+  <text x="808.0" y="410.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">0100  STORE</text>
+  <text x="980.0" y="410.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">……  留空位</text>
+  <text x="808.0" y="448.0" class="cn" fill="#65748D" font-size="14" font-weight="400" text-anchor="start">同一时刻只有一根线为 1；HALT 送回 ①</text>
+  <rect x="390.0" y="498.0" width="760.0" height="268.0" rx="14" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8"/>
+  <text x="412.0" y="530.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">③ 控制信号形成（步骤 × 操作码，JZ 再与 Z）</text>
+  <rect x="412.0" y="546.0" width="224.0" height="78.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="430.0" y="572.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">地址与 PC</text>
+  <text x="430.0" y="596.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">选 PC / IR 低 8 位</text>
+  <text x="430.0" y="616.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">PC 加 1 或跳转</text>
+  <rect x="652.0" y="546.0" width="224.0" height="78.0" rx="10" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="670.0" y="572.0" class="cn" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">寄存器写使能</text>
+  <text x="670.0" y="596.0" class="cn" fill="#0B2855" font-size="14.5" font-weight="400" text-anchor="start">IR 写使能、WE_A</text>
+  <text x="670.0" y="616.0" class="mono" fill="#0B2855" font-size="14.5" font-weight="400" text-anchor="start">WE_B、WE_R</text>
+  <rect x="892.0" y="546.0" width="236.0" height="78.0" rx="10" fill="#FEF7F0" stroke="#E46420" stroke-width="1.4"/>
+  <text x="910.0" y="572.0" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="start">运算与存储</text>
+  <text x="910.0" y="596.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">ALU 运算选择</text>
+  <text x="910.0" y="616.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">存储器写使能 W</text>
+  <rect x="412.0" y="642.0" width="716.0" height="106.0" rx="10" fill="#FEF2E5" stroke="#E46420" stroke-width="1.5"/>
+  <rect x="428.0" y="656.0" width="120.0" height="34.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="488.0" y="678.6" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">正在执行</text>
+  <rect x="428.0" y="693.0" width="160.0" height="34.0" rx="12" fill="#F0FAF3" stroke="#087F3F" stroke-width="1.8"/>
+  <text x="508.0" y="715.2" class="cn" fill="#087F3F" font-size="15" font-weight="700" text-anchor="middle">0001（读到 A）</text>
+  <path d="M548 673H572V678H600" fill="none" stroke="#1568E0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M588 710H600" fill="none" stroke="#087F3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M600.0 662.0H630.0A32.0 32.0 0 0 1 630.0 726.0H600.0Z" fill="#FFFFFF" stroke="#E46420" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="626.9" y="702.0" class="cn" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">与</text>
+  <path d="M664 694H690" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="690.0" y="677.0" width="150.0" height="34.0" rx="12" fill="#FFFFFF" stroke="#E46420" stroke-width="1.8"/>
+  <text x="765.0" y="699.6" class="cn" fill="#C84500" font-size="16" font-weight="700" text-anchor="middle">打开 WE_A</text>
+  <text x="862.0" y="690.0" class="cn" fill="#0B2855" font-size="17" font-weight="700" text-anchor="start">步骤 ∧ 操作码</text>
+  <text x="862.0" y="716.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">JZ 再 ∧ 零标志 Z</text>
+  <path d="M570 472V498" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M968 472V498" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M980 418V430H750" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <text x="768.0" y="422.0" class="cn" fill="#087F3F" font-size="12.5" font-weight="700" text-anchor="middle">HALT</text>
+  <rect x="54.0" y="252.0" width="256.0" height="88.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="76.0" y="290.0" class="cn" fill="#1568E0" font-size="19" font-weight="700" text-anchor="start">时钟 CLK</text>
+  <text x="76.0" y="328.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">给状态寄存器统一的节拍</text>
+  <rect x="54.0" y="368.0" width="256.0" height="88.0" rx="16" fill="#EDF9F1" stroke="#087F3F" stroke-width="1.8"/>
+  <text x="76.0" y="406.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">IR 高 4 位</text>
+  <text x="76.0" y="444.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">把当前操作码送进译码器</text>
+  <rect x="54.0" y="484.0" width="256.0" height="88.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="76.0" y="522.0" class="cn" fill="#E46420" font-size="19" font-weight="700" text-anchor="start">零标志 Z</text>
+  <text x="76.0" y="560.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">条件跳转 JZ 时一起判断</text>
+  <rect x="54.0" y="598.0" width="256.0" height="192.0" rx="16" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="76.0" y="636.0" class="cn" fill="#1568E0" font-size="18" font-weight="700" text-anchor="start">状态寄存器</text>
+  <text x="76.0" y="674.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">2 只触发器记 2 位编号</text>
+  <text x="76.0" y="704.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">00 取指、01 执行、10 停机</text>
+  <text x="76.0" y="734.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">11 暂时空着</text>
+  <path d="M310 296H390" fill="none" stroke="#0B2855" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <path d="M310 412H374V236H968V252" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M310 528H382V620H390" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1206.0" y="152.0" width="412.0" height="638.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="1230.0" y="192.0" class="cn" fill="#0B2855" font-size="21" font-weight="700" text-anchor="start">控制线从盒子右侧接出去</text>
+  <text x="1230.0" y="224.0" class="cn" fill="#65748D" font-size="17" font-weight="400" text-anchor="start">它们决定哪路线接通、哪个部件写入</text>
+  <rect x="1230.0" y="252.0" width="364.0" height="66.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="1250.0" y="279.0" class="cn" fill="#1568E0" font-size="18" font-weight="700" text-anchor="start">地址二选一</text>
+  <text x="1250.0" y="304.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">选 PC 还是 IR 低 8 位</text>
+  <rect x="1230.0" y="332.0" width="364.0" height="66.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="1250.0" y="359.0" class="cn" fill="#1568E0" font-size="18" font-weight="700" text-anchor="start">PC</text>
+  <text x="1250.0" y="384.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">取指加 1；跳转时改写</text>
+  <rect x="1230.0" y="412.0" width="364.0" height="66.0" rx="10" fill="#EDF9F1" stroke="#259A5E" stroke-width="1.4"/>
+  <text x="1250.0" y="439.0" class="cn" fill="#087F3F" font-size="18" font-weight="700" text-anchor="start">IR、A、B、R</text>
+  <text x="1250.0" y="464.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">各自的写使能</text>
+  <rect x="1230.0" y="492.0" width="364.0" height="66.0" rx="10" fill="#FEF7F0" stroke="#E46420" stroke-width="1.4"/>
+  <text x="1250.0" y="519.0" class="cn" fill="#E46420" font-size="18" font-weight="700" text-anchor="start">ALU</text>
+  <text x="1250.0" y="544.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">选加法等运算</text>
+  <rect x="1230.0" y="572.0" width="364.0" height="66.0" rx="10" fill="#FEF7F0" stroke="#E46420" stroke-width="1.4"/>
+  <text x="1250.0" y="599.0" class="cn" fill="#E46420" font-size="18" font-weight="700" text-anchor="start">存储器</text>
+  <text x="1250.0" y="624.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">写使能 W（STORE 时打开）</text>
+  <rect x="1230.0" y="660.0" width="364.0" height="104.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="1250.0" y="694.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">WE = Write Enable（写使能）</text>
+  <text x="1250.0" y="726.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">每条线只在允许的那一拍、</text>
+  <text x="1250.0" y="750.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">那条指令下才接通。</text>
+  <path d="M1150 630H1206" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">控制器把步骤状态机、操作码译码与控制信号形成装进一个盒子：认出当前步骤与操作码，再决定哪根线接通。</tspan></text>
+</svg>
