@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">顺着两排灯往回找：算错还是写错</title>
+  <desc id="desc">若右排灯（R 出口）不对，先看左排灯（ALU 出口）：左排灯也不对，就沿 A、B 与 ALU 运算往回查，属于算错；左排灯已经是 8，就去查执行拍的 WE_R 与时钟上升沿，属于写错。数经过的寄存器、选择器、运算器和连线合称数据通路（datapath）；写使能往回追到的与门、状态寄存器和操作码译码器构成控制通路。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">顺着两排灯往回找：算错还是写错</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">右排灯错就先看左排灯；左排灯对却没写进 R，再去查写使能与时钟。</text>
+  <rect x="54.0" y="152.0" width="1000.0" height="638.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="78.0" y="186.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">两排灯的排查顺序</text>
+  <rect x="170.0" y="204.0" width="768.0" height="76.0" rx="14" fill="#F5F8FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="554.0" y="250.0" class="cn" fill="#155ECF" font-size="20" font-weight="700" text-anchor="middle">起点：右排灯（R 出口）不是预期的 8</text>
+  <path d="M554 280V312" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="354.0" y="314.0" width="400.0" height="48.0" rx="12" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="554.0" y="344.3" class="cn" fill="#0B2855" font-size="18" font-weight="700" text-anchor="middle">左排灯（ALU 出口）是几？</text>
+  <circle cx="554.0" cy="384.0" r="4.2" fill="#1568E0"/>
+  <path d="M554 362V384" fill="none" stroke="#1568E0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M554 384H301V420" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M554 384H765V420" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="238.0" y="408.0" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="end">也不对</text>
+  <text x="830.0" y="408.0" class="cn" fill="#C84500" font-size="15" font-weight="700" text-anchor="start">已经是 8</text>
+  <rect x="86.0" y="420.0" width="430.0" height="290.0" rx="14" fill="#F5F8FE" stroke="#1568E0" stroke-width="2.0"/>
+  <text x="108.0" y="458.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">左排灯也不对：沿数据往回查</text>
+  <text x="108.0" y="504.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">① A 里是几？B 里是几？</text>
+  <text x="108.0" y="544.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">② ALU 选的是哪种运算？</text>
+  <text x="108.0" y="584.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">③ 顺着入口找回两个加数</text>
+  <text x="108.0" y="624.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">④ 数值、选择器与连线都要核对</text>
+  <rect x="108.0" y="660.0" width="150.0" height="34.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="183.0" y="682.2" class="cn" fill="#155ECF" font-size="15" font-weight="700" text-anchor="middle">结论：算错了</text>
+  <rect x="550.0" y="420.0" width="430.0" height="290.0" rx="14" fill="#FEF7F0" stroke="#E46420" stroke-width="2.0"/>
+  <text x="572.0" y="458.0" class="cn" fill="#C84500" font-size="18" font-weight="700" text-anchor="start">左排灯已经是 8：查写入条件</text>
+  <text x="572.0" y="504.0" class="cn" fill="#0B2855" font-size="15.5" font-weight="400" text-anchor="start">① 执行那一拍 WE_R 开了吗？</text>
+  <text x="572.0" y="544.0" class="cn" fill="#0B2855" font-size="15.5" font-weight="400" text-anchor="start">② 0011 与「正在执行」都为 1 吗？</text>
+  <text x="572.0" y="584.0" class="cn" fill="#0B2855" font-size="15.5" font-weight="400" text-anchor="start">③ 时钟上升沿送到 R 了吗？</text>
+  <text x="572.0" y="624.0" class="cn" fill="#0B2855" font-size="15.5" font-weight="400" text-anchor="start">④ 这些信号都来自控制通路</text>
+  <rect x="572.0" y="660.0" width="190.0" height="34.0" rx="12" fill="#FEF2E5" stroke="#E46420" stroke-width="1.8"/>
+  <text x="667.0" y="682.2" class="cn" fill="#C84500" font-size="15" font-weight="700" text-anchor="middle">结论：算对，没写进去</text>
+  <rect x="86.0" y="732.0" width="894.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.2"/>
+  <text x="104.0" y="755.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">蓝色一路追数值，橙色一路追命令；沿数据输入和写使能分别回查。</text>
+  <rect x="1076.0" y="152.0" width="542.0" height="196.0" rx="16" fill="#F5F8FE" stroke="#0B2855" stroke-width="1.8"/>
+  <text x="1098.0" y="190.0" class="cn" fill="#0B2855" font-size="20" font-weight="700" text-anchor="start">两排灯为什么能分开查</text>
+  <text x="1098.0" y="228.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">右排灯看 R 里真正存下的数</text>
+  <text x="1098.0" y="258.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">左排灯看 ALU 此刻算出的数</text>
+  <text x="1098.0" y="288.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">一比就知道问题出在哪一段</text>
+  <rect x="1076.0" y="368.0" width="542.0" height="200.0" rx="16" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1098.0" y="406.0" class="cn" fill="#1568E0" font-size="20" font-weight="700" text-anchor="start">数据通路（datapath）</text>
+  <text x="1098.0" y="444.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">数值流过与被保存的通道</text>
+  <text x="1098.0" y="474.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">A、B、ALU、R、选择器与连线</text>
+  <text x="1098.0" y="504.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">顺着 8 往前找到加数，往后找到去路</text>
+  <rect x="1076.0" y="588.0" width="542.0" height="202.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1098.0" y="626.0" class="cn" fill="#E46420" font-size="20" font-weight="700" text-anchor="start">控制通路</text>
+  <text x="1098.0" y="664.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">管哪一路接通、哪一拍允许写入</text>
+  <text x="1098.0" y="694.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">状态寄存器、译码器与写使能与门</text>
+  <text x="1098.0" y="724.0" class="cn" fill="#0B2855" font-size="17" font-weight="400" text-anchor="start">沿写使能往回找，就追到发令的电路</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">右灯错先看左灯：左灯也错就沿数据输入查运算，左灯对就沿写使能查写入——算错与写错要分开找。</tspan></text>
+</svg>

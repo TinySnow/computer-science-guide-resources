@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">给 R 接上写使能：执行拍才把 8 记进去</title>
+  <desc id="desc">把 ADD R, A, B（0011 00000000）放回去。第 1 拍取指：IR 收下整条指令，PC 从 2 加到 3，WE_R 关着，R 仍为 99。第 2 拍执行：操作码译码器认出 0011，与「正在执行」相与后打开 WE_R，控制器让 ALU 选加法；上升沿 R 收下 8，零标志触发器因 8 各位不全为 0 而存下 0。表中只有执行完加法指令后的 R 出口是 8。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">给 R 接上写使能：执行拍才把 8 记进去</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">WE_R = 正在执行 ∧ 0011 译码线；先让 ALU 出口稳定，再等执行拍的上升沿。</text>
+  <rect x="54.0" y="152.0" width="1146.0" height="420.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="78.0" y="184.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">两拍接线与控制信号</text>
+  <rect x="78.0" y="202.0" width="290.0" height="148.0" rx="12" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <circle cx="100.0" cy="226.0" r="16" fill="#1568E0"/>
+  <text x="100.0" y="232.5" class="cn" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">1</text>
+  <text x="126.0" y="233.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">第 1 拍  取指</text>
+  <text x="96.0" y="264.0" class="mono" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">IR ← 0011 00000000</text>
+  <text x="96.0" y="292.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">PC：2 → 3</text>
+  <text x="96.0" y="322.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">WE_R 关，R 出口仍是 99</text>
+  <path d="M223 350V378" fill="none" stroke="#1568E0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="78.0" y="380.0" width="290.0" height="168.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <circle cx="100.0" cy="404.0" r="16" fill="#E46420"/>
+  <text x="100.0" y="410.5" class="cn" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">2</text>
+  <text x="126.0" y="411.0" class="cn" fill="#C84500" font-size="17" font-weight="700" text-anchor="start">第 2 拍  执行</text>
+  <text x="96.0" y="444.0" class="cn" fill="#087F3F" font-size="15.5" font-weight="700" text-anchor="start">0011 译码线 = 1</text>
+  <text x="96.0" y="472.0" class="cn" fill="#155ECF" font-size="15.5" font-weight="700" text-anchor="start">「正在执行」= 1</text>
+  <text x="96.0" y="500.0" class="cn" fill="#C84500" font-size="15.5" font-weight="700" text-anchor="start">WE_R 开，ALU 选加法</text>
+  <text x="96.0" y="528.0" class="cn" fill="#0B2855" font-size="15.5" font-weight="700" text-anchor="start">上升沿：R ← 8，Z ← 0</text>
+  <rect x="410.0" y="204.0" width="205.0" height="92.0" rx="12" fill="#EDF9F1" stroke="#087F3F" stroke-width="1.8"/>
+  <text x="428.0" y="234.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">操作码译码器</text>
+  <text x="428.0" y="262.0" class="cn" fill="#0B2855" font-size="14.5" font-weight="400" text-anchor="start">IR 高 4 位 = 0011</text>
+  <text x="428.0" y="286.0" class="cn" fill="#087F3F" font-size="14.5" font-weight="700" text-anchor="start">0011（ADD）= 1</text>
+  <rect x="690.0" y="204.0" width="190.0" height="92.0" rx="12" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="708.0" y="234.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">ALU：选加法</text>
+  <text x="708.0" y="262.0" class="cn" fill="#0B2855" font-size="14.5" font-weight="400" text-anchor="start">A = 3，B = 5</text>
+  <text x="708.0" y="286.0" class="cn" fill="#155ECF" font-size="14.5" font-weight="700" text-anchor="start">出口 = 8（已稳定）</text>
+  <circle cx="640.0" cy="250.0" r="4.2" fill="#087F3F"/>
+  <path d="M615 250H690" fill="none" stroke="#087F3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <text x="652.0" y="238.0" class="cn" fill="#087F3F" font-size="13" font-weight="700" text-anchor="middle">选加法</text>
+  <path d="M640 250V357H690" fill="none" stroke="#087F3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="410.0" y="456.0" width="205.0" height="50.0" rx="12" fill="#EFF7FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="512.5" y="486.6" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="middle">正在执行 = 1</text>
+  <path d="M615 481H660V403H690" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M690.0 337.0H737.0A43.0 43.0 0 0 1 737.0 423.0H690.0Z" fill="#FFFFFF" stroke="#E46420" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="726.8" y="388.0" class="cn" fill="#C84500" font-size="20" font-weight="700" text-anchor="middle">与</text>
+  <text x="800.0" y="358.0" class="cn" fill="#C84500" font-size="15" font-weight="700" text-anchor="start">WE_R = 1</text>
+  <rect x="940.0" y="300.0" width="160.0" height="160.0" rx="14" fill="#EDF9F1" stroke="#087F3F" stroke-width="2.2"/>
+  <text x="956.0" y="330.0" class="cn" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">寄存器 R（8 位）</text>
+  <text x="956.0" y="366.0" class="cn" fill="#155ECF" font-size="15.5" font-weight="700" text-anchor="start">入口 D ← 8</text>
+  <text x="956.0" y="402.0" class="cn" fill="#C84500" font-size="15.5" font-weight="700" text-anchor="start">出口：99 → 8</text>
+  <text x="956.0" y="436.0" class="cn" fill="#65748D" font-size="14" font-weight="400" text-anchor="start">上升沿写入</text>
+  <path d="M1012.0 460.0L1020.0 447.0L1028.0 460.0Z" fill="none" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M880 250H908V340H940" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M782 380H940" fill="none" stroke="#E46420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="940.0" y="492.0" width="234.0" height="62.0" rx="10" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="956.0" y="518.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">零标志 Z 触发器</text>
+  <text x="956.0" y="542.0" class="cn" fill="#0B2855" font-size="14" font-weight="400" text-anchor="start">8 各位不全为 0 → 存下 Z = 0</text>
+  <path d="M1060 460V492" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="54.0" y="592.0" width="1146.0" height="198.0" rx="14" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <rect x="70" y="604" width="1114" height="44" rx="8" fill="#EFF7FE"/>
+  <text x="78.0" y="632.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">等哪一步结束再看</text>
+  <text x="374.0" y="632.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">PC</text>
+  <text x="454.0" y="632.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">IR 里的指令</text>
+  <text x="704.0" y="632.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">ALU 出口（一直选加法）</text>
+  <text x="964.0" y="632.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">R 的出口</text>
+  <text x="78.0" y="676.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">读完第二个加数</text>
+  <text x="374.0" y="676.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">2</text>
+  <text x="454.0" y="676.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">LOAD B, [21]</text>
+  <text x="704.0" y="676.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">8</text>
+  <text x="964.0" y="676.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">99</text>
+  <line x1="70" y1="690" x2="1184" y2="690" stroke="#D9E2F0" stroke-width="1.4"/>
+  <text x="78.0" y="718.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">取完加法指令</text>
+  <text x="374.0" y="718.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">3</text>
+  <text x="454.0" y="718.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">ADD R, A, B</text>
+  <text x="704.0" y="718.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">8</text>
+  <text x="964.0" y="718.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">99</text>
+  <line x1="70" y1="732" x2="1184" y2="732" stroke="#D9E2F0" stroke-width="1.4"/>
+  <rect x="70" y="732" width="1114" height="42" rx="6" fill="#FEF7F0"/>
+  <text x="78.0" y="760.0" class="cn" fill="#0B2855" font-size="16" font-weight="700" text-anchor="start">执行完加法指令</text>
+  <text x="374.0" y="760.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">3</text>
+  <text x="454.0" y="760.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">ADD R, A, B</text>
+  <text x="704.0" y="760.0" class="mono" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">8</text>
+  <text x="964.0" y="760.0" class="mono" fill="#C84500" font-size="16" font-weight="700" text-anchor="start">8</text>
+  <line x1="362" y1="604" x2="362" y2="774" stroke="#D9E2F0" stroke-width="1.2"/>
+  <line x1="442" y1="604" x2="442" y2="774" stroke="#D9E2F0" stroke-width="1.2"/>
+  <line x1="692" y1="604" x2="692" y2="774" stroke="#D9E2F0" stroke-width="1.2"/>
+  <line x1="952" y1="604" x2="952" y2="774" stroke="#D9E2F0" stroke-width="1.2"/>
+  <rect x="1220.0" y="152.0" width="398.0" height="196.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1242.0" y="190.0" class="cn" fill="#E46420" font-size="19" font-weight="700" text-anchor="start">与门的两路输入</text>
+  <text x="1242.0" y="228.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">绿色：0011（ADD）译码线</text>
+  <text x="1242.0" y="258.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">蓝色：状态机的「正在执行」</text>
+  <text x="1242.0" y="288.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">都为 1 时才打开 WE_R</text>
+  <rect x="1220.0" y="368.0" width="398.0" height="196.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1242.0" y="406.0" class="cn" fill="#1568E0" font-size="19" font-weight="700" text-anchor="start">取指拍 / 执行拍</text>
+  <text x="1242.0" y="444.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">取指：IR 收下指令，PC 2→3</text>
+  <text x="1242.0" y="474.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">这一拍 WE_R 关，R 仍是 99</text>
+  <text x="1242.0" y="504.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">执行：ALU 选加法，WE_R 开</text>
+  <rect x="1220.0" y="584.0" width="398.0" height="206.0" rx="16" fill="#EDF9F1" stroke="#087F3F" stroke-width="1.8"/>
+  <text x="1242.0" y="622.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">为什么看最右一列</text>
+  <text x="1242.0" y="660.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">ALU 出口一直显示 8</text>
+  <text x="1242.0" y="690.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">只有执行完 ADD，R 才变成 8</text>
+  <text x="1242.0" y="720.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">STORE 写的是 R 的出口</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">ALU 出口出现 8 和 R 收下 8 是两件事：执行拍 WE_R 打开后的上升沿，R 才更新为 8，零标志同时记下 0。</tspan></text>
+</svg>

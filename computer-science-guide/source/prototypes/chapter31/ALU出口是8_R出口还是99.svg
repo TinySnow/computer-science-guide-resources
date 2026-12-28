@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">ALU 出口已经是 8，R 出口为什么还是 99</title>
+  <desc id="desc">给 R 先放 99，在 ALU 出口和 R 出口各接一排灯。A = 3、B = 5，ALU 选加法，左排灯显示 00001000（8），这 8 已经送到 R 的入口 D；但刚执行的是 LOAD B, [21]，打开的是 B 的写使能，WE_R 一直关着，R 不采样，右排灯仍显示 01100011（99）。若此刻直接执行 STORE [22], R，第 22 格收到的是 99 而不是 8。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54" y="74" class="cn navy" font-size="52" font-weight="700">ALU 出口已经是 8，R 出口为什么还是 99</text>
+  <text x="54" y="122" class="cn navy" font-size="25" font-weight="400">8 已经送到 R 的入口，可刚执行的 LOAD B, [21] 打开的是 B 的写使能，R 一直留着 99。</text>
+  <rect x="54.0" y="152.0" width="1146.0" height="638.0" rx="18" fill="#FFFFFF" stroke="#D9E2F0" stroke-width="1.6"/>
+  <text x="78.0" y="187.0" class="cn" fill="#155ECF" font-size="17" font-weight="700" text-anchor="start">顺着 8 走过的路（蓝色承载数值）</text>
+  <rect x="78.0" y="226.0" width="120.0" height="82.0" rx="12" fill="#EDF9F1" stroke="#087F3F" stroke-width="2.0"/>
+  <text x="94.0" y="255.0" class="cn" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">寄存器 A</text>
+  <text x="94.0" y="293.0" class="mono" fill="#155ECF" font-size="28" font-weight="700" text-anchor="start">3</text>
+  <rect x="78.0" y="338.0" width="120.0" height="82.0" rx="12" fill="#EDF9F1" stroke="#087F3F" stroke-width="2.0"/>
+  <text x="94.0" y="367.0" class="cn" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">寄存器 B</text>
+  <text x="94.0" y="405.0" class="mono" fill="#155ECF" font-size="28" font-weight="700" text-anchor="start">5</text>
+  <rect x="232.0" y="246.0" width="130.0" height="154.0" rx="14" fill="#F5F8FE" stroke="#1568E0" stroke-width="2.2"/>
+  <text x="248.0" y="278.0" class="cn" fill="#155ECF" font-size="21" font-weight="700" text-anchor="start">ALU</text>
+  <text x="248.0" y="308.0" class="cn" fill="#0B2855" font-size="14.5" font-weight="700" text-anchor="start">当前选：加法</text>
+  <text x="248.0" y="344.0" class="mono" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">3 + 5</text>
+  <text x="248.0" y="378.0" class="cn" fill="#65748D" font-size="13.5" font-weight="400" text-anchor="start">组合逻辑</text>
+  <path d="M198 267H214V286H232" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M198 379H214V360H232" fill="none" stroke="#1568E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="396.0" y="240.0" width="145.0" height="166.0" rx="12" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="410.0" y="268.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">左排灯</text>
+  <text x="410.0" y="290.0" class="cn" fill="#65748D" font-size="13.5" font-weight="400" text-anchor="start">ALU 出口</text>
+  <text x="410.0" y="332.0" class="mono" fill="#155ECF" font-size="30" font-weight="700" text-anchor="start">8</text>
+  <text x="438.0" y="328.0" class="cn" fill="#65748D" font-size="13" font-weight="400" text-anchor="start">（十进制）</text>
+  <circle cx="415.8" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="430.3" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="444.8" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="459.3" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="473.8" cy="366.0" r="5.8" fill="#5295DF" stroke="#1568E0" stroke-width="1.8"/>
+  <circle cx="488.3" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="502.8" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="517.3" cy="366.0" r="5.8" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="410.0" y="396.0" class="mono" fill="#65748D" font-size="12.5" font-weight="400" text-anchor="start">00001000</text>
+  <path d="M362 323H396" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="571.0" y="250.0" width="165.0" height="146.0" rx="14" fill="#EDF9F1" stroke="#087F3F" stroke-width="2.2"/>
+  <text x="587.0" y="280.0" class="cn" fill="#087F3F" font-size="16" font-weight="700" text-anchor="start">寄存器 R（8 位）</text>
+  <text x="587.0" y="316.0" class="cn" fill="#155ECF" font-size="15.5" font-weight="700" text-anchor="start">入口 D ← 8</text>
+  <text x="587.0" y="354.0" class="cn" fill="#0B2855" font-size="16" font-weight="700" text-anchor="start">出口 Q = 99</text>
+  <text x="562.0" y="313.0" class="mono" fill="#65748D" font-size="13" font-weight="400" text-anchor="end">D</text>
+  <text x="745.0" y="313.0" class="mono" fill="#65748D" font-size="13" font-weight="400" text-anchor="start">Q</text>
+  <path d="M541 323H571" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M667.0 396.0L675.0 383.0L683.0 396.0Z" fill="none" stroke="#E46420" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="566.0" y="444.0" width="132.0" height="38.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="632.0" y="468.1" class="cn" fill="#C84500" font-size="14.5" font-weight="700" text-anchor="middle">WE_R：关（0）</text>
+  <path d="M600 444V396" fill="none" stroke="#E46420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="718.0" y="470.0" class="cn" fill="#65748D" font-size="14.5" font-weight="400" text-anchor="start">8 停在入口，触发器不采样</text>
+  <rect x="766.0" y="240.0" width="140.0" height="166.0" rx="12" fill="#FFFFFF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="780.0" y="268.0" class="cn" fill="#155ECF" font-size="16" font-weight="700" text-anchor="start">右排灯</text>
+  <text x="780.0" y="290.0" class="cn" fill="#65748D" font-size="13.5" font-weight="400" text-anchor="start">R 出口</text>
+  <text x="780.0" y="332.0" class="mono" fill="#155ECF" font-size="30" font-weight="700" text-anchor="start">99</text>
+  <circle cx="785.5" cy="366.0" r="5.5" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="799.5" cy="366.0" r="5.5" fill="#5295DF" stroke="#1568E0" stroke-width="1.8"/>
+  <circle cx="813.5" cy="366.0" r="5.5" fill="#5295DF" stroke="#1568E0" stroke-width="1.8"/>
+  <circle cx="827.5" cy="366.0" r="5.5" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="841.5" cy="366.0" r="5.5" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="855.5" cy="366.0" r="5.5" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.4"/>
+  <circle cx="869.5" cy="366.0" r="5.5" fill="#5295DF" stroke="#1568E0" stroke-width="1.8"/>
+  <circle cx="883.5" cy="366.0" r="5.5" fill="#5295DF" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="780.0" y="396.0" class="mono" fill="#65748D" font-size="12.5" font-weight="400" text-anchor="start">01100011</text>
+  <path d="M736 323H766" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="936.0" y="226.0" width="240.0" height="194.0" rx="14" fill="#EDF9F1" stroke="#087F3F" stroke-width="2.0"/>
+  <text x="954.0" y="256.0" class="cn" fill="#087F3F" font-size="17" font-weight="700" text-anchor="start">主存的写入端</text>
+  <text x="954.0" y="286.0" class="cn" fill="#0B2855" font-size="14.5" font-weight="400" text-anchor="start">地址 22（STORE [22], R）</text>
+  <text x="954.0" y="326.0" class="cn" fill="#65748D" font-size="15" font-weight="400" text-anchor="start">若现在就写：</text>
+  <text x="954.0" y="362.0" class="cn" fill="#C84500" font-size="20" font-weight="700" text-anchor="start">第 22 格 ← 99</text>
+  <text x="954.0" y="394.0" class="cn" fill="#C84500" font-size="15" font-weight="700" text-anchor="start">不是 ALU 出口的 8</text>
+  <path d="M906 323H936" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="78.0" y="510.0" width="1098.0" height="254.0" rx="14" fill="#F5F8FE" stroke="#6C9FE8" stroke-width="1.4"/>
+  <text x="98.0" y="542.0" class="cn" fill="#155ECF" font-size="18" font-weight="700" text-anchor="start">这一刻到底发生了什么</text>
+  <rect x="96.0" y="560.0" width="340.0" height="182.0" rx="12" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.6"/>
+  <text x="114.0" y="592.0" class="cn" fill="#1568E0" font-size="16.5" font-weight="700" text-anchor="start">① 上一个上升沿</text>
+  <text x="114.0" y="630.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">刚执行完 LOAD B, [21]</text>
+  <text x="114.0" y="664.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">打开的是 WE_B，B ← 5</text>
+  <text x="114.0" y="698.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">WE_R 一直关着</text>
+  <rect x="456.0" y="560.0" width="340.0" height="182.0" rx="12" fill="#FEF7F0" stroke="#E46420" stroke-width="1.6"/>
+  <text x="474.0" y="592.0" class="cn" fill="#E46420" font-size="16.5" font-weight="700" text-anchor="start">② 此刻的 ALU 与 R</text>
+  <text x="474.0" y="630.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">ALU 出口 = 8（随时跟着输入变）</text>
+  <text x="474.0" y="664.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">8 只到了 R 的入口 D</text>
+  <text x="474.0" y="698.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">R 出口仍是原来的 99</text>
+  <rect x="816.0" y="560.0" width="340.0" height="182.0" rx="12" fill="#FFFFFF" stroke="#259A5E" stroke-width="1.6"/>
+  <text x="834.0" y="592.0" class="cn" fill="#087F3F" font-size="16.5" font-weight="700" text-anchor="start">③ 跳过 ADD 会怎样</text>
+  <text x="834.0" y="630.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">STORE 用 R 的出口往外送</text>
+  <text x="834.0" y="664.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">第 22 格收到 99</text>
+  <text x="834.0" y="698.0" class="cn" fill="#0B2855" font-size="15" font-weight="400" text-anchor="start">ADD R, A, B 不能省</text>
+  <path d="M436 651H456" fill="none" stroke="#5295DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-mid)"/>
+  <path d="M796 651H816" fill="none" stroke="#5295DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-mid)"/>
+  <rect x="1220.0" y="152.0" width="398.0" height="202.0" rx="16" fill="#F5F8FE" stroke="#1568E0" stroke-width="1.8"/>
+  <text x="1242.0" y="190.0" class="cn" fill="#1568E0" font-size="19" font-weight="700" text-anchor="start">两排灯各看什么</text>
+  <text x="1242.0" y="228.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">左排灯接 ALU 出口：</text>
+  <text x="1242.0" y="258.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">输入一稳定就显示 8</text>
+  <text x="1242.0" y="288.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">右排灯接 R 出口：</text>
+  <text x="1242.0" y="318.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">只在允许写入时更新（99）</text>
+  <rect x="1220.0" y="374.0" width="398.0" height="202.0" rx="16" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="1242.0" y="412.0" class="cn" fill="#E46420" font-size="19" font-weight="700" text-anchor="start">差在写使能</text>
+  <text x="1242.0" y="450.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">WE_R = 0，8 进不了触发器</text>
+  <text x="1242.0" y="480.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">上一条 LOAD B 开的是 WE_B</text>
+  <text x="1242.0" y="510.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">入口有值，不等于寄存器存了值</text>
+  <rect x="1220.0" y="596.0" width="398.0" height="194.0" rx="16" fill="#EDF9F1" stroke="#087F3F" stroke-width="1.8"/>
+  <text x="1242.0" y="634.0" class="cn" fill="#087F3F" font-size="19" font-weight="700" text-anchor="start">灯怎么读</text>
+  <text x="1242.0" y="672.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">每排 8 盏灯对应 8 位</text>
+  <text x="1242.0" y="702.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">高位在左、最低位在右</text>
+  <text x="1242.0" y="732.0" class="cn" fill="#0B2855" font-size="16" font-weight="400" text-anchor="start">正文为省事直接写成十进制</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">ALU 出口出现 8 只是组合逻辑的结果；R 只在写使能打开的上升沿采样，此刻写出去的是 99。</tspan></text>
+</svg>
