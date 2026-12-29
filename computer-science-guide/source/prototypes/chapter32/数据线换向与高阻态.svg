@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">输出 0 和断开输出有什么区别？</title>
+  <desc id="desc">用开关表示三态缓冲器。主存先送 1，两端短暂断开，随后 CPU 送 0。断开的一端处于高阻态。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54.0" y="78.0" class="cn" fill="#0B2855" font-size="54" font-weight="700" text-anchor="start">输出 0 和断开输出有什么区别？</text>
+  <text x="54.0" y="131.0" class="cn" fill="#0B2855" font-size="28" font-weight="400" text-anchor="start">从左往右看第 2 根数据线。CPU 这头始终接着 0，只有开关接通时，这个 0 才会把线拉低。</text>
+  <text x="54.0" y="202.0" class="cn" fill="#155ECF" font-size="27" font-weight="700" text-anchor="start">取指</text>
+  <rect x="161.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="178.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="199.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="216.0" y="202.1" class="mono" fill="#C84500" font-size="26" font-weight="700" text-anchor="middle">1</text>
+  <rect x="237.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="254.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="275.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="292.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="329.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="346.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="367.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="384.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="405.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="422.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="443.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="460.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">1</text>
+  <rect x="481.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="498.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="519.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="536.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">1</text>
+  <rect x="557.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="574.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">1</text>
+  <rect x="595.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="612.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <text x="860.0" y="202.0" class="cn" fill="#155ECF" font-size="27" font-weight="700" text-anchor="start">执行</text>
+  <rect x="967.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="984.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1005.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FEF7F0" stroke="#E46420" stroke-width="2.2"/>
+  <text x="1022.0" y="202.1" class="mono" fill="#C84500" font-size="26" font-weight="700" text-anchor="middle">0</text>
+  <rect x="1043.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1060.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1081.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1098.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1135.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1152.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1173.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1190.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1211.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1228.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1249.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1266.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1287.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1304.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">1</text>
+  <rect x="1325.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1342.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1363.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1380.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <rect x="1401.5" y="172.5" width="33.0" height="41.0" rx="6" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="1.5"/>
+  <text x="1418.0" y="202.1" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">0</text>
+  <text x="155.0" y="284.0" class="cn" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">传送阶段</text>
+  <text x="440.0" y="284.0" class="cn" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">CPU 输出端</text>
+  <text x="785.0" y="284.0" class="cn" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">第 2 根数据线</text>
+  <text x="1130.0" y="284.0" class="cn" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">主存输出端</text>
+  <text x="1470.0" y="284.0" class="cn" fill="#0B2855" font-size="28" font-weight="700" text-anchor="middle">谁收下数据？</text>
+  <text x="155.0" y="376.0" class="cn" fill="#0B2855" font-size="30" font-weight="700" text-anchor="middle">取指</text>
+  <rect x="290.0" y="334.0" width="76.0" height="62.0" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="328.0" y="376.0" class="mono" fill="#155ECF" font-size="32" font-weight="700" text-anchor="middle">0</text>
+  <path d="M366 365H432" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M432 365L528 322" fill="none" stroke="#65748D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="432" cy="365" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <circle cx="528" cy="365" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <text x="480.0" y="417.0" class="cn" fill="#65748D" font-size="25" font-weight="700" text-anchor="middle">断开</text>
+  <path d="M1138 365L1042 365" fill="none" stroke="#1568E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1138" cy="365" r="6.5" fill="white" stroke="#1568E0" stroke-width="3"/>
+  <circle cx="1042" cy="365" r="6.5" fill="white" stroke="#1568E0" stroke-width="3"/>
+  <text x="1090.0" y="417.0" class="cn" fill="#1568E0" font-size="25" font-weight="700" text-anchor="middle">接通</text>
+  <text x="785.0" y="344.0" class="cn" fill="#1568E0" font-size="27" font-weight="700" text-anchor="middle">主存送出 1</text>
+  <text x="1470.0" y="375.0" class="cn" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">IR 收下指令</text>
+  <path d="M1145 365H1204" fill="none" stroke="#087F3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1204.0" y="334.0" width="76.0" height="62.0" rx="12" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1242.0" y="376.0" class="cn" fill="#087F3F" font-size="32" font-weight="700" text-anchor="middle">1</text>
+  <path d="M535 365H1035" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M815 365H755" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M54 454H1618" fill="none" stroke="#6C9FE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+  <text x="155.0" y="537.0" class="cn" fill="#0B2855" font-size="30" font-weight="700" text-anchor="middle">换向间隙</text>
+  <rect x="290.0" y="495.0" width="76.0" height="62.0" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="328.0" y="537.0" class="mono" fill="#155ECF" font-size="32" font-weight="700" text-anchor="middle">0</text>
+  <path d="M366 526H432" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M432 526L528 483" fill="none" stroke="#65748D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="432" cy="526" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <circle cx="528" cy="526" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <text x="480.0" y="578.0" class="cn" fill="#65748D" font-size="25" font-weight="700" text-anchor="middle">断开</text>
+  <path d="M1138 526L1042 483" fill="none" stroke="#65748D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1138" cy="526" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <circle cx="1042" cy="526" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <text x="1090.0" y="578.0" class="cn" fill="#65748D" font-size="25" font-weight="700" text-anchor="middle">断开</text>
+  <text x="785.0" y="505.0" class="cn" fill="#65748D" font-size="27" font-weight="700" text-anchor="middle">两端都不输出</text>
+  <text x="1470.0" y="536.0" class="cn" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">谁也不收</text>
+  <path d="M1145 526H1204" fill="none" stroke="#65748D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1204.0" y="495.0" width="76.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="1242.0" y="537.0" class="cn" fill="#65748D" font-size="32" font-weight="700" text-anchor="middle">—</text>
+  <path d="M535 526H1035" fill="none" stroke="#65748D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 615H1618" fill="none" stroke="#6C9FE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+  <text x="155.0" y="698.0" class="cn" fill="#0B2855" font-size="30" font-weight="700" text-anchor="middle">执行</text>
+  <rect x="290.0" y="656.0" width="76.0" height="62.0" rx="12" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text x="328.0" y="698.0" class="mono" fill="#155ECF" font-size="32" font-weight="700" text-anchor="middle">0</text>
+  <path d="M366 687H432" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M432 687L528 687" fill="none" stroke="#1568E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="432" cy="687" r="6.5" fill="white" stroke="#1568E0" stroke-width="3"/>
+  <circle cx="528" cy="687" r="6.5" fill="white" stroke="#1568E0" stroke-width="3"/>
+  <text x="480.0" y="739.0" class="cn" fill="#1568E0" font-size="25" font-weight="700" text-anchor="middle">接通</text>
+  <path d="M1138 687L1042 644" fill="none" stroke="#65748D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1138" cy="687" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <circle cx="1042" cy="687" r="6.5" fill="white" stroke="#65748D" stroke-width="3"/>
+  <text x="1090.0" y="739.0" class="cn" fill="#65748D" font-size="25" font-weight="700" text-anchor="middle">断开</text>
+  <text x="785.0" y="666.0" class="cn" fill="#1568E0" font-size="27" font-weight="700" text-anchor="middle">CPU 送出 0</text>
+  <text x="1470.0" y="697.0" class="cn" fill="#0B2855" font-size="26" font-weight="400" text-anchor="middle">第 22 格收下 8</text>
+  <path d="M1145 687H1204" fill="none" stroke="#65748D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1204.0" y="656.0" width="76.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#C4D4E9" stroke-width="1.8"/>
+  <text x="1242.0" y="698.0" class="cn" fill="#65748D" font-size="32" font-weight="700" text-anchor="middle">—</text>
+  <path d="M535 687H1035" fill="none" stroke="#1568E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M755 687H815" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <text x="54.0" y="782.0" class="cn" fill="#65748D" font-size="23" font-weight="400" text-anchor="start">图中用开关表示三态缓冲器。“—”表示主存输出开关已断开，开关里面的值不影响数据线。</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">输出 0 仍在用线。换向时，先让原来的输出端进入高阻态，再接通另一端，中间不用多按一次时钟。</tspan></text>
+</svg>

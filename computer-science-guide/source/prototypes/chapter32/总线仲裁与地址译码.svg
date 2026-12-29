@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">两个部件都想发地址，谁先用总线？</title>
+  <desc id="desc">CPU 先从地址 2 取回加法指令。CPU 执行加法时，搬运部件发出地址 22 和写信号。两次都是主存响应。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54.0" y="78.0" class="cn" fill="#0B2855" font-size="54" font-weight="700" text-anchor="start">两个部件都想发地址，谁先用总线？</text>
+  <text x="54.0" y="131.0" class="cn" fill="#0B2855" font-size="28" font-weight="400" text-anchor="start">总线空着，双方同时请求，先让 CPU 取指。执行加法时，CPU 用不着总线，搬运部件就能接着用。</text>
+  <circle cx="75" cy="181" r="21" fill="#1568E0"/>
+  <text x="75.0" y="190.0" class="cn" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="middle">1</text>
+  <text x="114.0" y="191.0" class="cn" fill="#0B2855" font-size="32" font-weight="700" text-anchor="start">CPU 取加法指令，搬运部件等着</text>
+  <rect x="54.0" y="218.0" width="220.0" height="232.0" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="164.0" y="314.0" class="cn" fill="#C84500" font-size="31" font-weight="700" text-anchor="middle">仲裁电路</text>
+  <text x="164.0" y="362.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="middle">交给 CPU</text>
+  <rect x="491.0" y="218.0" width="333.0" height="106.0" rx="18" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <g transform="translate(511 227)" stroke="#0B2855" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="62" height="62" rx="9"/><rect x="24" y="24" width="40" height="40" rx="4" fill="white"/><path d="M25 3V13M25 75V85M3 25H13M75 25H85"/><path d="M38 3V13M38 75V85M3 38H13M75 38H85"/><path d="M50 3V13M50 75V85M3 50H13M75 50H85"/><path d="M63 3V13M63 75V85M3 63H13M75 63H85"/></g>
+  <path d="M615 236.01999999999998v69.96000000000001" fill="none" stroke="#6C9FE8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="637.0" y="262.0" class="cn" fill="#155ECF" font-size="30" font-weight="700" text-anchor="start">CPU</text>
+  <text x="637.0" y="299.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">发地址和读信号</text>
+  <path d="M491 258H276" fill="none" stroke="#0B2855" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <text x="382.0" y="245.0" class="cn" fill="#0B2855" font-size="23" font-weight="700" text-anchor="middle">请求 = 1</text>
+  <path d="M274 303H489" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="382.0" y="292.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">允许 = 1</text>
+  <rect x="491.0" y="344.0" width="333.0" height="106.0" rx="18" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <g transform="translate(511 353)" stroke="#0B2855" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="76" height="60" rx="8"/><path d="M19 34H67L57 24M67 34L57 44M69 55H21L31 45M21 55L31 65"/></g>
+  <path d="M615 362.02v69.96000000000001" fill="none" stroke="#6C9FE8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="637.0" y="388.0" class="cn" fill="#155ECF" font-size="30" font-weight="700" text-anchor="start">搬运部件</text>
+  <text x="637.0" y="425.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">等待允许</text>
+  <path d="M491 384H276" fill="none" stroke="#0B2855" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <text x="382.0" y="371.0" class="cn" fill="#0B2855" font-size="23" font-weight="700" text-anchor="middle">请求 = 1</text>
+  <path d="M274 429H489" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="382.0" y="418.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">允许 = 0</text>
+  <text x="891.0" y="242.0" class="cn" fill="#744AD2" font-size="24" font-weight="700" text-anchor="middle">地址 2</text>
+  <path d="M824 256H956" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <rect x="958.0" y="227.0" width="174.0" height="58.0" rx="14" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="1045.0" y="265.0" class="cn" fill="#744AD2" font-size="25" font-weight="700" text-anchor="middle">地址译码器</text>
+  <text x="1177.0" y="243.0" class="cn" fill="#087F3F" font-size="23" font-weight="700" text-anchor="middle">选中</text>
+  <path d="M1132 256H1222" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M824 296H1220" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="891.0" y="285.0" class="cn" fill="#C84500" font-size="24" font-weight="700" text-anchor="middle">读 = 1</text>
+  <path d="M1222 236h50a40 40 0 0 1 0 80h-50Z" fill="white" stroke="#E46420" stroke-width="2.6"/>
+  <text x="1260.0" y="285.0" class="cn" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">与</text>
+  <path d="M1312 276H1350" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1352.0" y="218.0" width="266.0" height="106.0" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1485.0" y="262.0" class="cn" fill="#087F3F" font-size="30" font-weight="700" text-anchor="middle">主存</text>
+  <text x="1485.0" y="302.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="middle">第 2 格送出指令</text>
+  <text x="875.0" y="406.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">主存把 ADD 指令送给 CPU，CPU 的数据输出开关断开。</text>
+  <circle cx="75" cy="504" r="21" fill="#1568E0"/>
+  <text x="75.0" y="513.0" class="cn" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="middle">2</text>
+  <text x="114.0" y="514.0" class="cn" fill="#0B2855" font-size="32" font-weight="700" text-anchor="start">CPU 做加法，搬运部件写主存</text>
+  <rect x="54.0" y="541.0" width="220.0" height="232.0" rx="18" fill="#FEF7F0" stroke="#E46420" stroke-width="1.8"/>
+  <text x="164.0" y="637.0" class="cn" fill="#C84500" font-size="31" font-weight="700" text-anchor="middle">仲裁电路</text>
+  <text x="164.0" y="685.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="middle">交给搬运部件</text>
+  <rect x="491.0" y="541.0" width="333.0" height="106.0" rx="18" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <g transform="translate(511 550)" stroke="#0B2855" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="62" height="62" rx="9"/><rect x="24" y="24" width="40" height="40" rx="4" fill="white"/><path d="M25 3V13M25 75V85M3 25H13M75 25H85"/><path d="M38 3V13M38 75V85M3 38H13M75 38H85"/><path d="M50 3V13M50 75V85M3 50H13M75 50H85"/><path d="M63 3V13M63 75V85M3 63H13M75 63H85"/></g>
+  <path d="M615 559.02v69.96000000000001" fill="none" stroke="#6C9FE8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="637.0" y="585.0" class="cn" fill="#155ECF" font-size="30" font-weight="700" text-anchor="start">CPU</text>
+  <text x="637.0" y="622.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">执行加法</text>
+  <path d="M491 581H276" fill="none" stroke="#0B2855" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <text x="382.0" y="568.0" class="cn" fill="#0B2855" font-size="23" font-weight="700" text-anchor="middle">请求 = 0</text>
+  <path d="M274 626H489" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="382.0" y="615.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">允许 = 0</text>
+  <rect x="491.0" y="667.0" width="333.0" height="106.0" rx="18" fill="#EFF7FE" stroke="#6C9FE8" stroke-width="1.6"/>
+  <g transform="translate(511 676)" stroke="#0B2855" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="76" height="60" rx="8"/><path d="M19 34H67L57 24M67 34L57 44M69 55H21L31 45M21 55L31 65"/></g>
+  <path d="M615 685.02v69.96000000000001" fill="none" stroke="#6C9FE8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="637.0" y="711.0" class="cn" fill="#155ECF" font-size="30" font-weight="700" text-anchor="start">搬运部件</text>
+  <text x="637.0" y="748.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">发地址和写信号</text>
+  <path d="M491 707H276" fill="none" stroke="#0B2855" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-navy)"/>
+  <text x="382.0" y="694.0" class="cn" fill="#0B2855" font-size="23" font-weight="700" text-anchor="middle">请求 = 1</text>
+  <path d="M274 752H489" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="382.0" y="741.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">允许 = 1</text>
+  <text x="891.0" y="691.0" class="cn" fill="#744AD2" font-size="24" font-weight="700" text-anchor="middle">地址 22</text>
+  <path d="M824 705H956" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <rect x="958.0" y="676.0" width="174.0" height="58.0" rx="14" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="1045.0" y="714.0" class="cn" fill="#744AD2" font-size="25" font-weight="700" text-anchor="middle">地址译码器</text>
+  <text x="1177.0" y="692.0" class="cn" fill="#087F3F" font-size="23" font-weight="700" text-anchor="middle">选中</text>
+  <path d="M1132 705H1222" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M824 745H1220" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="891.0" y="734.0" class="cn" fill="#C84500" font-size="24" font-weight="700" text-anchor="middle">写 = 1</text>
+  <path d="M1222 685h50a40 40 0 0 1 0 80h-50Z" fill="white" stroke="#E46420" stroke-width="2.6"/>
+  <text x="1260.0" y="734.0" class="cn" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">与</text>
+  <path d="M1312 725H1350" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1352.0" y="667.0" width="266.0" height="106.0" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.8"/>
+  <text x="1485.0" y="711.0" class="cn" fill="#087F3F" font-size="30" font-weight="700" text-anchor="middle">主存</text>
+  <text x="1485.0" y="751.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="middle">第 22 格收下数据</text>
+  <text x="875.0" y="603.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">两个加数都在 CPU 里，CPU 可以撤回请求。</text>
+  <path d="M54 466H1618" fill="none" stroke="#6C9FE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">仲裁电路决定谁发地址。地址发出后，译码器才知道该选中哪个部件。两次传送都选中了主存。</tspan></text>
+</svg>

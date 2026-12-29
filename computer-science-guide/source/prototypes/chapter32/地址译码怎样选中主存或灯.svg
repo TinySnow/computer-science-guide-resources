@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">写同一个 8，谁来收？</title>
+  <desc id="desc">选中 240 和写信号相与，控制灯的写使能。选中 240 取反后选中主存，分别与写、读信号相与，控制写使能 W 和输出开关。</desc>
+  <defs>
+    <style>
+      .cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace}
+      .navy{fill:#0B2855}
+      .muted{fill:#65748D}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1568E0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087F3F"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0B2855"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5295DF"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B4C6DD"/>
+    </marker>
+    <marker id="arrow-purple-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#744AD2"/>
+    </marker>
+    <marker id="arrow-orange-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#E46420"/>
+    </marker>
+  </defs>
+  <rect width="1672" height="941" fill="#FFFEFF"/>
+  <text x="54.0" y="78.0" class="cn" fill="#0B2855" font-size="54" font-weight="700" text-anchor="start">写同一个 8，谁来收？</text>
+  <text x="54.0" y="131.0" class="cn" fill="#0B2855" font-size="28" font-weight="400" text-anchor="start">写信号分成两路，分别送到两个与门。地址译码器选中了谁，谁的与门才能把写信号送过去。</text>
+  <text x="155.0" y="228.0" class="cn" fill="#744AD2" font-size="27" font-weight="700" text-anchor="middle">8 根地址线</text>
+  <path d="M55 251H260" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <rect x="262.0" y="184.0" width="272.0" height="134.0" rx="18" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.8"/>
+  <text x="398.0" y="242.0" class="cn" fill="#744AD2" font-size="32" font-weight="700" text-anchor="middle">地址译码器</text>
+  <text x="398.0" y="286.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="middle">地址是 240 吗？</text>
+  <path d="M534 251H1024" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="615" cy="251" r="5" fill="#744AD2"/>
+  <text x="843.0" y="230.0" class="cn" fill="#744AD2" font-size="27" font-weight="700" text-anchor="middle">选中 240</text>
+  <rect x="1252.0" y="213.0" width="366.0" height="116.0" rx="18" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.6"/>
+  <g transform="translate(1272 227)" stroke="#0B2855" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="25" width="84" height="38" rx="7"/><circle cx="15" cy="44" r="6.3" fill="white"/><circle cx="34" cy="44" r="6.3" fill="white"/><circle cx="54" cy="44" r="6.3" fill="white"/><circle cx="73" cy="44" r="6.3" fill="white"/></g>
+  <path d="M1376 232.72v76.56" fill="none" stroke="#744AD2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1398.0" y="262.0" class="cn" fill="#744AD2" font-size="30" font-weight="700" text-anchor="start">灯的接口</text>
+  <text x="1398.0" y="299.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">地址 240</text>
+  <path d="M615 251V461H688" fill="none" stroke="#744AD2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M688 422L756 461L688 500Z" stroke="#0B2855" fill="white" stroke-width="2.6"/>
+<circle cx="764" cy="461" r="8" stroke="#0B2855" fill="white" stroke-width="2.6"/>
+  <text x="724.0" y="540.0" class="cn" fill="#0B2855" font-size="25" font-weight="700" text-anchor="middle">取反</text>
+  <path d="M772 461H918" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="918" cy="461" r="5" fill="#087F3F"/>
+  <text x="843.0" y="442.0" class="cn" fill="#087F3F" font-size="25" font-weight="700" text-anchor="middle">选中主存</text>
+  <path d="M918 461V400H1024M918 461V522H1024" fill="none" stroke="#087F3F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1252.0" y="354.0" width="366.0" height="214.0" rx="18" fill="#F0FAF3" stroke="#259A5E" stroke-width="1.6"/>
+  <g transform="translate(1272 417)" stroke="#0B2855" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 23H85V34Q78 40 85 46V61H3V46Q10 40 3 34Z" fill="#D7F2E2"/><path d="M7 61V67H37V63H46V67H81V61"/><rect x="14" y="31" width="14" height="21" rx="2" fill="white"/><rect x="37" y="31" width="14" height="21" rx="2" fill="white"/><rect x="60" y="31" width="14" height="21" rx="2" fill="white"/></g>
+  <path d="M1376 390.38v141.24" fill="none" stroke="#259A5E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1398.0" y="427.0" class="cn" fill="#087F3F" font-size="30" font-weight="700" text-anchor="start">主存</text>
+  <text x="1398.0" y="470.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">地址 0 到 239</text>
+  <text x="1398.0" y="514.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">地址 241 到 255</text>
+  <text x="840.0" y="335.0" class="cn" fill="#C84500" font-size="27" font-weight="700" text-anchor="middle">写</text>
+  <path d="M872 326H966" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="966" cy="326" r="5" fill="#E46420"/>
+  <path d="M966 326V291H1022" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <path d="M966 326V360H1022" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="840.0" y="571.0" class="cn" fill="#C84500" font-size="27" font-weight="700" text-anchor="middle">读</text>
+  <path d="M872 562H1022" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <path d="M1024 231h50a40 40 0 0 1 0 80h-50Z" fill="white" stroke="#E46420" stroke-width="2.6"/>
+  <text x="1062.0" y="280.0" class="cn" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">与</text>
+  <path d="M1114 271H1250" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="1181.0" y="256.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">写使能</text>
+  <path d="M1024 340h50a40 40 0 0 1 0 80h-50Z" fill="white" stroke="#E46420" stroke-width="2.6"/>
+  <text x="1062.0" y="389.0" class="cn" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">与</text>
+  <path d="M1114 380H1250" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="1181.0" y="365.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">写使能 W</text>
+  <path d="M1024 502h50a40 40 0 0 1 0 80h-50Z" fill="white" stroke="#E46420" stroke-width="2.6"/>
+  <text x="1062.0" y="551.0" class="cn" fill="#C84500" font-size="25" font-weight="700" text-anchor="middle">与</text>
+  <path d="M1114 542H1250" fill="none" stroke="#E46420" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <text x="1181.0" y="527.0" class="cn" fill="#C84500" font-size="23" font-weight="700" text-anchor="middle">输出开关</text>
+  <text x="54.0" y="410.0" class="cn" fill="#155ECF" font-size="28" font-weight="700" text-anchor="start">把地址拨到 240</text>
+  <text x="54.0" y="456.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">写信号为 0，两个写使能都是 0。</text>
+  <text x="54.0" y="498.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">写信号为 1，只有灯的写使能变成 1。</text>
+  <path d="M54 605H1618" fill="none" stroke="#6C9FE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+  <rect x="54.0" y="641.0" width="764.0" height="128.0" rx="18" fill="#F0FAF3" stroke="#087F3F" stroke-width="1.6"/>
+  <text x="81.0" y="691.0" class="cn" fill="#087F3F" font-size="29" font-weight="700" text-anchor="start">写地址 22</text>
+  <text x="81.0" y="738.0" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="start">00010110</text>
+  <path d="M268 663V747" fill="none" stroke="#087F3F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="295.0" y="691.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">选中灯 = 0　　 选中主存 = 1</text>
+  <text x="295.0" y="738.0" class="cn" fill="#087F3F" font-size="27" font-weight="700" text-anchor="start">主存第 22 格收下 8</text>
+  <rect x="854.0" y="641.0" width="764.0" height="128.0" rx="18" fill="#F7F3FE" stroke="#744AD2" stroke-width="1.6"/>
+  <text x="881.0" y="691.0" class="cn" fill="#744AD2" font-size="29" font-weight="700" text-anchor="start">写地址 240</text>
+  <text x="881.0" y="738.0" class="mono" fill="#0B2855" font-size="26" font-weight="400" text-anchor="start">11110000</text>
+  <path d="M1068 663V747" fill="none" stroke="#744AD2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1095.0" y="691.0" class="cn" fill="#0B2855" font-size="25" font-weight="400" text-anchor="start">选中灯 = 1　　 选中主存 = 0</text>
+  <text x="1095.0" y="738.0" class="cn" fill="#744AD2" font-size="27" font-weight="700" text-anchor="start">灯的接口收下 8</text>
+
+  <!-- 底部关键点提示框 -->
+  <rect x="48" y="812" width="1576" height="98" rx="16" fill="#FFFFFF" stroke="#6C9FE8" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(0 5)" fill="none" stroke="#1568E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 835C95 835 87 843 87 854C87 861 92 866 96 870C98 872 99 875 99 877H117C117 875 118 872 120 870C124 866 129 861 129 854C129 843 121 835 108 835Z" fill="#FFFFFF"/>
+    <path d="M101 870V859L108 865L115 859V870"/>
+    <path d="M100 881H116M101 885H115M104 889H112"/>
+    <path d="M108 825V819M90 833L84 827M126 833L132 827M81 854H74M135 854H142"/>
+  </g>
+  <line x1="164" y1="832" x2="164" y2="890" stroke="#6C9FE8" stroke-width="1.8"/>
+  <text id="keypoint-text" x="192" y="872" class="cn" font-size="25"><tspan fill="#1568E0" font-weight="700">关键点：</tspan><tspan dx="10" fill="#0B2855" font-weight="400">只有地址是 240、写信号也是 1，灯的接口才在上升沿收下数据。这时主存的写使能为 0。</tspan></text>
+</svg>
